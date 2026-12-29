@@ -1,0 +1,57 @@
+name: Sign release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        type: string
+        required: true
+      manifest:
+        description: SHA-256 of the trusted local SHA256SUMS
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency: sign-${{ inputs.tag }}
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag }}
+      EXPECTED: ${{ inputs.manifest }}
+    steps:
+      - name: Check release against the local build manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+(-rc[.][0-9.]+)?$ ]]
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p SHA256SUMS
+          echo "$EXPECTED  SHA256SUMS" | sha256sum -c -
+          while read -r hash file; do
+            [[ "$hash" =~ ^[0-9a-f]{64}$ && "$file" =~ ^Helion-[a-zA-Z0-9._-]+[.](AppImage|flatpak|tar)$ ]]
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$file"
+          done < SHA256SUMS
+          sha256sum --strict --check SHA256SUMS
+      - name: Sign and verify each file with the workflow identity
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-amd64 -o cosign
+          echo '51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe  cosign' | sha256sum -c -
+          chmod +x cosign
+          for file in SHA256SUMS Helion-*; do
+            ./cosign sign-blob --yes --bundle "$file.sigstore.json" "$file"
+            ./cosign verify-blob --bundle "$file.sigstore.json" \
+              --certificate-identity "https://github.com/$GITHUB_WORKFLOW_REF" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com "$file"
+          done
+      - name: Attach signatures without replacing release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" -R "$GITHUB_REPOSITORY" *.sigstore.json
