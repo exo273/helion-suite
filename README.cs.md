@@ -4,6 +4,8 @@
 
 # Helion Suite
 
+**[Stáhnout · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+
 Pište dokumenty, analyzujte data, vytvářejte prezentace a dělejte si poznámky. Čtyři domorodé aplikace, které fungují offline.
 
 **Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
@@ -70,7 +72,7 @@ Organizovat poznámky, odkazy stránky a vytvářet paměťové karty. Identifik
 
 ## Instalace
 
-Tyto kandidátní verze procházejí uzavřeným testováním. Pracujte s kopiemi souborů. K sestavení potřebujete přístup k repozitáři aplikace a k Helion Core.
+Kandidát na vydání. Pracujte s kopiemi souborů.
 
 **AppImage** · Ve vlastnostech souboru povolte spuštění a otevřete jej dvojitým kliknutím.
 
@@ -86,7 +88,7 @@ GNOME 51 se v případě potřeby nainstaluje samostatně. Izolace může omezit
 
 Můžete otevřít soubory DOCX, XLSX a PPTX. Pokročilé formátování se může lišit. Před sdílením si projděte kopii.
 
-- **Docs** — Bez podpory binárního DOC, ODT a šifrovaných dokumentů.
+- **Docs** — Bez podpory binárního DOC a šifrovaných dokumentů.
 - **Sheets** — Ověřte makra, externí připojení a prognózy ETS podle původních dat.
 - **Slides** — Ponechte MSLIDE pro materiály a předlohu snímků.
 - **Notes** — Soubor Notes obsahuje text ve formátu Markdown bez obálek.
@@ -112,6 +114,14 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Repozitáře
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.cs.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.cs.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.cs.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.cs.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.cs.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.cs.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.cs.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.cs.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.cs.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.cs.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Jak Helion pracuje s vašimi soubory? Začněte ukázkami. Při nesrovnalostech uveďte verzi, distribuci a postup, jak problém zopakovat se smyšlenými daty.
+
+## Licence
+
+Helion Suite se šíří pod licencí **AGPL-3.0**, aby zůstala svobodná i v cloudu. Při šíření upravené verze zachovejte licenci a poskytněte odpovídající zdrojový kód. Pokud ji nabízíte jako síťovou službu, nabídněte tento kód zdarma všem, kdo s ní pracují na dálku. Vaše dokumenty (XLSX, DOCX, PDF atd.) zůstávají vaše a samotné používání aplikací na ně AGPL nepřenáší.
+
+*Součásti třetích stran si zachovávají původní licence. Helion Sheets používá IronCalc pod licencí MIT nebo Apache-2.0.*
+
+[AGPL-3.0-only](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

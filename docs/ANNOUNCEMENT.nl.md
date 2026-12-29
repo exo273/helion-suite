@@ -2,7 +2,7 @@
 
 ![Helion Suite](../assets/nl/cover.png)
 
-Schrijf documenten, analyseer gegevens, maak presentaties en houd je notities bij. Vier inheemse toepassingen die offline werken. Deze versies worden in besloten kring getest. Werk met kopieën van je bestanden.
+Schrijf documenten, analyseer gegevens, maak presentaties en houd je notities bij. Vier inheemse toepassingen die offline werken. Testversie. Werk met kopieën van je bestanden.
 
 - **Helion Docs** — Schrijf rapporten met stijlen, tabellen en pagina-einden. Bewerk DOCX-bestanden en sla ze op als PDF.
 - **Helion Sheets** — Vergelijk bedragen met gegevensbalken in cellen. Analyseer bestellingen met filters, formules en draaitabellen.

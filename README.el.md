@@ -4,6 +4,8 @@
 
 # Helion Suite
 
+**[Λήψη · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+
 Γράψτε έγγραφα, αναλύστε δεδομένα, δημιουργήστε παρουσιάσεις και κρατήστε σημειώσεις. Τέσσερις ιθαγενείς εφαρμογές που λειτουργούν εκτός σύνδεσης.
 
 **Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
@@ -70,7 +72,7 @@
 
 ## Εγκατάσταση
 
-Οι υποψήφιες εκδόσεις βρίσκονται σε κλειστή δοκιμή. Χρησιμοποιήστε αντίγραφα των αρχείων σας. Η μεταγλώττιση απαιτεί πρόσβαση στο αποθετήριο της εφαρμογής και στο Helion Core.
+Υποψήφια έκδοση. Εργαστείτε με αντίγραφα των αρχείων σας.
 
 **AppImage** · Επιτρέψτε την εκτέλεση στις ιδιότητες του αρχείου και ανοίξτε το με διπλό κλικ.
 
@@ -86,7 +88,7 @@ flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
 
 Μπορείτε να ανοίξετε τα αρχεία DOCX, XLSX και PPTX. Η προηγμένη μορφοποίηση μπορεί να διαφέρει. Ελέγξτε ένα αντίγραφο πριν από την κοινή χρήση.
 
-- **Docs** — Δεν υποστηρίζονται δυαδικά DOC, ODT και κρυπτογραφημένα έγγραφα.
+- **Docs** — Δεν υποστηρίζονται δυαδικά DOC και κρυπτογραφημένα έγγραφα.
 - **Sheets** — Ελέγξτε μακροεντολές, εξωτερικές συνδέσεις και προβλέψεις ETS με τα αρχικά δεδομένα.
 - **Slides** — Κρατήστε το MSLIDE για τα υλικά και το υπόδειγμα διαφανειών.
 - **Notes** — Το αρχείο Notes περιέχει το κείμενο σε Markdown χωρίς εξώφυλλα.
@@ -112,6 +114,14 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Αποθετήρια
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.el.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.el.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.el.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.el.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.el.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.el.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.el.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.el.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.el.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.el.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Πώς χειρίζεται το Helion τα αρχεία σας; Δοκιμάστε πρώτα τα παραδείγματα. Αν δείτε διαφορές, αναφέρετε την έκδοση, τη διανομή και τα βήματα αναπαραγωγής με πλασματικά δεδομένα.
+
+## Άδεια χρήσης
+
+Το Helion Suite διατίθεται με **AGPL-3.0** για να παραμείνει ελεύθερο και στο cloud. Αν διανέμετε τροποποιημένη έκδοση, διατηρήστε την άδεια και διαθέστε τον αντίστοιχο πηγαίο κώδικα. Αν την παρέχετε ως υπηρεσία δικτύου, προσφέρετε δωρεάν τον κώδικα σε όσους αλληλεπιδρούν μαζί της εξ αποστάσεως. Τα έγγραφά σας (XLSX, DOCX, PDF κ.λπ.) παραμένουν δικά σας και η χρήση των εφαρμογών δεν τα υπάγει στην AGPL.
+
+*Τα στοιχεία τρίτων διατηρούν τις αρχικές τους άδειες. Το Helion Sheets χρησιμοποιεί το IronCalc με MIT ή Apache-2.0.*
+
+[AGPL-3.0-only](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

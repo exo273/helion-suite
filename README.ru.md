@@ -4,6 +4,8 @@
 
 # Helion Suite
 
+**[Скачать · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+
 Пишите документы, анализируйте данные, создавайте презентации и делайте заметки. Четыре нативных приложения, которые работают в автономном режиме.
 
 **Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
@@ -70,7 +72,7 @@
 
 ## Установка
 
-Эти релиз-кандидаты проходят закрытое тестирование. Работайте с копиями файлов. Для сборки нужен доступ к репозиторию приложения и Helion Core.
+Релиз-кандидат. Работайте с копиями файлов.
 
 **AppImage** · Разрешите запуск в свойствах файла и откройте его двойным щелчком.
 
@@ -86,7 +88,7 @@ flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
 
 Вы можете открыть файлы DOCX, XLSX и PPTX. Расширенное форматирование может варьироваться. Проверьте копию перед обменом.
 
-- **Docs** — Нет поддержки двоичных DOC, ODT и зашифрованных документов.
+- **Docs** — Нет поддержки двоичных DOC и зашифрованных документов.
 - **Sheets** — Сверьте макросы, внешние подключения и прогнозы ETS с исходными данными.
 - **Slides** — Сохраните MSLIDE для материалов и образца слайдов.
 - **Notes** — Файл Notes содержит текст в Markdown без обложек.
@@ -112,6 +114,14 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Репозитории
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ru.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ru.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ru.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ru.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ru.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ru.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ru.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ru.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ru.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ru.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Как Helion работает с вашими файлами? Начните с примеров. Если заметите различия, укажите версию, дистрибутив и шаги для воспроизведения на вымышленных данных.
+
+## Лицензия
+
+Helion Suite распространяется под **AGPL-3.0**, чтобы оставаться свободным ПО и в облаке. Распространяя изменённую версию, сохраните лицензию и предоставьте соответствующий исходный код. Если вы предлагаете её как сетевой сервис, бесплатно предложите этот код всем, кто взаимодействует с ней удалённо. Ваши документы (XLSX, DOCX, PDF и другие) остаются вашими. Использование приложений не распространяет на них AGPL.
+
+*Сторонние компоненты сохраняют исходные лицензии. В Helion Sheets используется IronCalc под лицензией MIT или Apache-2.0.*
+
+[AGPL-3.0-only](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

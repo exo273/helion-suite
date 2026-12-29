@@ -1,4 +1,4 @@
-# Helion Suite entra en pruebas privadas
+# Helion Suite 1.0 · RC pública
 
 ![Helion Suite para Linux](../assets/es/cover.png)
 
@@ -12,7 +12,7 @@ Preparamos versiones candidatas en AppImage y Flatpak para Linux x86_64. Si part
 
 ---
 
-# Helion Suite enters private testing
+# Helion Suite 1.0 RC
 
 ![Helion Suite for Linux](../assets/en/cover.png)
 

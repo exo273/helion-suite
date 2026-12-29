@@ -2,7 +2,7 @@
 
 ![Helion Suite](../assets/ro/cover.png)
 
-Scrie documente, analizează date, creează prezentări și ia notițe. Patru aplicaţii native care funcţionează offline. Aceste versiuni candidate sunt în testare privată. Lucrează pe copii ale fișierelor.
+Scrie documente, analizează date, creează prezentări și ia notițe. Patru aplicaţii native care funcţionează offline. Versiune candidată. Lucrează pe copii ale fișierelor.
 
 - **Helion Docs** — Scrie rapoarte cu stiluri, tabele și sfârșituri de pagină. Editează fișiere DOCX și exportă-le în PDF.
 - **Helion Sheets** — Comparați sumele cu barele de date din interiorul celulelor. Analizați comenzile cu filtre, formule și tabele pivot.

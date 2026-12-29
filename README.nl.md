@@ -4,6 +4,8 @@
 
 # Helion Suite
 
+**[Downloaden · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+
 Schrijf documenten, analyseer gegevens, maak presentaties en houd je notities bij. Vier inheemse toepassingen die offline werken.
 
 **Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
@@ -70,7 +72,7 @@ Organiseer notities, link pagina's en maak flashcards. Identificeer elk notebook
 
 ## Installatie
 
-Deze versies worden in besloten kring getest. Werk met kopieën van je bestanden. Om te bouwen heb je toegang nodig tot de repository van de app en tot Helion Core.
+Testversie. Werk met kopieën van je bestanden.
 
 **AppImage** · Sta uitvoering toe in de bestandseigenschappen en dubbelklik op het bestand.
 
@@ -86,7 +88,7 @@ GNOME 51 wordt zo nodig apart geïnstalleerd. De sandbox kan lokale agents en ge
 
 U kunt DOCX, XLSX en PPTX bestanden openen. Geavanceerde formattering kan variëren. Controleer een kopie voordat u deelt.
 
-- **Docs** — Geen binaire DOC, ODT of versleutelde bestanden.
+- **Docs** — Geen binaire DOC of versleutelde bestanden.
 - **Sheets** — Controleer macro’s, externe verbindingen en ETS-prognoses met de oorspronkelijke gegevens.
 - **Slides** — Bewaar het MSLIDE-bestand voor materialen en diamodel.
 - **Notes** — Het Notes-bestand bevat de tekst in Markdown zonder omslagen.
@@ -112,6 +114,14 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Repositories
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.nl.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.nl.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.nl.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.nl.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.nl.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.nl.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.nl.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.nl.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.nl.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.nl.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Hoe gaat Helion met je bestanden om? Probeer eerst de voorbeelden. Vermeld bij verschillen de versie, je distributie en de stappen om het probleem met fictieve gegevens te reproduceren.
+
+## Licentie
+
+Helion Suite valt onder de **AGPL-3.0** om ook in de cloud vrije software te blijven. Verspreid je een gewijzigde versie, behoud dan de licentie en lever de bijbehorende broncode. Bied je die versie als netwerkdienst aan, bied dan iedereen die er op afstand mee werkt gratis de broncode aan. Je documenten (XLSX, DOCX, PDF enz.) blijven van jou en vallen door het gebruik van de apps niet onder de AGPL.
+
+*Onderdelen van derden behouden hun oorspronkelijke licenties. Helion Sheets gebruikt IronCalc onder MIT of Apache-2.0.*
+
+[AGPL-3.0-only](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

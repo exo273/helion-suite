@@ -4,6 +4,8 @@
 
 # Helion Suite
 
+**[Hämta · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+
 Skriv dokument, analysera data, skapa presentationer och ta anteckningar. Fyra inhemska applikationer som fungerar offline.
 
 **Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
@@ -70,7 +72,7 @@ Organisera anteckningar, länksidor och skapa flashcards. Identifiera varje ante
 
 ## Installation
 
-Dessa versionskandidater testas i en sluten grupp. Arbeta med kopior av dina filer. För att bygga behöver du åtkomst till appens kodförråd och Helion Core.
+Förhandsversion. Arbeta med kopior av dina filer.
 
 **AppImage** · Tillåt körning i filegenskaperna och dubbelklicka på filen.
 
@@ -86,7 +88,7 @@ GNOME 51 installeras separat vid behov. Sandlådan kan begränsa lokala agenter 
 
 Du kan öppna DOCX, XLSX och PPTX-filer. Avancerad formatering kan variera. Kontrollera en kopia innan du delar.
 
-- **Docs** — Binär DOC, ODT och krypterade dokument stöds inte.
+- **Docs** — Binär DOC och krypterade dokument stöds inte.
 - **Sheets** — Kontrollera makron, externa anslutningar och ETS-prognoser mot originaldata.
 - **Slides** — Behåll MSLIDE för material och bildbakgrund.
 - **Notes** — Notes-filen innehåller texten i Markdown utan omslag.
@@ -112,6 +114,14 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Kodförråd
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.sv.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.sv.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.sv.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.sv.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.sv.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.sv.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.sv.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.sv.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.sv.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.sv.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Hur fungerar Helion med dina filer? Börja med exemplen. Ange version, distribution och stegen för att återskapa eventuella skillnader med påhittade data.
+
+## Licens
+
+Helion Suite ges ut under **AGPL-3.0** för att förbli fri programvara även i molnet. Om du distribuerar en ändrad version ska du behålla licensen och tillhandahålla motsvarande källkod. Om du erbjuder den som nätverkstjänst ska du erbjuda koden kostnadsfritt till alla som använder den på distans. Dina dokument (XLSX, DOCX, PDF med mera) förblir dina och omfattas inte av AGPL genom att du använder apparna.
+
+*Tredjepartskomponenter behåller sina ursprungliga licenser. Helion Sheets använder IronCalc under MIT eller Apache-2.0.*
+
+[AGPL-3.0-only](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

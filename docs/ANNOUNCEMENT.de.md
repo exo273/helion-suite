@@ -2,7 +2,7 @@
 
 ![Helion Suite](../assets/de/cover.png)
 
-Schreiben Sie Dokumente, analysieren Sie Daten, erstellen Sie Präsentationen und machen Sie sich Notizen. Vier native Anwendungen, die offline funktionieren. Diese Vorabversionen befinden sich im geschlossenen Test. Arbeiten Sie mit Kopien Ihrer Dateien.
+Schreiben Sie Dokumente, analysieren Sie Daten, erstellen Sie Präsentationen und machen Sie sich Notizen. Vier native Anwendungen, die offline funktionieren. Vorabversion. Arbeiten Sie mit Kopien Ihrer Dateien.
 
 - **Helion Docs** — Verfassen Sie Berichte mit Formatvorlagen, Tabellen und Seitenumbrüchen. Bearbeiten Sie DOCX-Dateien und exportieren Sie sie als PDF.
 - **Helion Sheets** — Vergleichen Sie Beträge mit Datenbalken innerhalb von Zellen, analysieren Sie Aufträge mit Filtern, Formeln und Pivot-Tabellen.

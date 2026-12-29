@@ -2,7 +2,7 @@
 
 ![Helion Suite](../assets/pl/cover.png)
 
-Pisz dokumenty, analizuj dane, twórz prezentacje i rób notatki. Cztery tubylcze aplikacje, które działają offline. Te wersje przedpremierowe są w trakcie zamkniętych testów. Pracuj na kopiach plików.
+Pisz dokumenty, analizuj dane, twórz prezentacje i rób notatki. Cztery tubylcze aplikacje, które działają offline. Wersja kandydująca. Pracuj na kopiach plików.
 
 - **Helion Docs** — Twórz raporty ze stylami, tabelami i podziałami stron. Edytuj pliki DOCX i eksportuj je do PDF.
 - **Helion Sheets** — Porównuj kwoty za pomocą pasków danych w komórkach. Analizuj zamówienia za pomocą filtrów, formuł i tabel przestawnych.

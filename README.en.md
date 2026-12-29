@@ -4,11 +4,13 @@
 
 # Helion Suite
 
+**[Download · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+
 Write a report, check the numbers and present the results on your Linux desktop. Helion brings together four native apps built with **Rust, GTK 4 and libadwaita**. Install them independently, work offline and save files without creating an account.
 
 **1.0 release candidates · Linux x86_64 · AppImage and Flatpak**
 
-[Announcement](docs/ANNOUNCEMENT.md#helion-suite-enters-private-testing) · [Apps](#apps) · [Try Helion](#testing) · [Performance](#performance) · [Repositories](#repositories)
+[Announcement](docs/ANNOUNCEMENT.md#helion-suite-10-rc) · [Apps](#apps) · [Try Helion](#testing) · [Performance](#performance) · [Repositories](#repositories)
 
 ## Apps
 
@@ -61,11 +63,11 @@ Organize notebooks into spaces, link nested pages and turn notes into flashcards
 
 - **Start screen and templates.** Docs, Sheets and Slides share print preferences and offer 16 templates for reports, savings plans, presentations and more.
 - **Optional Nextcloud sync.** Work in a synced folder or configure WebDAV. In Notes you can sync entire spaces.
-- **Chat and MCP.** Connect a compatible agent in settings. Remote providers may receive the content you share. [Core setup](https://github.com/exo273/helion-core).
+- **Chat and MCP.** Connect a compatible agent in settings. Remote providers may receive the content you share. [Core setup](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core).
 
 ## Testing
 
-These release candidates are in private testing. Packages have not been published yet. If you have source access, each repository has its own build instructions.
+Release candidate. Work on copies of your files.
 
 **If you received a package**, verify its SHA-256 against the checksums for that build. Local RC packages are unsigned. For AppImage, enable execution in file properties. For Flatpak, open the file in your software manager or use this Docs example.
 
@@ -75,7 +77,7 @@ flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
 
 Flatpak may require the GNOME 51 runtime and restrict access to local agents or shared folders.
 
-**Microsoft Office compatibility.** Use copies of DOCX, XLSX and PPTX files. Check pagination, macros, external links and effects when exchanging files. Docs does not support binary DOC, ODT or encrypted documents.
+**Microsoft Office compatibility.** Use copies of DOCX, XLSX and PPTX files. Check pagination, macros, external links and effects when exchanging files. Docs does not support binary DOC or encrypted documents.
 
 ## Performance
 
@@ -92,9 +94,17 @@ Tests used unpackaged native binaries. [35 launch and file opening measurements]
 
 ## Repositories
 
-The four application repositories are linked under [Apps](#apps). Access to each private project is managed separately.
+[Helion Docs](https://github.com/exo273/helion-docs) · [Helion Sheets](https://github.com/exo273/helion-sheets) · [Helion Slides](https://github.com/exo273/helion-slides) · [Helion Notes](https://github.com/exo273/helion-notes)
 
-- [Helion Core](https://github.com/exo273/helion-core) — Settings, sync and agents.
-- [Helion Landing](https://github.com/exo273/helion-landing) — Suite website and product catalog.
+- [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) — Settings, sync and agents.
+- [gethelion.app](https://gethelion.app)
 
 Found a problem? Open an issue in the app repository or here. Include your version, distribution and steps to reproduce. Use fictional data in examples.
+
+## License
+
+Helion Suite is released under **AGPL-3.0** to keep it open over time, including in the cloud. If you distribute a modified version, retain the license and provide the corresponding source. If you run a modified version as a network service, offer that source free of charge to everyone who interacts with it remotely. Your documents (XLSX, DOCX, PDF, etc.) remain yours. Using the apps does not put them under the AGPL.
+
+*Third-party components retain their original licenses. Helion Sheets uses IronCalc under MIT or Apache-2.0.*
+
+[AGPL-3.0-only](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

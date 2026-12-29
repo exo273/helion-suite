@@ -4,6 +4,8 @@
 
 # Helion Suite
 
+**[Descarcă · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+
 Scrie documente, analizează date, creează prezentări și ia notițe. Patru aplicaţii native care funcţionează offline.
 
 **Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
@@ -70,7 +72,7 @@ Organizaţi note, conectaţi pagini şi creaţi cărţi flash. Identificaţi fie
 
 ## Instalare
 
-Aceste versiuni candidate sunt în testare privată. Lucrează pe copii ale fișierelor. Pentru compilare ai nevoie de acces la depozitul aplicației și la Helion Core.
+Versiune candidată. Lucrează pe copii ale fișierelor.
 
 **AppImage** · Permite executarea din proprietățile fișierului și deschide-l cu dublu clic.
 
@@ -86,7 +88,7 @@ GNOME 51 se instalează separat dacă este necesar. Izolarea poate limita agenț
 
 Puteți deschide fișiere DOCX, XLSX și PPTX. Formatarea avansată poate varia. Verificați o copie înainte de a partaja.
 
-- **Docs** — Fără DOC binar, ODT sau documente criptate.
+- **Docs** — Fără DOC binar sau documente criptate.
 - **Sheets** — Verifică macrocomenzile, conexiunile externe și prognozele ETS cu datele originale.
 - **Slides** — Păstrează MSLIDE pentru materiale și coordonatorul de diapozitive.
 - **Notes** — Fișierul Notes conține textul în Markdown fără coperți.
@@ -112,6 +114,14 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Depozite de cod
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ro.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ro.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ro.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ro.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ro.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ro.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ro.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ro.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ro.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ro.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Cum se descurcă Helion cu fișierele tale? Începe cu exemplele. Dacă observi diferențe, indică versiunea, distribuția și pașii de reproducere cu date fictive.
+
+## Licență
+
+Helion Suite este distribuită sub **AGPL-3.0** pentru a rămâne liberă inclusiv în cloud. Dacă distribui o versiune modificată, păstrează licența și furnizează codul sursă corespunzător. Dacă o oferi ca serviciu în rețea, oferă gratuit codul tuturor celor care interacționează cu ea de la distanță. Documentele tale (XLSX, DOCX, PDF etc.) rămân ale tale și utilizarea aplicațiilor nu le supune licenței AGPL.
+
+*Componentele terțe își păstrează licențele originale. Helion Sheets folosește IronCalc sub MIT sau Apache-2.0.*
+
+[AGPL-3.0-only](LICENSE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

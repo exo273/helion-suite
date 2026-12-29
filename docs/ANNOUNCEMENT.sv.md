@@ -2,7 +2,7 @@
 
 ![Helion Suite](../assets/sv/cover.png)
 
-Skriv dokument, analysera data, skapa presentationer och ta anteckningar. Fyra inhemska applikationer som fungerar offline. Dessa versionskandidater testas i en sluten grupp. Arbeta med kopior av dina filer.
+Skriv dokument, analysera data, skapa presentationer och ta anteckningar. Fyra inhemska applikationer som fungerar offline. Förhandsversion. Arbeta med kopior av dina filer.
 
 - **Helion Docs** — Skriv rapporter med formatmallar, tabeller och sidbrytningar. Redigera DOCX-filer och exportera till PDF.
 - **Helion Sheets** — Jämför belopp med datastaplar i cellerna. Analysera beställningar med filter, formler och pivottabeller.

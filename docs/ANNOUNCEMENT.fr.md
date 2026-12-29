@@ -2,7 +2,7 @@
 
 ![Helion Suite](../assets/fr/cover.png)
 
-Rédigez vos documents, analysez vos données, préparez vos présentations et prenez des notes. Quatre applications natives qui fonctionnent hors ligne. Ces versions candidates sont en phase de test privé. Travaillez sur des copies de vos fichiers.
+Rédigez vos documents, analysez vos données, préparez vos présentations et prenez des notes. Quatre applications natives qui fonctionnent hors ligne. Version candidate. Travaillez sur des copies de vos fichiers.
 
 - **Helion Docs** — Rédigez des rapports avec des styles, des tableaux et des sauts de page. Modifiez vos fichiers DOCX et exportez-les en PDF.
 - **Helion Sheets** — Comparez les montants grâce aux barres de données dans les cellules. Analysez les commandes avec des filtres, des formules et des tableaux croisés dynamiques.

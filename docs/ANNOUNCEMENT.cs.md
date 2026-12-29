@@ -2,7 +2,7 @@
 
 ![Helion Suite](../assets/cs/cover.png)
 
-Pište dokumenty, analyzujte data, vytvářejte prezentace a dělejte si poznámky. Čtyři domorodé aplikace, které fungují offline. Tyto kandidátní verze procházejí uzavřeným testováním. Pracujte s kopiemi souborů.
+Pište dokumenty, analyzujte data, vytvářejte prezentace a dělejte si poznámky. Čtyři domorodé aplikace, které fungují offline. Kandidát na vydání. Pracujte s kopiemi souborů.
 
 - **Helion Docs** — Pište zprávy se styly, tabulkami a konci stránek. Upravujte soubory DOCX a exportujte je do PDF.
 - **Helion Sheets** — Porovnejte částky pomocí datových pruhů v buňkách. Analyzujte objednávky pomocí filtrů, vzorců a kontingenčních tabulek.
