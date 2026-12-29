@@ -1,0 +1,117 @@
+<p align="center"><a href="README.md">Español</a> · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <strong>Русский</strong></p>
+
+![Helion Suite · Ваш офис в Linux.](assets/ru/cover.png)
+
+# Helion Suite
+
+Пишите документы, анализируйте данные, создавайте презентации и делайте заметки. Четыре нативных приложения, которые работают в автономном режиме.
+
+**Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
+
+[Анонс](docs/ANNOUNCEMENT.ru.md) · [Установка](#install) · [Быстродействие](#bench) · [Репозитории](#repos)
+
+## Приложения
+
+| Helion | Совместимость | RC | Изменяемый пример |
+| --- | --- | --- | --- |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ru.md) | DOCX · PDF | 1.0.0-rc.6 | [DOCX](examples/ru/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ru.md) | XLSX · CSV | 1.0.0-rc.23.3 | [XLSX](examples/ru/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ru.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.16 | [MSLIDE](examples/ru/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ru.md) | Markdown · PDF | 1.0.0-rc.2 | [MD](examples/ru/notes.md) |
+
+### Docs · Документы
+
+Создавайте отчёты со стилями, таблицами и разрывами страниц. Редактируйте файлы DOCX и экспортируйте их в PDF. Откройте отчёт и переключайтесь между форматами A4, Letter и Legal. Перед сохранением PDF проверьте разрывы страниц на миниатюрах.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ru/dark/docs.webp">
+  <img src="assets/ru/light/docs.webp" width="100%" alt="Годовой отчёт с продажами по регионам и столбчатой диаграммой">
+</picture>
+
+
+### Sheets · Электронные таблицы
+
+Сравнивайте суммы с помощью полос в ячейках. Анализируйте заказы с помощью фильтров, формул и сводных таблиц. По примеру продаж за 16 кварталов Sheets прогнозирует следующие четыре с помощью FORECAST.ETS.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ru/dark/sheets.webp">
+  <img src="assets/ru/light/sheets.webp" width="100%" alt="Заказы со столбчатой, линейной и кольцевой диаграммами по регионам">
+</picture>
+
+
+### Slides · Презентации
+
+Показывайте результаты с помощью объёмных диаграмм, переходов и заметок докладчика. Настраивайте цвета и освещение в окне предпросмотра. Начните с образца слайдов, расположите объекты по слоям и проведите репетицию с заметками докладчика. Сохраните копию в формате PPTX или ODP и проверьте результат.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ru/dark/slides.webp">
+  <img src="assets/ru/light/slides.webp" width="100%" alt="Квартальные результаты со столбчатой и кольцевой диаграммами">
+</picture>
+
+[Придайте данным объём](assets/ru/light/materials.webp) · [3D](assets/ru/dark/materials.webp)
+
+
+### Notes · Заметки
+
+Организуйте заметки, ссылочные страницы и создайте карточки. Определите каждую записную книжку по ее обложке. Выберите папку при сохранении.Записные книжки хранятся локально с дополнительной синхронизацией через Nextcloud.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ru/dark/notes.webp">
+  <img src="assets/ru/light/notes.webp" width="100%" alt="Записные книжки с иллюстрированными обложками">
+</picture>
+
+## Helion Core
+
+- **Docs · Sheets · Slides** — Выберите шаблон или откройте недавний файл. Приложения разделяют настройки запуска и печати.
+- **Nextcloud** — Подключите синхронизированную папку или ваш сервер WebDAV. Вы также можете синтезировать целые ноутбуки.
+- **MCP** — Выберите, что может читать помощник, и проверьте предложения перед применением. Внешний провайдер может получить переданные тексты и файлы. Сначала проверьте разрешения.
+
+<a name="install"></a>
+
+## Установка
+
+Эти релиз-кандидаты проходят закрытое тестирование. Работайте с копиями файлов. Для сборки нужен доступ к репозиторию приложения и Helion Core.
+
+**AppImage** · Разрешите запуск в свойствах файла и откройте его двойным щелчком.
+
+**Flatpak** · Helion Docs · GNOME 51
+
+```sh
+flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
+```
+
+При необходимости GNOME 51 устанавливается отдельно. Изоляция может ограничить локальных агентов и общие папки. Если вы получили архив TAR, сначала распакуйте его. Локальные пакеты не подписаны.
+
+### Совместимость
+
+Вы можете открыть файлы DOCX, XLSX и PPTX. Расширенное форматирование может варьироваться. Проверьте копию перед обменом.
+
+- **Docs** — Нет поддержки двоичных DOC, ODT и зашифрованных документов.
+- **Sheets** — Сверьте макросы, внешние подключения и прогнозы ETS с исходными данными.
+- **Slides** — Сохраните MSLIDE для материалов и образца слайдов.
+- **Notes** — Файл Notes содержит текст в Markdown без обложек.
+
+<a name="bench"></a>
+
+## Быстродействие
+
+Медиана 5 запусков с новым профилем и прогретым системным кешем. Видимое окно в Xvfb и память основного процесса через секунду. Нативный файл без пакета.
+
+Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
+
+| Helion | Запуск | RSS | Изменяемый пример |
+| --- | ---: | ---: | ---: |
+| Docs | 318 ms | 174 MiB | DOCX · 390 ms |
+| Sheets | 287 ms | 169 MiB | XLSX · 308 ms |
+| Slides | 327 ms | 192 MiB | MSLIDE · 474 ms |
+| Notes | 556 ms | 215 MiB | — |
+
+[Запуск · CSV](docs/startup.csv) · [Sheets RC 23.2 · CSV](docs/helion-sheets-rc23.2.csv)
+
+<a name="repos"></a>
+
+## Репозитории
+
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ru.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ru.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ru.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ru.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ru.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+
+Как Helion работает с вашими файлами? Начните с примеров. Если заметите различия, укажите версию, дистрибутив и шаги для воспроизведения на вымышленных данных.

@@ -1,0 +1,117 @@
+<p align="center"><a href="README.md">Español</a> · <a href="README.en.md">English</a> · <strong>Français</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
+
+![Helion Suite · Votre suite bureautique sous Linux.](assets/fr/cover.png)
+
+# Helion Suite
+
+Rédigez vos documents, analysez vos données, préparez vos présentations et prenez des notes. Quatre applications natives qui fonctionnent hors ligne.
+
+**Linux x86_64 · Rust · GTK 4 · libadwaita · AppImage · Flatpak**
+
+[Annonce](docs/ANNOUNCEMENT.fr.md) · [Installation](#install) · [Performances](#bench) · [Dépôts](#repos)
+
+## Applications
+
+| Helion | Compatibilité | RC | Exemple modifiable |
+| --- | --- | --- | --- |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.fr.md) | DOCX · PDF | 1.0.0-rc.6 | [DOCX](examples/fr/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.fr.md) | XLSX · CSV | 1.0.0-rc.23.3 | [XLSX](examples/fr/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.fr.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.16 | [MSLIDE](examples/fr/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.fr.md) | Markdown · PDF | 1.0.0-rc.2 | [MD](examples/fr/notes.md) |
+
+### Docs · Documents
+
+Rédigez des rapports avec des styles, des tableaux et des sauts de page. Modifiez vos fichiers DOCX et exportez-les en PDF. Ouvrez le rapport et passez du format A4 aux formats Lettre et Légal. Vérifiez les sauts de page dans les vignettes avant d’enregistrer le PDF.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fr/dark/docs.webp">
+  <img src="assets/fr/light/docs.webp" width="100%" alt="Rapport annuel avec tableau des ventes régionales et graphique en colonnes">
+</picture>
+
+
+### Sheets · Feuilles de calcul
+
+Comparez les montants grâce aux barres de données dans les cellules. Analysez les commandes avec des filtres, des formules et des tableaux croisés dynamiques. À partir de 16 trimestres de ventes fictives, Sheets estime les quatre suivants avec FORECAST.ETS.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fr/dark/sheets.webp">
+  <img src="assets/fr/light/sheets.webp" width="100%" alt="Commandes avec graphiques en colonnes, en courbe et en anneau par région">
+</picture>
+
+
+### Slides · Présentations
+
+Présentez vos résultats avec des graphiques en 3D, des transitions et des notes pour le présentateur. Partez d’un masque de diapositives, organisez les objets par calques et répétez avec les notes du présentateur. Enregistrez une copie au format PPTX ou ODP et vérifiez le résultat.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fr/dark/slides.webp">
+  <img src="assets/fr/light/slides.webp" width="100%" alt="Résultats trimestriels avec histogramme et graphique en anneau">
+</picture>
+
+[Donnez du relief aux données](assets/fr/light/materials.webp) · [3D](assets/fr/dark/materials.webp)
+
+
+### Notes · Notes
+
+Organisez des notes, liez des pages et créez des cartes flash. Identifiez chaque carnet par sa couverture. Choisissez un dossier lors de l'enregistrement. Les carnets sont stockés localement avec une synchronisation optionnelle via Nextcloud.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fr/dark/notes.webp">
+  <img src="assets/fr/light/notes.webp" width="100%" alt="Carnets avec couvertures illustrées">
+</picture>
+
+## Helion Core
+
+- **Docs · Sheets · Slides** — Choisissez un modèle ou ouvrez un fichier récent. Les applications partagent les paramètres de démarrage et d'impression.
+- **Nextcloud** — Connectez un dossier synchronisé ou votre serveur WebDAV. Vous pouvez également synchroniser des carnets entiers.
+- **MCP** — Choisissez les données accessibles à l’assistant et vérifiez ses propositions avant de les appliquer. Le fournisseur distant peut recevoir les textes et fichiers partagés. Vérifiez les autorisations avant la connexion.
+
+<a name="install"></a>
+
+## Installation
+
+Ces versions candidates sont en phase de test privé. Travaillez sur des copies de vos fichiers. La compilation nécessite un accès au dépôt de l’application et à Helion Core.
+
+**AppImage** · Autorisez l’exécution dans les propriétés du fichier, puis ouvrez-le par un double clic.
+
+**Flatpak** · Helion Docs · GNOME 51
+
+```sh
+flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
+```
+
+GNOME 51 est installé séparément si nécessaire. Le bac à sable peut limiter les agents locaux et les dossiers partagés. Si vous avez reçu une archive TAR, décompressez-la d’abord. Les paquets locaux ne sont pas signés.
+
+### Compatibilité
+
+Vous pouvez ouvrir les fichiers DOCX, XLSX et PPTX. Le formatage avancé peut varier. Vérifiez une copie avant de partager.
+
+- **Docs** — DOC binaire, ODT et documents chiffrés non pris en charge.
+- **Sheets** — Vérifiez les macros, connexions externes et prévisions ETS avec les données d’origine.
+- **Slides** — Gardez le fichier MSLIDE pour préserver les matériaux et le masque.
+- **Notes** — Le fichier Notes contient le texte en Markdown sans les couvertures.
+
+<a name="bench"></a>
+
+## Performances
+
+Médiane de 5 lancements avec un nouveau profil et le cache système actif. Fenêtre visible dans Xvfb et mémoire du processus principal une seconde après. Binaire natif hors paquet.
+
+Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
+
+| Helion | Démarrage | RSS | Exemple modifiable |
+| --- | ---: | ---: | ---: |
+| Docs | 318 ms | 174 MiB | DOCX · 390 ms |
+| Sheets | 287 ms | 169 MiB | XLSX · 308 ms |
+| Slides | 327 ms | 192 MiB | MSLIDE · 474 ms |
+| Notes | 556 ms | 215 MiB | — |
+
+[Démarrage · CSV](docs/startup.csv) · [Sheets RC 23.2 · CSV](docs/helion-sheets-rc23.2.csv)
+
+<a name="repos"></a>
+
+## Dépôts
+
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.fr.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.fr.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.fr.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.fr.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.fr.md) · [Helion Core](https://github.com/exo273/helion-core) · [Helion Landing](https://github.com/exo273/helion-landing)
+
+Comment Helion traite-t-il vos fichiers ? Essayez les exemples. En cas de différence, indiquez la version, votre distribution et les étapes à suivre pour la reproduire avec des données fictives.
