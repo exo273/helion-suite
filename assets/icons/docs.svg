@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<title>Helion Docs</title>
+<defs><linearGradient id="base" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#29caff"/><stop offset="0.500" stop-color="#267afa"/><stop offset="1.000" stop-color="#2744ca"/></linearGradient><linearGradient id="paper" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#eefcff"/><stop offset="0.500" stop-color="#b5e8ff"/><stop offset="1.000" stop-color="#74b6ff"/></linearGradient><linearGradient id="fold" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.500" stop-color="#fffefd"/><stop offset="1.000" stop-color="#b5e8ff"/></linearGradient><linearGradient id="rail" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#eefcff"/><stop offset="0.500" stop-color="#b5e8ff"/><stop offset="1.000" stop-color="#74b6ff"/></linearGradient><linearGradient id="ribbon" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff598"/><stop offset="0.500" stop-color="#ffbe40"/><stop offset="1.000" stop-color="#ff783e"/></linearGradient><path id="glyph" d="M34 10H76L107 41V105Q107 116 96 116H34Q21 116 21 103V23Q21 10 34 10Z"/></defs>
+<path d="M64 5C90 5 104 5 114 15C123 24 123 39 123 64S123 104 113 114C104 123 89 123 64 123S24 123 14 113C5 104 5 89 5 64S5 24 15 14C24 5 39 5 64 5Z" fill="url(#base)" stroke="#fff" stroke-opacity=".32" stroke-width="1.6"/>
+<g transform="translate(64 64) scale(.73) translate(-64 -64)">
+<use xlink:href="#glyph" transform="translate(0 6)" fill="#140835" opacity=".075" stroke="#140835" stroke-width="6"/><use xlink:href="#glyph" transform="translate(0 4)" fill="#140835" opacity=".075" stroke="#140835" stroke-width="4"/><use xlink:href="#glyph" transform="translate(0 2)" fill="#140835" opacity=".075" stroke="#140835" stroke-width="2"/>
+<use xlink:href="#glyph" fill="url(#paper)"/>
+
+<path d="M21 87L107 50V105Q107 116 96 116H34Q21 116 21 103Z" fill="#0645ce" opacity=".1"/>
+<path d="M73 12V37Q73 47 84 47H106V41Z" fill="#123d9c" opacity=".25"/>
+<path d="M76 10V31Q76 41 86 41H107Z" fill="url(#fold)"/>
+<path d="M39 38H56" stroke="#1353bb" stroke-width="10" stroke-linecap="round"/>
+<path d="M39 60H89M39 76H89M39 92H70" fill="none" stroke="#1353bb" stroke-linecap="round" stroke-width="6.5"/>
+
+<use xlink:href="#glyph" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="1.6" stroke-linejoin="round"/>
+</g></svg>

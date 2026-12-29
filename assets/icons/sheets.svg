@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<title>Helion Sheets</title>
+<defs><linearGradient id="base" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#47e6bb"/><stop offset="0.500" stop-color="#0db782"/><stop offset="1.000" stop-color="#04704f"/></linearGradient><linearGradient id="paper" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#ecfff8"/><stop offset="0.500" stop-color="#b1f8d9"/><stop offset="1.000" stop-color="#6bdcb0"/></linearGradient><linearGradient id="fold" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.500" stop-color="#fffefd"/><stop offset="1.000" stop-color="#b1f8d9"/></linearGradient><linearGradient id="rail" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#ecfff8"/><stop offset="0.500" stop-color="#b1f8d9"/><stop offset="1.000" stop-color="#6bdcb0"/></linearGradient><linearGradient id="ribbon" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff598"/><stop offset="0.500" stop-color="#ffbe40"/><stop offset="1.000" stop-color="#ff783e"/></linearGradient><path id="glyph" d="M23 15H105Q117 15 117 27V101Q117 113 105 113H23Q11 113 11 101V27Q11 15 23 15Z"/></defs>
+<path d="M64 5C90 5 104 5 114 15C123 24 123 39 123 64S123 104 113 114C104 123 89 123 64 123S24 123 14 113C5 104 5 89 5 64S5 24 15 14C24 5 39 5 64 5Z" fill="url(#base)" stroke="#fff" stroke-opacity=".32" stroke-width="1.6"/>
+<g transform="translate(64 64) scale(.73) translate(-64 -64)">
+<use xlink:href="#glyph" transform="translate(0 6)" fill="#140835" opacity=".075" stroke="#140835" stroke-width="6"/><use xlink:href="#glyph" transform="translate(0 4)" fill="#140835" opacity=".075" stroke="#140835" stroke-width="4"/><use xlink:href="#glyph" transform="translate(0 2)" fill="#140835" opacity=".075" stroke="#140835" stroke-width="2"/>
+<use xlink:href="#glyph" fill="url(#paper)"/>
+
+<path d="M11 38V27Q11 15 23 15H105Q117 15 117 27V38Z" fill="url(#fold)"/>
+<path d="M34 38V113H23Q11 113 11 101V38Z" fill="#00694f" opacity=".2"/>
+<path d="M34 38V113M75 38V113M11 63H117M11 88H117" fill="none" stroke="#00654e" stroke-opacity=".58" stroke-width="4"/>
+<rect x="34" y="38" width="41" height="25" fill="#00654e" opacity=".36"/>
+<rect x="34" y="38" width="41" height="25" fill="none" stroke="#00654e" stroke-width="5" rx="2"/>
+<circle cx="75" cy="63" r="6.5" fill="#00654e"/>
+
+<use xlink:href="#glyph" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="1.6" stroke-linejoin="round"/>
+</g></svg>

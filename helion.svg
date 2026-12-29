@@ -1,10 +1,6 @@
-<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52baff"/><stop offset=".48" stop-color="#4368ff"/><stop offset="1" stop-color="#4220cb"/></linearGradient>
-<linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7432ec"/><stop offset=".5" stop-color="#c04af6"/><stop offset="1" stop-color="#ff8271"/></linearGradient>
-<linearGradient id="c"><stop stop-color="#538dff"/><stop offset=".5" stop-color="#835bfc"/><stop offset="1" stop-color="#fa69bd"/></linearGradient>
-</defs>
-<path fill="url(#a)" d="M3 12Q3 7 8 5L18 1V35Q18 40 13 42L3 46Z"/>
-<path fill="url(#b)" d="M30 13Q30 8 35 6L45 2V36Q45 41 40 43L30 47Z"/>
-<path fill="url(#c)" d="M3 31Q3 26 8 24L40 11Q45 9 45 5V18Q45 23 40 25L8 38Q3 40 3 44Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#7154F5">
+  <title>Helion Suite</title>
+  <path d="M3 6Q3 3 6 3H12Q16 3 16 7V11C16 16 13 18 13 24S16 32 16 37V41Q16 45 12 45H6Q3 45 3 42Z
+           M45 6Q45 3 42 3H36Q32 3 32 7V11C32 16 35 18 35 24S32 32 32 37V41Q32 45 36 45H42Q45 45 45 42Z"/>
+  <circle cx="24" cy="24" r="7.5"/>
 </svg>

@@ -1,21 +1,100 @@
-<img src="helion.svg" width="72" alt="">
+<p align="center"><strong>Español</strong> · <a href="README.en.md">English</a></p>
+
+![Helion Suite · Tu oficina en Linux. Sheets y Slides con un informe trimestral](assets/es/cover.png)
 
 # Helion Suite
 
-Aplicaciones de productividad para Linux desarrolladas en Rust con GTK4 y libadwaita. Cada aplicación mantiene su código, instrucciones de compilación y versiones en su propio repositorio.
+Escribe un informe, revisa las cifras y presenta los resultados desde tu escritorio Linux. Helion reúne cuatro aplicaciones nativas hechas con **Rust, GTK 4 y libadwaita**. Puedes instalar cada una por separado, trabajar sin conexión y guardar tus archivos sin crear una cuenta.
+
+**1.0 en pruebas · Linux x86_64 · AppImage y Flatpak**
+
+[Anuncio](docs/ANNOUNCEMENT.md) · [Aplicaciones](#aplicaciones) · [Cómo probar Helion](#pruebas) · [Rendimiento](#rendimiento) · [Repositorios](#repositorios)
 
 ## Aplicaciones
 
-| Repositorio | Funciones |
-| --- | --- |
-| [Helion Docs](https://github.com/exo273/helion-docs) | Documentos paginados, estilos, tablas y gráficos |
-| [Helion Sheets](https://github.com/exo273/helion-sheets) | Hojas de cálculo, tablas dinámicas y pronósticos ETS |
-| [Helion Slides](https://github.com/exo273/helion-slides) | Presentaciones, gráficos 3D y notas del orador |
-| [Helion Notes](https://github.com/exo273/helion-notes) | Espacios de trabajo, páginas y tarjetas |
+Elige una aplicación para ver su código o descarga un ejemplo desde la última columna. En GitHub, usa **Download raw file** para obtener el archivo original.
 
-## Componentes compartidos
+| Aplicación | Qué puedes hacer | Versión | Ejemplo |
+| --- | --- | --- | --- |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs) | Maquetar documentos y exportar PDF | 1.0.0-rc.6 | [DOCX](examples/es/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets) | Analizar datos y estimar tendencias | 1.0.0-rc.23.3 | [XLSX](examples/es/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides) | Diseñar diapositivas y ensayar | 1.0.0-rc.16 | [MSLIDE](examples/es/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes) | Organizar apuntes y estudiar | 1.0.0-rc.2 | [MD](examples/es/notes.md) |
 
-- [Helion Core](https://github.com/exo273/helion-core) reúne las integraciones y la configuración común de la suite.
-- [Helion Landing](https://github.com/exo273/helion-landing) contiene el sitio web de Helion Suite.
+### Docs · Del borrador al PDF
 
-El acceso a cada repositorio privado se gestiona por separado.
+Abre un DOCX, ajusta los estilos y comprueba dónde termina cada página antes de imprimir. Cambia entre A4, Carta y Legal, inserta tablas y gráficos, y guarda una copia en PDF.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/es/dark/docs.webp">
+  <img src="assets/es/light/docs.webp" width="100%" alt="Documento paginado en Helion Docs">
+</picture>
+
+### Sheets · De los pedidos al pronóstico
+
+Abre el ejemplo XLSX y filtra los pedidos. Las barras dentro de las celdas permiten comparar importes de un vistazo. Para investigar una tendencia, agrupa datos en una tabla dinámica y usa **FORECAST.ETS** sobre una serie temporal.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/es/dark/sheets.webp">
+  <img src="assets/es/light/sheets.webp" width="100%" alt="Libro de ventas con barras de datos en Helion Sheets">
+</picture>
+
+### Slides · Presenta los resultados
+
+Edita las cifras de un gráfico y revisa la vista previa al instante. Ajusta transparencia, profundidad e iluminación en el [editor de materiales](assets/es/light/materials.webp) ([modo oscuro](assets/es/dark/materials.webp)). Ensaya con las notas del orador y conserva el original en MSLIDE para volver a editar los acabados.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/es/dark/slides.webp">
+  <img src="assets/es/light/slides.webp" width="100%" alt="Diapositiva con gráficos de barras y anillo en Helion Slides">
+</picture>
+
+### Notes · Un espacio para cada proyecto
+
+Organiza cuadernos por espacios, enlaza subpáginas y convierte apuntes en tarjetas de estudio. Exporta a PDF con índice y subpáginas. El ejemplo Markdown contiene solo el texto.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/es/dark/notes.webp">
+  <img src="assets/es/light/notes.webp" width="100%" alt="Cuaderno de trabajo en Helion Notes">
+</picture>
+
+## Un escritorio compartido
+
+- **Inicio y plantillas.** Docs, Sheets y Slides comparten preferencias de impresión y ofrecen 16 plantillas, desde actas de reunión hasta planes de ahorro y presentaciones.
+- **Nextcloud opcional.** Trabaja en una carpeta sincronizada o configura WebDAV. En Notes puedes sincronizar espacios completos.
+- **Chat y MCP.** Conecta un agente compatible desde la configuración. Si usas un proveedor remoto, puede recibir el contenido que compartas. [Ver el panel de chat](assets/es/light/core.webp) · [Modo oscuro](assets/es/dark/core.webp) · [Configuración de Core](https://github.com/exo273/helion-core).
+
+## Pruebas
+
+Estas versiones candidatas están en pruebas privadas. Los paquetes aún no están publicados. Si tienes acceso al código, encontrarás las instrucciones de compilación en cada repositorio.
+
+**Si ya recibiste un paquete**, comprueba su SHA-256 con las sumas de esa misma entrega. Las RC locales están sin firmar. Para AppImage, activa el permiso de ejecución en las propiedades del archivo. Para Flatpak, abre el archivo con el gestor de software o usa este ejemplo para Docs.
+
+```sh
+flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
+```
+
+Flatpak puede requerir la plataforma GNOME 51 y limitar el acceso a agentes locales o carpetas compartidas.
+
+**Compatibilidad con Microsoft Office.** Trabaja sobre copias de tus DOCX, XLSX y PPTX. Comprueba la paginación, las macros, los enlaces externos y los efectos al intercambiar archivos. Docs no admite DOC binario, ODT ni documentos cifrados.
+
+## Rendimiento
+
+Mediana de cinco arranques por aplicación en Linux x86_64 con un Xeon E5-2650 v2. Medimos hasta que apareció la ventana en Xvfb con Cairo, con perfil nuevo y caché del sistema activa. La memoria corresponde al proceso principal un segundo después.
+
+| Aplicación | Inicio | Memoria RSS | Apertura del ejemplo |
+| --- | ---: | ---: | ---: |
+| Docs | 318 ms | 174 MiB | DOCX · 390 ms |
+| Sheets | 287 ms | 169 MiB | XLSX · 308 ms |
+| Slides | 327 ms | 192 MiB | MSLIDE · 474 ms |
+| Notes | 556 ms | 215 MiB | — |
+
+Se midieron binarios nativos sin empaquetar. [35 mediciones de arranque y apertura](docs/startup.csv) · [Prueba independiente de cálculo en Sheets RC 23.2](docs/helion-sheets-rc23.2.csv).
+
+## Repositorios
+
+Los cuatro repositorios de aplicaciones están enlazados en [Aplicaciones](#aplicaciones). El acceso a cada proyecto privado se gestiona por separado.
+
+- [Helion Core](https://github.com/exo273/helion-core) — Configuración, sincronización y agentes.
+- [Helion Landing](https://github.com/exo273/helion-landing) — Sitio web y catálogo de la suite.
+
+¿Encontraste un problema? Abre una incidencia en el repositorio de la aplicación o en este proyecto. Incluye la versión, tu distribución y los pasos para reproducirlo. Usa datos ficticios al compartir ejemplos.
