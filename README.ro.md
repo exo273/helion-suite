@@ -82,7 +82,7 @@ Versiune candidată. Lucrează pe copii ale fișierelor.
 flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
 ```
 
-GNOME 51 se instalează separat dacă este necesar. Izolarea poate limita agenții locali și folderele partajate. Dacă ai primit o arhivă TAR, extrage mai întâi conținutul. Pachetele locale nu sunt semnate.
+GNOME 51 se instalează separat dacă este necesar. Izolarea poate limita agenții locali și folderele partajate. Dacă ai primit o arhivă TAR, extrage mai întâi conținutul.
 
 ### Compatibilitate
 
@@ -117,6 +117,19 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 [Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ro.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ro.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ro.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ro.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ro.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Cum se descurcă Helion cu fișierele tale? Începe cu exemplele. Dacă observi diferențe, indică versiunea, distribuția și pașii de reproducere cu date fictive.
+
+## Verificarea semnăturii
+
+Descarcă pachetul și fișierul .sigstore.json aferent în același dosar. Înainte de deschidere, rulează Cosign 3 cu numele exact al pachetului. Continuă doar dacă apare `Verified OK`.
+
+```sh
+file='Helion-Suite-RC-AppImage-x86_64.tar'
+cosign verify-blob --bundle "$file.sigstore.json" \
+  --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
+```
+
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
 
 ## Licență
 

@@ -82,7 +82,7 @@
 flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
 ```
 
-Το GNOME 51 εγκαθίσταται χωριστά αν απαιτείται. Η απομόνωση μπορεί να περιορίσει τους τοπικούς βοηθούς και τους κοινόχρηστους φακέλους. Αν λάβατε αρχείο TAR, αποσυμπιέστε το πρώτα. Τα τοπικά πακέτα δεν είναι υπογεγραμμένα.
+Το GNOME 51 εγκαθίσταται χωριστά αν απαιτείται. Η απομόνωση μπορεί να περιορίσει τους τοπικούς βοηθούς και τους κοινόχρηστους φακέλους. Αν λάβατε αρχείο TAR, αποσυμπιέστε το πρώτα.
 
 ### Συμβατότητα
 
@@ -117,6 +117,19 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 [Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.el.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.el.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.el.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.el.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.el.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
 
 Πώς χειρίζεται το Helion τα αρχεία σας; Δοκιμάστε πρώτα τα παραδείγματα. Αν δείτε διαφορές, αναφέρετε την έκδοση, τη διανομή και τα βήματα αναπαραγωγής με πλασματικά δεδομένα.
+
+## Επαλήθευση υπογραφής
+
+Αποθηκεύστε το πακέτο και το αντίστοιχο αρχείο .sigstore.json στον ίδιο φάκελο. Πριν το ανοίξετε, εκτελέστε το Cosign 3 με το ακριβές όνομα του πακέτου. Συνεχίστε μόνο αν εμφανιστεί `Verified OK`.
+
+```sh
+file='Helion-Suite-RC-AppImage-x86_64.tar'
+cosign verify-blob --bundle "$file.sigstore.json" \
+  --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
+```
+
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
 
 ## Άδεια χρήσης
 

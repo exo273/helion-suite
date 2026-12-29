@@ -69,7 +69,7 @@ Organize notebooks into spaces, link nested pages and turn notes into flashcards
 
 Release candidate. Work on copies of your files.
 
-**If you received a package**, verify its SHA-256 against the checksums for that build. Local RC packages are unsigned. For AppImage, enable execution in file properties. For Flatpak, open the file in your software manager or use this Docs example.
+**If you received a package**, verify its SHA-256 against the checksums for that build. For AppImage, enable execution in file properties. For Flatpak, open the file in your software manager or use this Docs example.
 
 ```sh
 flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
@@ -100,6 +100,19 @@ Tests used unpackaged native binaries. [35 launch and file opening measurements]
 - [gethelion.app](https://gethelion.app)
 
 Found a problem? Open an issue in the app repository or here. Include your version, distribution and steps to reproduce. Use fictional data in examples.
+
+## Verify the signature
+
+Download the package and its .sigstore.json file to the same folder. Before opening it, run Cosign 3 with the exact package name. Proceed only if you see `Verified OK`.
+
+```sh
+file='Helion-Suite-RC-AppImage-x86_64.tar'
+cosign verify-blob --bundle "$file.sigstore.json" \
+  --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
+```
+
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
 
 ## License
 

@@ -69,7 +69,7 @@ Organiza cuadernos por espacios, enlaza subpáginas y convierte apuntes en tarje
 
 Versión candidata. Trabaja con copias de tus archivos.
 
-**Si ya recibiste un paquete**, comprueba su SHA-256 con las sumas de esa misma entrega. Las RC locales están sin firmar. Para AppImage, activa el permiso de ejecución en las propiedades del archivo. Para Flatpak, abre el archivo con el gestor de software o usa este ejemplo para Docs.
+**Si ya recibiste un paquete**, comprueba su SHA-256 con las sumas de esa misma entrega. Para AppImage, activa el permiso de ejecución en las propiedades del archivo. Para Flatpak, abre el archivo con el gestor de software o usa este ejemplo para Docs.
 
 ```sh
 flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
@@ -100,6 +100,19 @@ Se midieron binarios nativos sin empaquetar. [35 mediciones de arranque y apertu
 - [gethelion.app](https://gethelion.app)
 
 ¿Encontraste un problema? Abre una incidencia en el repositorio de la aplicación o en este proyecto. Incluye la versión, tu distribución y los pasos para reproducirlo. Usa datos ficticios al compartir ejemplos.
+
+## Verificar la firma
+
+Descarga el paquete y su archivo .sigstore.json en la misma carpeta. Antes de abrirlo, usa Cosign 3 con el nombre exacto del paquete. Continúa solo si aparece `Verified OK`.
+
+```sh
+file='Helion-Suite-RC-AppImage-x86_64.tar'
+cosign verify-blob --bundle "$file.sigstore.json" \
+  --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
+```
+
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
 
 ## Licencia
 
