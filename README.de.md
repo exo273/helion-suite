@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Herunterladen · 1.0.0-rc.3](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.3)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (AppImage, QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Herunterladen · 1.0.0-rc.27](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.27)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC27](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Schreiben Sie Dokumente, analysieren Sie Daten, erstellen Sie Präsentationen und machen Sie sich Notizen. Vier native Anwendungen, die offline funktionieren.
 
@@ -16,10 +16,10 @@ Schreiben Sie Dokumente, analysieren Sie Daten, erstellen Sie Präsentationen un
 
 | Helion | Kompatibilität | RC | Bearbeitbares Beispiel |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.de.md) | DOCX · PDF | 1.0.0-rc.6 | [DOCX](examples/de/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.de.md) | XLSX · CSV | 1.0.0-rc.23.3 | [XLSX](examples/de/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.de.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.16 | [MSLIDE](examples/de/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.de.md) | Markdown · PDF | 1.0.0-rc.2 | [MD](examples/de/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.de.md) | DOCX · PDF | 1.0.0-rc.27 | [DOCX](examples/de/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.de.md) | XLSX · CSV | 1.0.0-rc.27 | [XLSX](examples/de/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.de.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.27 | [MSLIDE](examples/de/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.de.md) | Markdown · PDF | 1.0.0-rc.27 | [MD](examples/de/notes.md) |
 
 ### Docs · Dokumente
 
@@ -79,7 +79,7 @@ Vorabversion. Arbeiten Sie mit Kopien Ihrer Dateien.
 **Flatpak** · Helion Docs · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.27-x86_64.flatpak
 ```
 
 GNOME 51 wird bei Bedarf separat installiert. Die Sandbox kann lokale Agenten und gemeinsame Ordner einschränken. Entpacken Sie gegebenenfalls zuerst das TAR-Archiv.
@@ -123,7 +123,7 @@ Wie kommt Helion mit Ihren Dateien zurecht? Probieren Sie zuerst die Beispiele a
 Laden Sie das Paket und die zugehörige Datei .sigstore.json in denselben Ordner. Prüfen Sie es vor dem Öffnen mit Cosign 3 und dem genauen Paketnamen. Fahren Sie nur fort bei der Meldung `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.6-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.27-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

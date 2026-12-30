@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Λήψη · 1.0.0-rc.3](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.3)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (AppImage, QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Λήψη · 1.0.0-rc.27](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.27)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC27](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Γράψτε έγγραφα, αναλύστε δεδομένα, δημιουργήστε παρουσιάσεις και κρατήστε σημειώσεις. Τέσσερις ιθαγενείς εφαρμογές που λειτουργούν εκτός σύνδεσης.
 
@@ -16,10 +16,10 @@
 
 | Helion | Συμβατότητα | RC | Επεξεργάσιμο δείγμα |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.el.md) | DOCX · PDF | 1.0.0-rc.6 | [DOCX](examples/el/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.el.md) | XLSX · CSV | 1.0.0-rc.23.3 | [XLSX](examples/el/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.el.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.16 | [MSLIDE](examples/el/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.el.md) | Markdown · PDF | 1.0.0-rc.2 | [MD](examples/el/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.el.md) | DOCX · PDF | 1.0.0-rc.27 | [DOCX](examples/el/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.el.md) | XLSX · CSV | 1.0.0-rc.27 | [XLSX](examples/el/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.el.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.27 | [MSLIDE](examples/el/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.el.md) | Markdown · PDF | 1.0.0-rc.27 | [MD](examples/el/notes.md) |
 
 ### Docs · Έγγραφα
 
@@ -79,7 +79,7 @@
 **Flatpak** · Helion Docs · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.27-x86_64.flatpak
 ```
 
 Το GNOME 51 εγκαθίσταται χωριστά αν απαιτείται. Η απομόνωση μπορεί να περιορίσει τους τοπικούς βοηθούς και τους κοινόχρηστους φακέλους. Αν λάβατε αρχείο TAR, αποσυμπιέστε το πρώτα.
@@ -123,7 +123,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 Αποθηκεύστε το πακέτο και το αντίστοιχο αρχείο .sigstore.json στον ίδιο φάκελο. Πριν το ανοίξετε, εκτελέστε το Cosign 3 με το ακριβές όνομα του πακέτου. Συνεχίστε μόνο αν εμφανιστεί `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.6-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.27-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

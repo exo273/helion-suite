@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Завантажити · 1.0.0-rc.3](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.3)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (AppImage, QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Завантажити · 1.0.0-rc.27](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.27)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC27](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Пишіть документи, аналізуйте дані, створюйте презентації та робіть нотатки. Чотири програми для Linux, що працюють без інтернету.
 
@@ -16,10 +16,10 @@
 
 | Helion | Сумісність | RC | Приклад для редагування |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.uk.md) | DOCX · PDF | 1.0.0-rc.6 | [DOCX](examples/uk/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.uk.md) | XLSX · CSV | 1.0.0-rc.23.3 | [XLSX](examples/uk/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.uk.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.16 | [MSLIDE](examples/uk/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.uk.md) | Markdown · PDF | 1.0.0-rc.2 | [MD](examples/uk/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.uk.md) | DOCX · PDF | 1.0.0-rc.27 | [DOCX](examples/uk/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.uk.md) | XLSX · CSV | 1.0.0-rc.27 | [XLSX](examples/uk/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.uk.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.27 | [MSLIDE](examples/uk/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.uk.md) | Markdown · PDF | 1.0.0-rc.27 | [MD](examples/uk/notes.md) |
 
 ### Docs · Документи
 
@@ -79,7 +79,7 @@
 **Flatpak** · Helion Docs · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.6-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.27-x86_64.flatpak
 ```
 
 За потреби GNOME 51 встановлюється окремо. Ізоляція може обмежити локальних агентів і спільні папки. Якщо ви отримали архів TAR, спочатку розпакуйте його.
@@ -123,7 +123,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 Завантажте пакунок і відповідний файл .sigstore.json в одну папку. Перед відкриттям запустіть Cosign 3 із точною назвою пакунка. Продовжуйте лише після появи повідомлення `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.6-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.27-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
