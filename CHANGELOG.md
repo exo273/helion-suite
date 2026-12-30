@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.17 · Unreleased
+
+All 118 OpenDocument samples retained their page counts in LibreOffice. Extracted words matched in order in 96 files, up from 81. Of 199 original pages, 98 matched at 640 pixels, up from 82. This measures LibreOffice print output, not editor fidelity or formula correctness.
+
 ## Helion Suite 1.0.0-rc.16 · Unreleased
 
 The OpenDocument corpus now includes 18 internal and 100 external files. All 118 opened and saved. LibreOffice PDF comparisons retained page counts in 111 files, extracted word order and content in 81, and matched 82 of 199 original pages at 640 pixels, including all 59 previous reference pages with the Writer revision color controlled. GTK viewport snapshots are reviewed separately. Full fidelity remains open.
