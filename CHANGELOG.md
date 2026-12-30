@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.9 · Unreleased
+
+Slides adds ODP timing for three transitions and five object effects, shared and local Helion masters for footers, numbering and logos, and improved editable chart exchange. Impress round-trip checks cover timing, master decorations and five chart types. Complex third-party layouts and custom animations can still change.
+
 ## Helion Suite 1.0.0-rc.8 · Unreleased
 
 Docs adds ODT support for tracked text edits, anchored comments, footnotes, endnotes, paragraph bookmarks, cross-references, heading-based tables of contents and multi-column sections. Writer round-trip tests cover revision decisions and index updates. Comment threads, formatting revisions and complex section layouts still have limitations.
