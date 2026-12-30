@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+The four apps now start in English unless a language was already selected. Their settings support 14 interface languages and custom icons. Notes brings preferences together in one window. Docs, Slides and Sheets translate sample content and open OpenDocument templates as new files.
+
+Packaging scripts build AppImage and Flatpak bundles. ARM64 previews were tested under QEMU emulation only. Native hardware performance and graphics remain unverified.
+
+## Cambios pendientes de publicación
+
+Las cuatro apps se inician en inglés si no se ha elegido otro idioma. Admiten 14 idiomas e iconos personalizados. Notes reúne las preferencias en una ventana. Docs, Slides y Sheets traducen el contenido de ejemplo y abren las plantillas de OpenDocument como archivos nuevos.
+
+Los scripts generan paquetes AppImage y Flatpak. Las pruebas de ARM64 se hicieron únicamente bajo emulación con QEMU. Quedan por validar los gráficos y el rendimiento en hardware nativo.
+
 ## Helion Suite 1.0.0-rc.1 · Linux x86_64
 
 Download and extract the AppImage or Flatpak TAR. Each archive includes all four apps. To install just one, follow its link.
