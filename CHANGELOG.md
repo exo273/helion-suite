@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.14 · Unreleased
+
+OpenDocument improvements cover empty paragraph metrics in Docs, localized print fields in Sheets and master backgrounds and text spacing in Slides. Six external test cases extend coverage of lists, drawings, indentation, backgrounds, dates and merged cells.
+
 ## Helion Suite 1.0.0-rc.13 · Unreleased
 
 Docs retains pictures in paragraph-anchored Writer text frames. Sheets improves Calc row heights, font styling and date alignment. Slides preserves Impress text insets and paragraph spacing. Nested picture display in Docs and exact text positioning remain incomplete.
