@@ -35,7 +35,7 @@ jobs:
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p SHA256SUMS
           echo "$EXPECTED  SHA256SUMS" | sha256sum -c -
           while read -r hash file; do
-            [[ "$hash" =~ ^[0-9a-f]{64}$ && "$file" =~ ^Helion-[a-zA-Z0-9._-]+[.](AppImage|flatpak|tar)$ ]]
+            [[ "$hash" =~ ^[0-9a-f]{64}$ && "$file" =~ ^Helion-[a-zA-Z0-9._-]+[.](AppImage([.]zsync)?|flatpak|tar)$ ]]
             gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$file"
           done < SHA256SUMS
           sha256sum --strict --check SHA256SUMS
