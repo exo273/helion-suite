@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.7 · Unreleased
+
+Sheets adds ODS validation rules, five editable single-series chart types and native DataPilot reports with one measure per report and one report per destination sheet. Complex reports may retain only visible values. Conditional formatting uses LibreOffice extensions. New tests check that editing source cells still updates linked data after a LibreOffice Calc round trip.
+
 ## Helion Suite 1.0.0-rc.6 · Unreleased
 
 Sheets improves ODS exchange for OpenFormula array literals, numeric currencies, fractional seconds and elapsed time. Explicit date-time offsets are normalized to UTC. The original zone and exact display mask may change. The validation workflow now includes a LibreOffice Calc round trip for three new examples.
