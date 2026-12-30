@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.6 · Unreleased
+
+Sheets improves ODS exchange for OpenFormula array literals, numeric currencies, fractional seconds and elapsed time. Explicit date-time offsets are normalized to UTC. The original zone and exact display mask may change. The validation workflow now includes a LibreOffice Calc round trip for three new examples.
+
 ## Helion Suite 1.0.0-rc.5 · Unreleased
 
 Docs, Sheets and Slides open imported OpenDocument files for editing as copies. Ctrl+S prompts for a destination on the first save. Keep the original for features that cannot yet be reproduced in a copy. Docs and Sheets list detected risks, and Slides reports unsupported objects and custom slide names.
