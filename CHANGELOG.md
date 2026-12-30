@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.25 · Unreleased
+
+Preserve mixed chart series and secondary axes in Sheets, compound curves in Slides and bottom anchors across paper edits in Docs. The 118 reference files retained page counts, with 145 of 199 identical rendered pages at 640 px. All four additional pages matched separately. Passed 291 standard tests and three interoperability checks.
+
 ## Helion Suite 1.0.0-rc.24 · Unreleased
 
 All 118 OpenDocument round trips kept their page counts. Extracted words matched in order in 115 files. Identical pages rose from 141 to 145 of 199 at 640 px. Strict validation passed for 112 packages. This milestone improves native chart formatting, linked series, rotated vector shapes and vertical positioning. All 288 standard tests and four additional interoperability checks passed.
