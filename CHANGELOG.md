@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.16 · Unreleased
+
+The OpenDocument corpus now includes 18 internal and 100 external files. All 118 opened and saved. LibreOffice PDF comparisons retained page counts in 111 files, extracted word order and content in 81, and matched 82 of 199 original pages at 640 pixels, including all 59 previous reference pages with the Writer revision color controlled. GTK viewport snapshots are reviewed separately. Full fidelity remains open.
+
 ## Helion Suite 1.0.0-rc.15 · Unreleased
 
 All 59 pages across 29 OpenDocument fixtures matched at 640 pixels after controlling the revision author color in Writer. This compares LibreOffice PDF output before and after Helion file exchange. It does not measure editor rendering or guarantee full format support.
