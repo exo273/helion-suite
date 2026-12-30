@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Baixar · 1.0.0-rc.1](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.1)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · OpenDocument (ODT, ODS, ODP)
+**[Baixar · 1.0.0-rc.3](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.3)** · [Changelog](CHANGELOG.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (AppImage, QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Escreve documentos, analisa dados, cria apresentações e toma notas. Quatro aplicações nativas que funcionam offline.
 
@@ -123,7 +123,7 @@ Como funciona o Helion com os teus ficheiros? Começa pelos exemplos. Se encontr
 Baixe o pacote e o arquivo .sigstore.json correspondente na mesma pasta. Antes de abrir o pacote, use o Cosign 3 com o nome exato do arquivo. Continue apenas se aparecer `Verified OK`.
 
 ```sh
-file='Helion-Suite-RC-AppImage-x86_64.tar'
+file='Helion-Docs-1.0.0-rc.6-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
