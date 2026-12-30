@@ -1,5 +1,11 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.5 · Unreleased
+
+Docs, Sheets and Slides open imported OpenDocument files for editing as copies. Ctrl+S prompts for a destination on the first save. Keep the original for features that cannot yet be reproduced in a copy. Docs and Sheets list detected risks, and Slides reports unsupported objects and custom slide names.
+
+Sheets declares ODS columns before rows. Slides exports ODP table cell alignment using the standard style attribute. The three app repositories include ODF 1.3 schema and manifest checks covering nine generated samples. These checks cover package structure and do not guarantee lossless editing.
+
 ## Helion Suite 1.0.0-rc.3 · Linux · English
 
 AppImage builds now embed an update channel per app and architecture. The release tools generate and verify a separate zsync index for each image and accept these indexes for signing.
