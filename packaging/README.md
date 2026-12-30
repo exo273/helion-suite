@@ -1,4 +1,4 @@
-# AppImages de Helion
+# AppImage y Flatpak de Helion
 
 Los cuatro productos se empaquetan por separado. Se esperan repositorios hermanos llamados HelionDocs, HelionNotes, HelionSheets y HelionSlides. Para usar otra ubicación, asigna HELION_SRC a la raíz de la aplicación.
 
@@ -56,3 +56,17 @@ Antes de publicar para ARM64, abre las imágenes directamente en un dispositivo 
 The Docs rc.6, Sheets rc.23.3, Slides rc.16 and Notes rc.2 previews were tested on x86_64 Linux with **QEMU user-mode emulation and an Xvfb virtual display**. The processes shared the host kernel. Testing did not include a full VM with an ARM64 guest kernel or physical ARM64 hardware.
 
 We checked extraction, reported versions, the bundled loader, Sharun and initial windows under X11 with software rendering. We invoked QEMU explicitly for ARM64 processes. Native FUSE mounting, GPU acceleration, Wayland, device drivers, printing, WebKit workflows and performance still require validation on real ARM64 hardware. These results apply only to the tested previews.
+
+## Flatpak local
+
+Se requiere Flatpak con org.gnome.Platform 51 instalado para la arquitectura del equipo, además de desktop-file-utils. Desde la raíz de HelionSuite, ejecuta lo siguiente para crear los paquetes de la rama beta en `dist/`.
+
+```bash
+for app in Docs Slides Sheets Notes; do
+  ./packaging/flatpak.sh "$app" || exit 1
+done
+```
+
+El script compila cada aplicación con Cargo y su archivo de bloqueo. Para reutilizar los mismos binarios que AppImage, define `BIN_DIR` con la ruta absoluta de la carpeta de binarios actualizados. Las traducciones van integradas en los ejecutables. Si cambias los catálogos, vuelve a compilarlos antes de empaquetar. Usa `OUTPATH` para elegir el directorio de salida.
+
+La generación comprueba las bibliotecas y la versión dentro del entorno de ejecución. Los paquetes son locales y se generan sin firmar.
