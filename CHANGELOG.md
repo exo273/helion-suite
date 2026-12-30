@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.13 · Unreleased
+
+Docs retains pictures in paragraph-anchored Writer text frames. Sheets improves Calc row heights, font styling and date alignment. Slides preserves Impress text insets and paragraph spacing. Nested picture display in Docs and exact text positioning remain incomplete.
+
 ## Helion Suite 1.0.0-rc.12 · Unreleased
 
 Docs improves Writer typography and table layout. Sheets preserves per-sheet print settings in ODS. Slides exchanges editable nested lists in ODP. All 23 local samples kept their page counts and extracted word sequences. Pixel comparisons at 640 pixels on the longest side matched 44 of 44 reference pages and 3 of 9 external pages. Tracked revisions were compared with a common LibreOffice profile. These checks cover static output only.
