@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Helion Suite 1.0.0-rc.3 · Linux · English
 
 AppImage builds now embed an update channel per app and architecture. The release tools generate and verify a separate zsync index for each image and accept these indexes for signing.
 
@@ -8,7 +8,7 @@ The four apps now start in English unless a language was already selected. Their
 
 Packaging scripts build AppImage and Flatpak bundles. ARM64 previews were tested under QEMU emulation only. Native hardware performance and graphics remain unverified.
 
-## Cambios pendientes de publicación
+## Helion Suite 1.0.0-rc.3 · Linux · Español
 
 Las AppImages incorporan un canal de actualización por aplicación y arquitectura. Las herramientas de publicación generan y verifican un índice zsync para cada imagen y permiten firmarlo por separado.
 
