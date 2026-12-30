@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.19 · Unreleased
+
+The OpenDocument round trip retained page counts for all 118 files. Extracted words matched in order for 110 files, up from 103 in RC18. Raster comparisons matched on 107 of 199 pages, up from 104. Four files differ in word order and four in extracted text, including dynamic fields. These checks measure LibreOffice PDF output, not formula equivalence or GTK rendering. All 275 regular tests and four additional interoperability tests passed.
+
 ## Helion Suite 1.0.0-rc.18 · Unreleased
 
 In the 118-file OpenDocument corpus, all page counts remained stable. Extracted words matched in order in 103 files, up from 96. LibreOffice print comparisons matched 104 of 199 pages at 640 pixels, up from 98. These are fixture results, not a guarantee of full compatibility.
