@@ -3,6 +3,9 @@ set -euo pipefail
 # Cross-package a release binary with a Debian ARM64 sysroot.
 app=${1:?Expected Docs, Slides, Sheets or Notes}
 case "$app" in Docs|Slides|Sheets|Notes) ;; *) exit 2;; esac
+source "$(dirname "$0")/zsync.sh"
+command -v zsyncmake >/dev/null
+info=$(helion_update_info "$app" aarch64)
 name=helion-${app,,}
 src=$(realpath "${HELION_SRC:-$(dirname "$0")/../../Helion$app}")
 binary=$(realpath "${BIN_DIR:?Set BIN_DIR}/$name")
@@ -97,5 +100,7 @@ chmod +x "$dir/AppRun"
 "$qemu" "$dir/sharun" -g
 "$qemu" "$dir/lib/ld-linux-aarch64.so.1" --library-path "$dir/lib" "$dir/shared/bin/$name" --version
 dest="$out/Helion-$app-$version-aarch64.AppImage"
-ARCH=aarch64 "$tool" --runtime-file "$runtime" --comp zstd --mksquashfs-opt=-processors --mksquashfs-opt=4 "$dir" "$dest"
+ARCH=aarch64 "$tool" -u "$info" --runtime-file "$runtime" --comp zstd --mksquashfs-opt=-processors --mksquashfs-opt=4 "$dir" "$dest"
+[[ $("$qemu" "$dest" --appimage-updateinformation) == "$info" ]]
+helion_zsync "$dest"
 file "$dest"

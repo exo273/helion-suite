@@ -17,6 +17,10 @@ binary=$(realpath "$BIN_DIR/$name")
 version=$("$binary" --version | awk '{print $3}')
 test -n "$version"
 export OUTNAME=Helion-$app-$version-$arch.AppImage
+source "$(dirname "$0")/zsync.sh"
+command -v zsyncmake >/dev/null
+UPINFO=$(helion_update_info "$app" "$arch")
+export UPINFO
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$tmp"
@@ -63,4 +67,6 @@ fi
 "$APPDIR/AppRun" --version
 sh quick-sharun --make-appimage
 test -s "$OUTPATH/$OUTNAME"
-mv "$OUTPATH/$OUTNAME" "$dest/$OUTNAME"
+[[ $("$OUTPATH/$OUTNAME" --appimage-updateinformation) == "$UPINFO" ]]
+helion_zsync "$OUTPATH/$OUTNAME"
+mv "$OUTPATH/$OUTNAME"{,.zsync} "$dest/"
