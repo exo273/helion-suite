@@ -83,3 +83,19 @@ done
 El script compila cada aplicación con Cargo y su archivo de bloqueo. Para reutilizar los mismos binarios que AppImage, define `BIN_DIR` con la ruta absoluta de la carpeta de binarios actualizados. Las traducciones van integradas en los ejecutables. Si cambias los catálogos, vuelve a compilarlos antes de empaquetar. Usa `OUTPATH` para elegir el directorio de salida.
 
 La generación comprueba las bibliotecas y la versión dentro del entorno de ejecución. Los paquetes son locales y se generan sin firmar.
+
+### Flatpak ARM64 desde x86_64
+
+Instala el entorno GNOME 51 para aarch64 y usa binarios de publicación compilados para aarch64-unknown-linux-gnu. Se necesita un qemu-aarch64 estático. El script lo monta temporalmente para comprobar las dependencias y la versión dentro de GNOME. El emulador no forma parte del paquete.
+
+```bash
+flatpak install --user --arch=aarch64 flathub org.gnome.Platform//51
+export TARGET_ARCH=aarch64
+export QEMU_AARCH64=/ruta/qemu-aarch64
+export BIN_DIR=/ruta/target/aarch64-unknown-linux-gnu/release
+for app in Docs Slides Sheets Notes; do
+  ./packaging/flatpak.sh "$app" || exit 1
+done
+```
+
+Las pruebas locales incluyeron instalación en un directorio aislado y apertura de las ventanas desde los archivos instalados con `flatpak build --runtime`, QEMU, Xvfb y Cairo. En x86_64 sin emulación registrada, `flatpak run` no puede ejecutar el ldconfig de ARM64. La carga de SVG mediante procesos auxiliares también puede fallar bajo emulación. Antes de publicar, verifica el inicio con `flatpak run`, las imágenes, WebKit, Wayland y los portales de archivos en Linux ARM64 nativo.
