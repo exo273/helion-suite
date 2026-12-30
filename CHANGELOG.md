@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.11 · Unreleased
+
+Docs improves Writer paragraph spacing and ink. Sheets retains Calc column and row defaults and short dates. Slides preserves more Impress chart, table and image styling and reads simple bullets as text. All 44 pages in the original 18 files matched the source render at 640 pixels on the longest side, up from 31 in RC10. Five additional external samples retained all nine pages, but only one page matched visually. Differences include print headers, footers and typography. These local LibreOfficeDev 26.8 alpha checks cover static output only.
+
 ## Helion Suite 1.0.0-rc.10 · Unreleased
 
 Docs preserves direct Writer master page breaks. Sheets retains explicit column widths, merged cells, plain notes and simple named ranges. Slides retains named pages and straight lines with inherited strokes. In a local LibreOfficeDev 26.8 alpha comparison, all 18 sample files kept their page count and 31 of 44 rendered pages matched at 640 pixels on the longest side. These fixture results do not establish full ODF compatibility.
