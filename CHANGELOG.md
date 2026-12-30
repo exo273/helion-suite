@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.15 · Unreleased
+
+All 59 pages across 29 OpenDocument fixtures matched at 640 pixels after controlling the revision author color in Writer. This compares LibreOffice PDF output before and after Helion file exchange. It does not measure editor rendering or guarantee full format support.
+
 ## Helion Suite 1.0.0-rc.14 · Unreleased
 
 OpenDocument improvements cover empty paragraph metrics in Docs, localized print fields in Sheets and master backgrounds and text spacing in Slides. Six external test cases extend coverage of lists, drawings, indentation, backgrounds, dates and merged cells.
