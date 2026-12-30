@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.8 · Unreleased
+
+Docs adds ODT support for tracked text edits, anchored comments, footnotes, endnotes, paragraph bookmarks, cross-references, heading-based tables of contents and multi-column sections. Writer round-trip tests cover revision decisions and index updates. Comment threads, formatting revisions and complex section layouts still have limitations.
+
 ## Helion Suite 1.0.0-rc.7 · Unreleased
 
 Sheets adds ODS validation rules, five editable single-series chart types and native DataPilot reports with one measure per report and one report per destination sheet. Complex reports may retain only visible values. Conditional formatting uses LibreOffice extensions. New tests check that editing source cells still updates linked data after a LibreOffice Calc round trip.
