@@ -40,3 +40,19 @@ Reúne una imagen de cada aplicación y arquitectura en el mismo directorio. En 
 ```
 
 La prueba ejecuta las imágenes nativas sin FUSE. En ARM emulado extrae cada imagen y comprueba el ejecutable con el cargador incluido y con Sharun. Solo escribe SHA256SUMS si coinciden los ocho nombres y versiones. Antes de distribuir, comprueba también el montaje FUSE y la interfaz en hardware ARM64 real y firma los artefactos de publicación.
+
+## Alcance de la prueba ARM64
+
+Las vistas previas de Docs rc.6, Sheets rc.23.3, Slides rc.16 y Notes rc.2 se probaron en Linux x86_64 con **QEMU en modo usuario y una pantalla virtual Xvfb**. QEMU tradujo las instrucciones AArch64 de los procesos y utilizó el kernel del equipo anfitrión. No se inició una máquina virtual completa con un kernel ARM64 invitado ni se utilizó hardware ARM64 físico.
+
+- Se verificaron la extracción de las AppImages, la versión de los ejecutables, el cargador de bibliotecas incluido y el arranque con Sharun. Para iniciar los procesos ARM64 se invocó QEMU explícitamente.
+- Se observó la ventana inicial de cada aplicación con X11 y renderizado por software. Las pruebas no recorrieron todos los flujos de edición ni comprobaron todas las funciones de WebKit.
+- La emulación no valida el rendimiento, la aceleración por GPU, el montaje FUSE nativo, Wayland, la integración con el escritorio ni los controladores de un dispositivo concreto. Las sumas SHA-256 solo verifican la integridad de los archivos.
+
+Antes de publicar para ARM64, abre las imágenes directamente en un dispositivo de esa arquitectura. Prueba el inicio desde el escritorio, la edición y reapertura de archivos, la interfaz en Wayland, la impresión, WebKit y el renderizado acelerado. Registra el modelo, la distribución, el kernel y las versiones exactas de los paquetes probados. Esta comprobación corresponde a las imágenes de vista previa, no a cambios posteriores del código.
+
+## ARM64 validation scope
+
+The Docs rc.6, Sheets rc.23.3, Slides rc.16 and Notes rc.2 previews were tested on x86_64 Linux with **QEMU user-mode emulation and an Xvfb virtual display**. The processes shared the host kernel. Testing did not include a full VM with an ARM64 guest kernel or physical ARM64 hardware.
+
+We checked extraction, reported versions, the bundled loader, Sharun and initial windows under X11 with software rendering. We invoked QEMU explicitly for ARM64 processes. Native FUSE mounting, GPU acceleration, Wayland, device drivers, printing, WebKit workflows and performance still require validation on real ARM64 hardware. These results apply only to the tested previews.

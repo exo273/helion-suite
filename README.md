@@ -10,6 +10,8 @@ Escribe un informe, revisa las cifras y presenta los resultados desde tu escrito
 
 **1.0 en pruebas · Linux x86_64 · AppImage y Flatpak**
 
+[ARM64 experimental · Qué probamos con QEMU y qué falta validar](packaging/README.md#alcance-de-la-prueba-arm64)
+
 [Anuncio](docs/ANNOUNCEMENT.md) · [Aplicaciones](#aplicaciones) · [Cómo probar Helion](#pruebas) · [Rendimiento](#rendimiento) · [Repositorios](#repositorios)
 
 ## Aplicaciones

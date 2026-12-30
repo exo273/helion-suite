@@ -10,6 +10,8 @@ Write a report, check the numbers and present the results on your Linux desktop.
 
 **1.0 release candidates · Linux x86_64 · AppImage and Flatpak**
 
+[Experimental ARM64 · QEMU results and limitations](packaging/README.md#arm64-validation-scope)
+
 [Announcement](docs/ANNOUNCEMENT.md#helion-suite-10-rc) · [Apps](#apps) · [Try Helion](#testing) · [Performance](#performance) · [Repositories](#repositories)
 
 ## Apps
