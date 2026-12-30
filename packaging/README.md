@@ -30,9 +30,22 @@ export RUNTIME_ARM64=/ruta/runtime-aarch64
 
 El empaquetador recorre las bibliotecas requeridas por el ejecutable y los módulos. Genera la caché de lectores de imágenes con las rutas del montaje al arrancar. Verifica el origen y la integridad de los binarios externos antes de usarlos.
 
+## Actualizaciones diferenciales de AppImage
+
+Instala `zsyncmake` del paquete `zsync` antes de empaquetar. Usa la misma versión para verificar los paquetes. Cada aplicación genera un archivo `.AppImage` y su índice `.AppImage.zsync`. Sube ambos sin comprimir a la misma versión de GitHub Releases, sin cambiar sus nombres. El índice usa una URL relativa. Genera el índice después de cualquier cambio en el binario y firma los dos archivos por separado mediante el flujo de firma.
+
+La información integrada apunta a `gh-releases-zsync|exo273|helion-suite|latest|Helion-<App>-*-<arquitectura>.AppImage.zsync`. Mantén un solo par por aplicación y arquitectura. El canal estable requiere una versión pública marcada como latest. Para probar un borrador, sirve ambos archivos desde un directorio local con soporte para solicitudes HTTP por rangos. En un directorio vacío, ejecuta lo siguiente con las rutas y la URL del ensayo.
+
+```bash
+zsync -i "$APPIMAGE_ANTERIOR" -o prueba.AppImage "$URL_ZSYNC"
+cmp prueba.AppImage "$APPIMAGE_NUEVA"
+```
+
+Los paquetes antiguos sin información de actualización requieren elegir la primera actualización manualmente. Los paquetes nuevos se pueden consultar con `./archivo.AppImage --appimage-updateinformation`. El actualizador es externo. Flatpak mantiene su propio mecanismo de actualización.
+
 ## Comprobación
 
-Reúne una imagen de cada aplicación y arquitectura en el mismo directorio. En x86_64 instala qemu-aarch64 y ejecuta lo siguiente.
+Reúne una imagen de cada aplicación y arquitectura junto con sus índices en el mismo directorio. Para verificar una sola arquitectura, añade `x86_64` o `aarch64` como segundo argumento. El manifiesto se reemplaza con los archivos verificados. En x86_64 instala qemu-aarch64 y ejecuta lo siguiente.
 
 ```bash
 ./packaging/verify.sh dist
