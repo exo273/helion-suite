@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.27 · Unreleased
+
+All 118 OpenDocument files retained their page counts. Identical printed pages at 640 px rose from 151 to 159 of 199 with no lost matches. Docs keeps page-relative image dimensions, Sheets retains conditional text and formula thresholds, and Slides preserves table fills and column widths. Strict ODF validation fell from 112 to 108 packages due to four additional files using LibreOffice extensions. All 297 standard tests and three interoperability checks passed.
+
 ## Helion Suite 1.0.0-rc.26 · Unreleased
 
 All 118 OpenDocument files retained their page counts. Identical printed pages at 640 px rose from 145 to 151 of 199. No previous matches were lost. Docs preserves shared table borders, Sheets retains default font declarations and Slides keeps solid background opacity. Strict validation passed for 112 packages. All 294 standard tests and three interoperability checks passed.
