@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.23 · Unreleased
+
+All 118 OpenDocument round trips kept their page counts and 115 matched extracted word order. Identical pages rose from 136 to 141 of 199 at 640 px. Strict validation improved from 110 to 112 packages. Changes cover page backgrounds, relative sizing, nested footer tables and basic SVG artwork. All 287 standard tests and four additional interoperability checks passed.
+
 ## Helion Suite 1.0.0-rc.22 · Unreleased
 
 All 118 OpenDocument round trips kept their page counts. Extracted words matched in order in 115 files. Identical pages increased from 132 to 136 of 199 at 640 px. Improvements cover visible comments, PNG opacity and page-relative drawings. Strict schema validation passed for 110 packages, down from 112 due to retained LibreOffice relative sizing extensions. All 284 standard tests and four additional interoperability checks passed.
