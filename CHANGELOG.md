@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.10 · Unreleased
+
+Docs preserves direct Writer master page breaks. Sheets retains explicit column widths, merged cells, plain notes and simple named ranges. Slides retains named pages and straight lines with inherited strokes. In a local LibreOfficeDev 26.8 alpha comparison, all 18 sample files kept their page count and 31 of 44 rendered pages matched at 640 pixels on the longest side. These fixture results do not establish full ODF compatibility.
+
 ## Helion Suite 1.0.0-rc.9 · Unreleased
 
 Slides adds ODP timing for three transitions and five object effects, shared and local Helion masters for footers, numbering and logos, and improved editable chart exchange. Impress round-trip checks cover timing, master decorations and five chart types. Complex third-party layouts and custom animations can still change.
