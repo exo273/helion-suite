@@ -1,94 +1,98 @@
 # Changelog
 
-## Helion Suite 1.0.0-rc.27 · Unreleased
+## Helion Suite 1.0.0-rc.27
+
+[OpenDocument validation history](docs/OPENDOCUMENT.md) · [CSV](docs/opendocument.csv)
+
+All four applications now use the same release number. Notes falls back to a solid color if its SVG helper is unavailable.
 
 All 118 OpenDocument files retained their page counts. Identical printed pages at 640 px rose from 151 to 159 of 199 with no lost matches. Docs keeps page-relative image dimensions, Sheets retains conditional text and formula thresholds, and Slides preserves table fills and column widths. Strict ODF validation fell from 112 to 108 packages due to four additional files using LibreOffice extensions. All 297 standard tests and three interoperability checks passed.
 
-## Helion Suite 1.0.0-rc.26 · Unreleased
+## Helion Suite 1.0.0-rc.26 · Development milestone
 
 All 118 OpenDocument files retained their page counts. Identical printed pages at 640 px rose from 145 to 151 of 199. No previous matches were lost. Docs preserves shared table borders, Sheets retains default font declarations and Slides keeps solid background opacity. Strict validation passed for 112 packages. All 294 standard tests and three interoperability checks passed.
 
-## Helion Suite 1.0.0-rc.25 · Unreleased
+## Helion Suite 1.0.0-rc.25 · Development milestone
 
 Preserve mixed chart series and secondary axes in Sheets, compound curves in Slides and bottom anchors across paper edits in Docs. The 118 reference files retained page counts, with 145 of 199 identical rendered pages at 640 px. All four additional pages matched separately. Passed 291 standard tests and three interoperability checks.
 
-## Helion Suite 1.0.0-rc.24 · Unreleased
+## Helion Suite 1.0.0-rc.24 · Development milestone
 
 All 118 OpenDocument round trips kept their page counts. Extracted words matched in order in 115 files. Identical pages rose from 141 to 145 of 199 at 640 px. Strict validation passed for 112 packages. This milestone improves native chart formatting, linked series, rotated vector shapes and vertical positioning. All 288 standard tests and four additional interoperability checks passed.
 
-## Helion Suite 1.0.0-rc.23 · Unreleased
+## Helion Suite 1.0.0-rc.23 · Development milestone
 
 All 118 OpenDocument round trips kept their page counts and 115 matched extracted word order. Identical pages rose from 136 to 141 of 199 at 640 px. Strict validation improved from 110 to 112 packages. Changes cover page backgrounds, relative sizing, nested footer tables and basic SVG artwork. All 287 standard tests and four additional interoperability checks passed.
 
-## Helion Suite 1.0.0-rc.22 · Unreleased
+## Helion Suite 1.0.0-rc.22 · Development milestone
 
 All 118 OpenDocument round trips kept their page counts. Extracted words matched in order in 115 files. Identical pages increased from 132 to 136 of 199 at 640 px. Improvements cover visible comments, PNG opacity and page-relative drawings. Strict schema validation passed for 110 packages, down from 112 due to retained LibreOffice relative sizing extensions. All 284 standard tests and four additional interoperability checks passed.
 
-## Helion Suite 1.0.0-rc.21 · Unreleased
+## Helion Suite 1.0.0-rc.21 · Development milestone
 
 All 118 OpenDocument round trips kept their page counts and 115 matched extracted word order. Identical pages rose from 123 to 132 of 199 at 640 px. Improvements cover Calc number formats, Writer table merges, Impress frame alignment and table borders. Three files still differ in the raw text comparison. Controlled runs isolated dynamic times, a file path and extraction order. All 282 standard tests and four additional interoperability checks passed.
 
-## Helion Suite 1.0.0-rc.20 · Unreleased
+## Helion Suite 1.0.0-rc.20 · Development milestone
 
 All 118 OpenDocument round trips kept their page counts. Extracted text matched in order in 115 files, up from 110. Identical rasterized pages increased from 107 to 123 of 199. Two presentations differ in live path or time fields. One spreadsheet still differs in displayed values and layout. These comparisons measure LibreOffice PDF output. All 280 regular tests and four interoperability checks passed.
 
-## Helion Suite 1.0.0-rc.19 · Unreleased
+## Helion Suite 1.0.0-rc.19 · Development milestone
 
 The OpenDocument round trip retained page counts for all 118 files. Extracted words matched in order for 110 files, up from 103 in RC18. Raster comparisons matched on 107 of 199 pages, up from 104. Four files differ in word order and four in extracted text, including dynamic fields. These checks measure LibreOffice PDF output, not formula equivalence or GTK rendering. All 275 regular tests and four additional interoperability tests passed.
 
-## Helion Suite 1.0.0-rc.18 · Unreleased
+## Helion Suite 1.0.0-rc.18 · Development milestone
 
 In the 118-file OpenDocument corpus, all page counts remained stable. Extracted words matched in order in 103 files, up from 96. LibreOffice print comparisons matched 104 of 199 pages at 640 pixels, up from 98. These are fixture results, not a guarantee of full compatibility.
 
-## Helion Suite 1.0.0-rc.17 · Unreleased
+## Helion Suite 1.0.0-rc.17 · Development milestone
 
 All 118 OpenDocument samples retained their page counts in LibreOffice. Extracted words matched in order in 96 files, up from 81. Of 199 original pages, 98 matched at 640 pixels, up from 82. This measures LibreOffice print output, not editor fidelity or formula correctness.
 
-## Helion Suite 1.0.0-rc.16 · Unreleased
+## Helion Suite 1.0.0-rc.16 · Development milestone
 
 The OpenDocument corpus now includes 18 internal and 100 external files. All 118 opened and saved. LibreOffice PDF comparisons retained page counts in 111 files, extracted word order and content in 81, and matched 82 of 199 original pages at 640 pixels, including all 59 previous reference pages with the Writer revision color controlled. GTK viewport snapshots are reviewed separately. Full fidelity remains open.
 
-## Helion Suite 1.0.0-rc.15 · Unreleased
+## Helion Suite 1.0.0-rc.15 · Development milestone
 
 All 59 pages across 29 OpenDocument fixtures matched at 640 pixels after controlling the revision author color in Writer. This compares LibreOffice PDF output before and after Helion file exchange. It does not measure editor rendering or guarantee full format support.
 
-## Helion Suite 1.0.0-rc.14 · Unreleased
+## Helion Suite 1.0.0-rc.14 · Development milestone
 
 OpenDocument improvements cover empty paragraph metrics in Docs, localized print fields in Sheets and master backgrounds and text spacing in Slides. Six external test cases extend coverage of lists, drawings, indentation, backgrounds, dates and merged cells.
 
-## Helion Suite 1.0.0-rc.13 · Unreleased
+## Helion Suite 1.0.0-rc.13 · Development milestone
 
 Docs retains pictures in paragraph-anchored Writer text frames. Sheets improves Calc row heights, font styling and date alignment. Slides preserves Impress text insets and paragraph spacing. Nested picture display in Docs and exact text positioning remain incomplete.
 
-## Helion Suite 1.0.0-rc.12 · Unreleased
+## Helion Suite 1.0.0-rc.12 · Development milestone
 
 Docs improves Writer typography and table layout. Sheets preserves per-sheet print settings in ODS. Slides exchanges editable nested lists in ODP. All 23 local samples kept their page counts and extracted word sequences. Pixel comparisons at 640 pixels on the longest side matched 44 of 44 reference pages and 3 of 9 external pages. Tracked revisions were compared with a common LibreOffice profile. These checks cover static output only.
 
-## Helion Suite 1.0.0-rc.11 · Unreleased
+## Helion Suite 1.0.0-rc.11 · Development milestone
 
 Docs improves Writer paragraph spacing and ink. Sheets retains Calc column and row defaults and short dates. Slides preserves more Impress chart, table and image styling and reads simple bullets as text. All 44 pages in the original 18 files matched the source render at 640 pixels on the longest side, up from 31 in RC10. Five additional external samples retained all nine pages, but only one page matched visually. Differences include print headers, footers and typography. These local LibreOfficeDev 26.8 alpha checks cover static output only.
 
-## Helion Suite 1.0.0-rc.10 · Unreleased
+## Helion Suite 1.0.0-rc.10 · Development milestone
 
 Docs preserves direct Writer master page breaks. Sheets retains explicit column widths, merged cells, plain notes and simple named ranges. Slides retains named pages and straight lines with inherited strokes. In a local LibreOfficeDev 26.8 alpha comparison, all 18 sample files kept their page count and 31 of 44 rendered pages matched at 640 pixels on the longest side. These fixture results do not establish full ODF compatibility.
 
-## Helion Suite 1.0.0-rc.9 · Unreleased
+## Helion Suite 1.0.0-rc.9 · Development milestone
 
 Slides adds ODP timing for three transitions and five object effects, shared and local Helion masters for footers, numbering and logos, and improved editable chart exchange. Impress round-trip checks cover timing, master decorations and five chart types. Complex third-party layouts and custom animations can still change.
 
-## Helion Suite 1.0.0-rc.8 · Unreleased
+## Helion Suite 1.0.0-rc.8 · Development milestone
 
 Docs adds ODT support for tracked text edits, anchored comments, footnotes, endnotes, paragraph bookmarks, cross-references, heading-based tables of contents and multi-column sections. Writer round-trip tests cover revision decisions and index updates. Comment threads, formatting revisions and complex section layouts still have limitations.
 
-## Helion Suite 1.0.0-rc.7 · Unreleased
+## Helion Suite 1.0.0-rc.7 · Development milestone
 
 Sheets adds ODS validation rules, five editable single-series chart types and native DataPilot reports with one measure per report and one report per destination sheet. Complex reports may retain only visible values. Conditional formatting uses LibreOffice extensions. New tests check that editing source cells still updates linked data after a LibreOffice Calc round trip.
 
-## Helion Suite 1.0.0-rc.6 · Unreleased
+## Helion Suite 1.0.0-rc.6 · Development milestone
 
 Sheets improves ODS exchange for OpenFormula array literals, numeric currencies, fractional seconds and elapsed time. Explicit date-time offsets are normalized to UTC. The original zone and exact display mask may change. The validation workflow now includes a LibreOffice Calc round trip for three new examples.
 
-## Helion Suite 1.0.0-rc.5 · Unreleased
+## Helion Suite 1.0.0-rc.5 · Development milestone
 
 Docs, Sheets and Slides open imported OpenDocument files for editing as copies. Ctrl+S prompts for a destination on the first save. Keep the original for features that cannot yet be reproduced in a copy. Docs and Sheets list detected risks, and Slides reports unsupported objects and custom slide names.
 
