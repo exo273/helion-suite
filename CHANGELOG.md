@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.42 · Development
+
+Docs adds partial rotation, upright inline pictures in vertical text and paragraph frame layout. Supported page-relative text frame widths export as fixed points. Sheets and Slides were rebuilt. Historical checks remain at 193/199 pages and 109/118 strict XML checks. Seven additional ODT print pairs matched and six outputs passed the strict checks. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC42.es.md)
+
 ## Helion Suite 1.0.0-rc.41 · Development
 
 Docs adds native vertical columns and accounts for character borders during pagination. Slides supports standard tiled backgrounds. Sheets was rebuilt. Historical results remain at 193/199 printed pages and 109/118 strict XML checks. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC41.es.md)
