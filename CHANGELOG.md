@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.45 · Development
+
+Docs preserves merged cells, typed values, formulas and cell styling inside text frames, supports rotated drawings, and exports page-relative image dimensions without Writer extension attributes. Nine additional files passed strict checks after two saves. Writer confirmed an edited total of 135. One OpenFormula control still shows an expression error in Writer. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC45.es.md)
+
 ## Helion Suite 1.0.0-rc.44 · Development
 
 Docs supports arbitrary text angles, simple lists and rectangular text tables in nested frames. Paragraph-relative frame heights now use standard ODF percentages. All six new examples passed strict XML checks and matched in LibreOffice print comparisons after both saves. The historical strict score remains 109/118. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC44.es.md)
