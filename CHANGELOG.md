@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Helion Suite RC38
+
+OpenDocument reached 193/199 identical pages on the historical series, 198/199 with a common clock and 199/199 with a common clock and path. Eight files still use extensions. See the [validation history](docs/OPENDOCUMENT.md).
+
 ## Unreleased · Helion Suite RC37
 
 OpenDocument reached 191/199 identical printed pages on the historical series and 196/199 with a common clock. Strict XML passes increased to 107/118. See the [validation history](docs/OPENDOCUMENT.md).

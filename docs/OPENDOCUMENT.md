@@ -1,10 +1,10 @@
-# OpenDocument validation · RC37 (unreleased)
+# OpenDocument validation · RC38 (unreleased)
 
-All 118 documents kept their page count. 191 of the 199 printed pages matched exactly, up from 82 in RC16. **Eight pages differ in the historical series.** With a common clock, three differ. Keep a copy of the original when editing imported documents.
+All 118 documents kept their page count. 193 of the 199 printed pages matched exactly, up from 82 in RC16. **Six pages differ in the historical series.** With a common clock one differs. With the same path and clock all 199 match on this sample. Keep a copy of the original when editing imported documents.
 
 | Format | Files | Same page count | Same words in order | Identical pages |
 |---|---:|---:|---:|---:|
-| Docs · ODT | 38 | 38 | 38 | 57/59 |
+| Docs · ODT | 38 | 38 | 38 | 59/59 |
 | Sheets · ODS | 42 | 42 | 41 | 64/65 |
 | Slides · ODP | 38 | 38 | 36 | 70/75 |
 
@@ -36,14 +36,19 @@ RC5–RC14 introduced editing imported copies, formula and chart exchange, text 
 | 35 | 118 | 115 | 187 | 105 |
 | 36 | 118 | 115 | 190 | 106 |
 | 37 | 118 | 115 | 191 | 107 |
+| 38 | 118 | 115 | 193 | 108 |
 
-[CSV](opendocument.csv) · [RC37 file details in Spanish](RC37.es.md) · [RC36 file details in Spanish](RC36.es.md) · [RC35 file details in Spanish](RC35.es.md) · [RC34 file details in Spanish](RC34.es.md) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
+[CSV](opendocument.csv) · [RC38 file details in Spanish](RC38.es.md) · [RC37 file details in Spanish](RC37.es.md) · [RC36 file details in Spanish](RC36.es.md) · [RC35 file details in Spanish](RC35.es.md) · [RC34 file details in Spanish](RC34.es.md) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
 
 ## How to read these numbers
 
 Each app opened and saved a copy. LibreOffice printed both versions to PDF. We compared the page counts, the ordered words extracted by pdftotext and the pixels at each page position after rasterization with pdftoppm at 640 pixels on the long edge. Missing pages count as differences. For review.odt we used one Writer session to control the author's revision color. Four clock-dependent pages in numfmt.odp remain differences in the historical series even though all nine pages matched in a separate paired run.
 
-The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes rose from 103 in RC31 to 106 in RC32. RC35 retained Writer character borders through loext, lowering strict passes to 105. RC36 restored 106 strict passes by resolving a text box height against the section paper in relh-page.odt. RC37 raised the count to 107 using standard numeric style maps in SolverModel.ods. Nine files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes rose from 103 in RC31 to 106 in RC32. RC35 retained Writer character borders through loext, lowering strict passes to 105. RC36 restored 106 strict passes by resolving a text box height against the section paper in relh-page.odt. RC37 raised the count to 107 using standard numeric style maps in SolverModel.ods. RC38 raised this to 108 with conditionalformat_containstext.ods. Eight files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+
+RC38 reached 96.98% on the historical series. The two recovered Writer pages contain text frames and tracked changes. With the RC37 clock control 198/199 matched. Printing the two versions of extfile_field.odp sequentially from the same temporary path also matched, bringing the controlled result to 199/199. The filename field remains dynamic. All six targeted samples matched again after a second save. These are printed comparisons on a fixed sample, not a claim of complete support.
+
+Both embedded formula objects passed MathML 3 validation, manifest and reference checks and preserved their presentation tokens. Using the appropriate schema for those parts gives 110/118 packages, reported separately from the historical column. Inline export lost the formulas in LibreOffice printing, so Slides retains packaged MathML.
 
 RC37 reached 95.98% on the historical series. The recovered page in canvas-slide.odp keeps its 500 cm square paper size. With a common clock the result is 196/199 (98.49%), including Slides 74/75, Sheets 65/65 and Docs 57/59. The five extra matches measure timing differences, not five additional converter fixes. Only extfile_field.odp and two Writer documents still differ in this paired comparison.
 
