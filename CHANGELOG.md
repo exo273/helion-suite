@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Helion Suite RC37
+
+OpenDocument reached 191/199 identical printed pages on the historical series and 196/199 with a common clock. Strict XML passes increased to 107/118. See the [validation history](docs/OPENDOCUMENT.md).
+
 ## Unreleased · Helion Suite RC36
 
 OpenDocument validation reached 190 of 199 identical printed pages (95.48%). All 118 files kept their page count. Strict ODF 1.3 passes returned to 106 after resolving page-relative text box heights. See the [validation history](docs/OPENDOCUMENT.md).
