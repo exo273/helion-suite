@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · Helion Suite RC31
+
+- Docs preserves header and footer paints, positioned shapes and editable tables inside rounded frames. Slides retains supported external object references with offline previews.
+- [OpenDocument validation](docs/OPENDOCUMENT.md) recorded 177 of 199 identical printed pages, up from 174. Strict ODF 1.3 XML passes dropped from 105 to 103 of 118 packages due to two Writer extensions.
+
 ## Unreleased · Helion Suite RC30
 
 - Docs · Preserve color, gradient, hatch, bitmap and transparency settings on supported paragraph-anchored Writer frames. Tiled header and footer backgrounds can still differ.
