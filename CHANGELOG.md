@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.40 · Development
+
+Docs preserves vertical writing and draws character borders. Slides retains four table gradient types. Sheets was rebuilt. Historical visual and strict XML checks remain at 193/199 pages and 109/118 packages. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC40.es.md)
+
 ## Helion Suite 1.0.0-rc.39 · Development
 
 Docs uses standard chapter numbering suffixes, Sheets supports disjoint conditional style maps and Slides removes redundant clear fills. Strict XML checks improved from 108 to 109 of 118 packages. Seven still use extensions. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC39.es.md)
