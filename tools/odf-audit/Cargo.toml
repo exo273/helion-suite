@@ -1,0 +1,10 @@
+[package]
+name = "helion-odf-audit"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+roxmltree = "0.21"
+zip = { version = "4", default-features = false, features = ["deflate"] }
