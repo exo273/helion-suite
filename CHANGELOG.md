@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.39 · Development
+
+Docs uses standard chapter numbering suffixes, Sheets supports disjoint conditional style maps and Slides removes redundant clear fills. Strict XML checks improved from 108 to 109 of 118 packages. Seven still use extensions. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC39.es.md)
+
 ## Helion Suite 1.0.0-rc.38
 
 **[Helion Docs](https://github.com/exo273/helion-docs/releases/tag/v1.0.0-rc.38)** · Writer documents retain editable titles inside frames, the paragraph after each title and inline frames in tracked deletions. ODT round trips also preserve character borders, vector images with PNG fallbacks and more page layouts. All 59 printed pages matched, up from 47 in RC27. Page-relative box heights are resolved against the current paper size. Editing the first line break can change the extent of a leading frame.
