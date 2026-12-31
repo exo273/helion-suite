@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.51 · Development
+
+Slides supports matrices, operator limits and grouped table backgrounds. Sheets exports dynamic color bands. All 118 hybrid files reopened. The XML check passed 116 with ODF schemas alone and 118 when embedded equations were validated as MathML. [Validation report](docs/RC51.es.md)
+
 ## Helion Suite 1.0.0-rc.50 · Development
 
 Hybrid ODP restores table textures and structured equations. Hybrid ODS keeps independent conditional rules live. All 118 hybrid files reopened. The ODF-only XML check passed 116 files and separate validation of embedded MathML brought the total to 118. [Validation report](docs/RC50.es.md)
