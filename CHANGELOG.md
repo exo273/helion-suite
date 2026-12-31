@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.52 · Development
+
+Sheets exports dynamic data bars. Slides preserves MathML cell spans and resizes table backgrounds after individual track edits. All 118 hybrid files reopened. [Validation report](docs/RC52.es.md)
+
 ## Helion Suite 1.0.0-rc.51 · Development
 
 Slides supports matrices, operator limits and grouped table backgrounds. Sheets exports dynamic color bands. All 118 hybrid files reopened. The XML check passed 116 with ODF schemas alone and 118 when embedded equations were validated as MathML. [Validation report](docs/RC51.es.md)
