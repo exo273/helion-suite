@@ -1,12 +1,12 @@
-# OpenDocument validation · RC29 (unreleased)
+# OpenDocument validation · RC30 (unreleased)
 
-All 118 documents kept their page count. 167 of the 199 printed pages matched exactly, up from 82 in RC16. **32 pages still differ.** Keep a copy of the original when editing imported documents.
+All 118 documents kept their page count. 174 of the 199 printed pages matched exactly, up from 82 in RC16. **25 pages still differ.** Keep a copy of the original when editing imported documents.
 
 | Format | Files | Same page count | Same words in order | Identical pages |
 |---|---:|---:|---:|---:|
-| Docs · ODT | 38 | 38 | 38 | 50/59 |
+| Docs · ODT | 38 | 38 | 38 | 51/59 |
 | Sheets · ODS | 42 | 42 | 41 | 61/65 |
-| Slides · ODP | 38 | 38 | 36 | 56/75 |
+| Slides · ODP | 38 | 38 | 36 | 62/75 |
 
 ## Progress on a fixed sample
 
@@ -28,14 +28,17 @@ RC5–RC14 introduced editing imported copies, formula and chart exchange, text 
 | 27 | 118 | 115 | 159 | 108 |
 | 28 | 118 | 115 | 162 | 107 |
 | 29 | 118 | 115 | 167 | 105 |
+| 30 | 118 | 115 | 174 | 105 |
 
-[CSV](opendocument.csv) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
+[CSV](opendocument.csv) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
 
 ## How to read these numbers
 
 Each app opened and saved a copy. LibreOffice printed both versions to PDF. We compared the page counts, the ordered words extracted by pdftotext and the pixels at each page position after rasterization with pdftoppm at 640 pixels on the long edge. Missing pages count as differences. For review.odt we used one Writer session to control the author's revision color. Four clock-dependent pages in numfmt.odp remain differences in the historical series even though all nine pages matched in a separate paired run.
 
-The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. RC29 retains Writer extensions for vertical text and relative frame sizing. Strict passes fell from 107 to 105. Eleven files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes stayed at 105 from RC29 to RC30. Eleven files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+
+RC30 recovered six Impress pages and one Writer page. All seven matched after a second save in Helion. The fixtures cover grouped rotation, rounded corners, simple embedded text, linear formulas, icon previews and frame fills. Linked objects and tiled header and footer backgrounds still differ.
 
 RC29 regenerated all 118 copies. A fresh check of the final RC28 Sheets importer exposed a failure on date.ods when blank rows filled the entire sheet in multiple runs. The RC28 visual baseline reflects its previously generated copy. RC29 opens and saves this file within the existing memory budget.
 

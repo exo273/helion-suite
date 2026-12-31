@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased · Helion Suite RC30
+
+- Docs · Preserve color, gradient, hatch, bitmap and transparency settings on supported paragraph-anchored Writer frames. Tiled header and footer backgrounds can still differ.
+- Slides · Keep rotated shapes, adjacent group members, inherited colors and rounded corners on ODP export. Retain local previews for supported embedded Writer text and linear formulas, including Writer objects shown as icons. Text edits invalidate the cached preview.
+
+[OpenDocument validation](docs/OPENDOCUMENT.md) · 174 of 199 printed pages matched, up from 167. All seven recovered pages also matched after a second save. Strict XML passes held at 105 of 118 packages.
+
 ## Unreleased · Helion Suite RC29
 
 - Docs · Retain the frame around a standalone editable paragraph in ODT, including vertical writing and relative size. Mixed content and multi-paragraph frames are still flattened.
