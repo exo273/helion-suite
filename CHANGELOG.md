@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased · Helion Suite RC29
+
+- Docs · Retain the frame around a standalone editable paragraph in ODT, including vertical writing and relative size. Mixed content and multi-paragraph frames are still flattened.
+- Slides · Render and save alternating dots and dashes on ODP lines, including absolute lengths and spacing relative to the stroke width.
+- Sheets · Resolve font aliases in ODS cell styles. Avoid expanding column defaults across split trailing padding rows in full-height Calc sheets.
+
+[OpenDocument validation](docs/OPENDOCUMENT.md) · 167 of 199 printed pages matched, up from 162. Strict XML passes fell from 107 to 105 of 118 packages due to preserved Writer extensions.
+
 ## Unreleased · Helion Suite RC28
 
 - Docs · Keep the line break after a chapter number when saving Writer outlines as ODT. Readers without the LibreOffice extension can use a tab.
