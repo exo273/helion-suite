@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.47 · Development
+
+Docs recalculates numeric ODT table dependencies during edits, including framed tables. Undo and redo include calculated changes. Local relative arithmetic and single-range SUM, AVERAGE, MIN and MAX export in Writer syntax. Unsupported expressions and complex number formats can retain stale values. Writer passed all 12 edited files and 24 stale-cache checks. A Rust audit tool distinguishes embedded MathML from ODF document XML. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC47.es.md)
+
 ## Helion Suite 1.0.0-rc.46 · Development
 
 Docs recalculates dependent numeric expressions on save in ordinary and framed ODT tables. Drawings support affine matrices, scaling and skew. Simple page-relative shape groups use standard offsets to prevent overlap. Ten additional ODT examples passed strict XML checks and matched both saves in LibreOffice. Writer confirmed the edited results with Writer syntax and reported errors for OpenFormula. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC46.es.md)
