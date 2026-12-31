@@ -1,4 +1,33 @@
-# OpenDocument validation · RC48
+# OpenDocument validation · RC53
+
+### OpenDocument validation
+
+Helion reopened and re-exported **118/118** portable hybrid files and **80/80** LibreOffice copies. The latter use LibreOffice extensions. The ODF 1.3 XML checks passed for 116 hybrid files. All 118 passed when embedded equations were checked against MathML 3. The 199-page visual comparison is historical and was not repeated for RC53.
+
+369 general tests passed across Docs, Sheets and Slides. Another 36 were skipped by default. Three targeted interoperability tests passed separately. LibreOffice checks covered selected examples. Keep the originals when testing.
+
+| Export | ODT | ODS | ODP | Reopened in Helion |
+|---|---:|---:|---:|---:|
+| Portable hybrid | 38 | 42 | 38 | 118/118 |
+| LibreOffice profile | — | 42 | 38 | 80/80 |
+
+[Per-file results](rc53-audit.csv) · [Spanish report](RC53.es.md) · [Earlier page comparisons](opendocument.csv)
+
+## Try the changes
+
+Open the [spreadsheet](../examples/rc53/conditional.ods) in Calc. Change D2 from 3 to 15. F2 changes from 96 to 480 and the native bar grows. The screenshot shows the result in Calc 24.2.7.2.
+
+![Recalculated amounts](../assets/rc53/calc.png)
+
+Print the [merged matrix](../examples/rc53/merged.odp) from Impress. The fraction spans two columns. The variable on the left spans both rows. The preview comes from LibreOfficeDev 26.8.
+
+![Merged matrix print layout](../assets/rc53/matrix.png)
+
+The table below was resized in Impress 24.2.7.2 using UNO. The first column is 5.4 cm wide and the first row is 3.9 cm tall. The automation set the outer frame to the sum of the track dimensions. The fills followed the cells automatically.
+
+![Cell fills after resizing](../assets/rc53/table.png)
+
+## Historical visual comparison · RC16 to RC48
 
 All 118 documents kept their page count. 193 of the 199 printed pages matched exactly, up from 82 in RC16. **Six pages differ in the historical series.** With a common clock one differs. With the same path and clock all 199 match on this sample. Keep a copy of the original when editing imported documents.
 
