@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Hämta · 1.0.0-rc.27](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.27)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC27](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Hämta · 1.0.0-rc.38](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.38)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC38](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Skriv dokument, analysera data, skapa presentationer och ta anteckningar. Fyra inhemska applikationer som fungerar offline.
 
@@ -16,10 +16,10 @@ Skriv dokument, analysera data, skapa presentationer och ta anteckningar. Fyra i
 
 | Helion | Kompatibilitet | RC | Redigerbart exempel |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.sv.md) | DOCX · PDF | 1.0.0-rc.27 | [DOCX](examples/sv/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.sv.md) | XLSX · CSV | 1.0.0-rc.27 | [XLSX](examples/sv/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.sv.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.27 | [MSLIDE](examples/sv/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.sv.md) | Markdown · PDF | 1.0.0-rc.27 | [MD](examples/sv/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.sv.md) | DOCX · PDF | 1.0.0-rc.38 | [DOCX](examples/sv/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.sv.md) | XLSX · CSV | 1.0.0-rc.38 | [XLSX](examples/sv/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.sv.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.38 | [MSLIDE](examples/sv/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.sv.md) | Markdown · PDF | 1.0.0-rc.38 | [MD](examples/sv/notes.md) |
 
 ### Docs · Dokument
 
@@ -79,7 +79,7 @@ Förhandsversion. Arbeta med kopior av dina filer.
 **Flatpak** · Helion Docs · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.27-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.38-x86_64.flatpak
 ```
 
 GNOME 51 installeras separat vid behov. Sandlådan kan begränsa lokala agenter och delade mappar. Packa först upp TAR-arkivet om du fått ett sådant.
@@ -123,7 +123,7 @@ Hur fungerar Helion med dina filer? Börja med exemplen. Ange version, distribut
 Hämta paketet och dess .sigstore.json-fil till samma mapp. Kör Cosign 3 med paketets exakta namn innan du öppnar det. Fortsätt bara om du ser `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.27-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.38-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
