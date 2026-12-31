@@ -1,12 +1,12 @@
-# OpenDocument validation · RC35 (unreleased)
+# OpenDocument validation · RC36 (unreleased)
 
-All 118 documents kept their page count. 187 of the 199 printed pages matched exactly, up from 82 in RC16. **12 pages still differ.** Keep a copy of the original when editing imported documents.
+All 118 documents kept their page count. 190 of the 199 printed pages matched exactly, up from 82 in RC16. **9 pages still differ.** Keep a copy of the original when editing imported documents.
 
 | Format | Files | Same page count | Same words in order | Identical pages |
 |---|---:|---:|---:|---:|
-| Docs · ODT | 38 | 38 | 38 | 56/59 |
-| Sheets · ODS | 42 | 42 | 41 | 63/65 |
-| Slides · ODP | 38 | 38 | 36 | 68/75 |
+| Docs · ODT | 38 | 38 | 38 | 57/59 |
+| Sheets · ODS | 42 | 42 | 41 | 64/65 |
+| Slides · ODP | 38 | 38 | 36 | 69/75 |
 
 ## Progress on a fixed sample
 
@@ -34,14 +34,17 @@ RC5–RC14 introduced editing imported copies, formula and chart exchange, text 
 | 33 | 118 | 115 | 179 | 106 |
 | 34 | 118 | 115 | 183 | 106 |
 | 35 | 118 | 115 | 187 | 105 |
+| 36 | 118 | 115 | 190 | 106 |
 
-[CSV](opendocument.csv) · [RC35 file details in Spanish](RC35.es.md) · [RC34 file details in Spanish](RC34.es.md) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
+[CSV](opendocument.csv) · [RC36 file details in Spanish](RC36.es.md) · [RC35 file details in Spanish](RC35.es.md) · [RC34 file details in Spanish](RC34.es.md) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
 
 ## How to read these numbers
 
 Each app opened and saved a copy. LibreOffice printed both versions to PDF. We compared the page counts, the ordered words extracted by pdftotext and the pixels at each page position after rasterization with pdftoppm at 640 pixels on the long edge. Missing pages count as differences. For review.odt we used one Writer session to control the author's revision color. Four clock-dependent pages in numfmt.odp remain differences in the historical series even though all nine pages matched in a separate paired run.
 
-The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes rose from 103 in RC31 to 106 in RC32. RC35 retained Writer character borders through loext, lowering strict passes to 105. Eleven files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes rose from 103 in RC31 to 106 in RC32. RC35 retained Writer character borders through loext, lowering strict passes to 105. RC36 restored 106 strict passes by resolving a text box height against the section paper in relh-page.odt. Ten files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+
+RC36 reached 95.48% overall. The three recovered pages cover an SVG master background, a numeric value with a text display mask and an inline vector QR code. The volatile NOW() field in cachedValue.ods still differs from the historical baseline. All four pages matched in a separate paired Calc session.
 
 RC35 reached 93.97% overall and 90.67% in Slides. The recovered pages cover a stretched PNG, a fixed author field, two anchored ellipses and character borders. All six pages in the four affected files matched after a second save.
 

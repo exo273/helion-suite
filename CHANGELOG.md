@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Helion Suite RC36
+
+OpenDocument validation reached 190 of 199 identical printed pages (95.48%). All 118 files kept their page count. Strict ODF 1.3 passes returned to 106 after resolving page-relative text box heights. See the [validation history](docs/OPENDOCUMENT.md).
+
 ## Unreleased · Helion Suite RC35
 
 OpenDocument validation reached 187 of 199 identical printed pages (93.97%). Slides reached 68 of 75 (90.67%). All 118 files retained their page count. Writer character borders required an extension, reducing strict ODF 1.3 passes from 106 to 105. See the [validation history](docs/OPENDOCUMENT.md).
