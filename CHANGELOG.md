@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.53 · Development
+
+Slides improves merged matrix printing. New LibreOffice export profiles provide native Calc data bars and cell-bound Impress backgrounds. All 118 portable hybrid files and 80 LibreOffice copies reopened in Helion. [Validation report](docs/RC53.es.md)
+
 ## Helion Suite 1.0.0-rc.52 · Development
 
 Sheets exports dynamic data bars. Slides preserves MathML cell spans and resizes table backgrounds after individual track edits. All 118 hybrid files reopened. [Validation report](docs/RC52.es.md)
