@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.41 · Development
+
+Docs adds native vertical columns and accounts for character borders during pagination. Slides supports standard tiled backgrounds. Sheets was rebuilt. Historical results remain at 193/199 printed pages and 109/118 strict XML checks. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC41.es.md)
+
 ## Helion Suite 1.0.0-rc.40 · Development
 
 Docs preserves vertical writing and draws character borders. Slides retains four table gradient types. Sheets was rebuilt. Historical visual and strict XML checks remain at 193/199 pages and 109/118 packages. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC40.es.md)
