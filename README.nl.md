@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Downloaden · 1.0.0-rc.38](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.38)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC38](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Downloaden · 1.0.0-rc.53](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.53)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC53](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Schrijf documenten, analyseer gegevens, maak presentaties en houd je notities bij. Vier inheemse toepassingen die offline werken.
 
@@ -16,10 +16,10 @@ Schrijf documenten, analyseer gegevens, maak presentaties en houd je notities bi
 
 | Helion | Compatibiliteit | RC | Bewerkbaar voorbeeld |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.nl.md) | DOCX · PDF | 1.0.0-rc.38 | [DOCX](examples/nl/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.nl.md) | XLSX · CSV | 1.0.0-rc.38 | [XLSX](examples/nl/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.nl.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.38 | [MSLIDE](examples/nl/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.nl.md) | Markdown · PDF | 1.0.0-rc.38 | [MD](examples/nl/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.nl.md) | DOCX · PDF | 1.0.0-rc.53 | [DOCX](examples/nl/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.nl.md) | XLSX · CSV | 1.0.0-rc.53 | [XLSX](examples/nl/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.nl.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.53 | [MSLIDE](examples/nl/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.nl.md) | Markdown · PDF | 1.0.0-rc.53 | [MD](examples/nl/notes.md) |
 
 ### Docs · Documenten
 
@@ -79,7 +79,7 @@ Testversie. Werk met kopieën van je bestanden.
 **Flatpak** · Helion Docs · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.38-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.53-x86_64.flatpak
 ```
 
 GNOME 51 wordt zo nodig apart geïnstalleerd. De sandbox kan lokale agents en gedeelde mappen beperken. Pak een eventueel TAR-archief eerst uit.
@@ -123,7 +123,7 @@ Hoe gaat Helion met je bestanden om? Probeer eerst de voorbeelden. Vermeld bij v
 Download het pakket en het bijbehorende .sigstore.json-bestand naar dezelfde map. Gebruik vóór het openen Cosign 3 met de exacte pakketnaam. Ga alleen verder bij de melding `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.38-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.53-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
