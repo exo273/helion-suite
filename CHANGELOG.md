@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.43 · Development
+
+Docs composes 90° and 270° runs with vertical writing, preserves headings and multiple paragraphs in text frames, and omits redundant LibreOffice attributes for paragraph-relative image dimensions. Sheets and Slides were rebuilt. All six additional examples matched after two saves in LibreOffice print comparisons. Five passed strict XML checks. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC43.es.md)
+
 ## Helion Suite 1.0.0-rc.42 · Development
 
 Docs adds partial rotation, upright inline pictures in vertical text and paragraph frame layout. Supported page-relative text frame widths export as fixed points. Sheets and Slides were rebuilt. Historical checks remain at 193/199 pages and 109/118 strict XML checks. Seven additional ODT print pairs matched and six outputs passed the strict checks. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC42.es.md)

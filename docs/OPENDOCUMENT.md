@@ -1,4 +1,4 @@
-# OpenDocument validation · RC42
+# OpenDocument validation · RC43
 
 All 118 documents kept their page count. 193 of the 199 printed pages matched exactly, up from 82 in RC16. **Six pages differ in the historical series.** With a common clock one differs. With the same path and clock all 199 match on this sample. Keep a copy of the original when editing imported documents.
 
@@ -41,14 +41,17 @@ RC5–RC14 introduced editing imported copies, formula and chart exchange, text 
 | 40 | 118 | 115 | 193 | 109 |
 | 41 | 118 | 115 | 193 | 109 |
 | 42 | 118 | 115 | 193 | 109 |
+| 43 | 118 | 115 | 193 | 109 |
 
-[CSV](opendocument.csv) · [RC42 file details in Spanish](RC42.es.md) · [RC41 file details in Spanish](RC41.es.md) · [RC40 file details in Spanish](RC40.es.md) · [RC39 file details in Spanish](RC39.es.md) · [RC38 file details in Spanish](RC38.es.md) · [RC37 file details in Spanish](RC37.es.md) · [RC36 file details in Spanish](RC36.es.md) · [RC35 file details in Spanish](RC35.es.md) · [RC34 file details in Spanish](RC34.es.md) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
+[CSV](opendocument.csv) · [RC43 file details in Spanish](RC43.es.md) · [RC42 file details in Spanish](RC42.es.md) · [RC41 file details in Spanish](RC41.es.md) · [RC40 file details in Spanish](RC40.es.md) · [RC39 file details in Spanish](RC39.es.md) · [RC38 file details in Spanish](RC38.es.md) · [RC37 file details in Spanish](RC37.es.md) · [RC36 file details in Spanish](RC36.es.md) · [RC35 file details in Spanish](RC35.es.md) · [RC34 file details in Spanish](RC34.es.md) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
 
 ## How to read these numbers
 
 Each app opened and saved a copy. LibreOffice printed both versions to PDF. We compared the page counts, the ordered words extracted by pdftotext and the pixels at each page position after rasterization with pdftoppm at 640 pixels on the long edge. Missing pages count as differences. For review.odt we used one Writer session to control the author's revision color. Four clock-dependent pages in numfmt.odp remain differences in the historical series even though all nine pages matched in a separate paired run.
 
 The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes rose from 103 in RC31 to 106 in RC32. RC35 retained Writer character borders through loext, lowering strict passes to 105. RC36 restored 106 strict passes by resolving a text box height against the section paper in relh-page.odt. RC37 raised the count to 107 using standard numeric style maps in SolverModel.ods. RC38 raised this to 108 with conditionalformat_containstext.ods. In RC38 eight files used extensions and two contained MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+
+RC43 retained the historical scores. Docs composes 90° and 270° runs with vertical writing, preserves headings and multiple paragraphs in text frames, and omits redundant LibreOffice attributes for paragraph-relative image dimensions. Six additional ODT examples matched the original in LibreOffice after both saves. Five passed strict validation. The bottom-to-top frame still uses loext:writing-mode.
 
 RC42 retained the historical scores. Seven additional ODT print pairs matched in LibreOfficeDev 26.8, including successive saves of the mixed image example. Six outputs passed the strict checks. A bottom-to-top text frame still requires an extension. Supported page-relative text frame widths become fixed after export.
 
