@@ -1,4 +1,4 @@
-# OpenDocument validation · RC31 (unreleased)
+# OpenDocument validation · RC32 (unreleased)
 
 All 118 documents kept their page count. 177 of the 199 printed pages matched exactly, up from 82 in RC16. **22 pages still differ.** Keep a copy of the original when editing imported documents.
 
@@ -30,14 +30,17 @@ RC5–RC14 introduced editing imported copies, formula and chart exchange, text 
 | 29 | 118 | 115 | 167 | 105 |
 | 30 | 118 | 115 | 174 | 105 |
 | 31 | 118 | 115 | 177 | 103 |
+| 32 | 118 | 115 | 177 | 106 |
 
-[CSV](opendocument.csv) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
+[CSV](opendocument.csv) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
 
 ## How to read these numbers
 
 Each app opened and saved a copy. LibreOffice printed both versions to PDF. We compared the page counts, the ordered words extracted by pdftotext and the pixels at each page position after rasterization with pdftoppm at 640 pixels on the long edge. Missing pages count as differences. For review.odt we used one Writer session to control the author's revision color. Four clock-dependent pages in numfmt.odp remain differences in the historical series even though all nine pages matched in a separate paired run.
 
-The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes fell from 105 in RC30 to 103 in RC31. Thirteen files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes rose from 103 in RC31 to 106 in RC32. Ten files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
+
+RC32 uses standard dimensions for full-page images and resolved positions for simple header collisions. Three packages regained strict XML passes without changing the printed pages. The tiled shape in fillbitmap3.odt now matches, with differences remaining in the header and footer. A separate two-save freeform test passed the ODF schemas and produced identical Writer output. It is outside the sample.
 
 RC31 recovered two Writer pages and one Impress page. Writer extensions preserve non-overlapping header shapes and an editable table inside a rounded shape. These two files account for the lower strict score. Tiled fills still differ in fillbitmap3.odt. Slides retains supported relative and HTTPS object references with cached previews, without refreshing remote data. All four targeted examples produced the same print after a second save as after the first.
 

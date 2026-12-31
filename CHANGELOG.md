@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Helion Suite RC32
+
+- Docs preserves tiled shape fills and supported freeform paths. Strict ODF 1.3 XML checks improved from 103 to 106 packages out of 118. Printed page matches held at 177 of 199. See [validation details](docs/OPENDOCUMENT.md).
+
 ## Unreleased · Helion Suite RC31
 
 - Docs preserves header and footer paints, positioned shapes and editable tables inside rounded frames. Slides retains supported external object references with offline previews.
