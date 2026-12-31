@@ -1,12 +1,12 @@
-# OpenDocument validation · RC33 (unreleased)
+# OpenDocument validation · RC34 (unreleased)
 
-All 118 documents kept their page count. 179 of the 199 printed pages matched exactly, up from 82 in RC16. **20 pages still differ.** Keep a copy of the original when editing imported documents.
+All 118 documents kept their page count. 183 of the 199 printed pages matched exactly, up from 82 in RC16. **16 pages still differ.** Keep a copy of the original when editing imported documents.
 
 | Format | Files | Same page count | Same words in order | Identical pages |
 |---|---:|---:|---:|---:|
 | Docs · ODT | 38 | 38 | 38 | 55/59 |
-| Sheets · ODS | 42 | 42 | 41 | 61/65 |
-| Slides · ODP | 38 | 38 | 36 | 63/75 |
+| Sheets · ODS | 42 | 42 | 41 | 62/65 |
+| Slides · ODP | 38 | 38 | 36 | 66/75 |
 
 ## Progress on a fixed sample
 
@@ -32,8 +32,9 @@ RC5–RC14 introduced editing imported copies, formula and chart exchange, text 
 | 31 | 118 | 115 | 177 | 103 |
 | 32 | 118 | 115 | 177 | 106 |
 | 33 | 118 | 115 | 179 | 106 |
+| 34 | 118 | 115 | 183 | 106 |
 
-[CSV](opendocument.csv) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
+[CSV](opendocument.csv) · [RC34 file details in Spanish](RC34.es.md) · [RC33 file details in Spanish](RC33.es.md) · [RC32 file details in Spanish](RC32.es.md) · [RC31 file details in Spanish](RC31.es.md) · [RC30 file details in Spanish](RC30.es.md) · [RC29 file details in Spanish](RC29.es.md) · [RC28 file details in Spanish](RC28.es.md) · [RC27 file details in Spanish](RC27.es.md) · [Changelog](../CHANGELOG.md)
 
 ## How to read these numbers
 
@@ -41,7 +42,9 @@ Each app opened and saved a copy. LibreOffice printed both versions to PDF. We c
 
 The XML column counts packages whose XML parts passed the ODF 1.3 document and manifest schemas. Strict passes rose from 103 in RC31 to 106 in RC32. Ten files use extensions and two contain MathML objects. A separate diagnostic passed after excluding loext and calcext in memory and checking math objects against MathML 3 separately. Other readers may ignore those extensions.
 
-RC33 restored the mixed writing directions in btlr-cell.odt and centered fills in fillbitmap3.odt. Both pages stayed identical after a second save. A separate ODS control retained ten conditional expressions through Sheets, Calc and Sheets again. The grid still uses the base font size when a rule specifies a different size. Strict XML passes remained at 106.
+RC34 reached 91.96% on the fixed sample. The recovered pages cover PNG bullets, nested numbering, a hanging indent and the printed header and footer in SolverModel. All nine pages in seven targeted files matched after a second save. Sheets also applies conditional font sizes in computed styles.
+
+RC33 restored the mixed writing directions in btlr-cell.odt and centered fills in fillbitmap3.odt. Both pages stayed identical after a second save. A separate ODS control retained ten conditional expressions through Sheets, Calc and Sheets again. In RC33 the grid used the base font size when a rule specifies a different size. Strict XML passes remained at 106.
 
 RC32 uses standard dimensions for full-page images and resolved positions for simple header collisions. Three packages regained strict XML passes without changing the printed pages. The tiled shape in fillbitmap3.odt now matches, with differences remaining in the header and footer. A separate two-save freeform test passed the ODF schemas and produced identical Writer output. It is outside the sample.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Helion Suite RC34
+
+OpenDocument validation reached 183 of 199 identical printed pages (91.96%). Three Impress list and indentation cases and one Calc print layout now match. All 118 files retained their page count. See the [validation history](docs/OPENDOCUMENT.md).
+
 ## Unreleased · Helion Suite RC33
 
 - Docs restores mixed vertical cell layouts and tiled backgrounds. Sheets preserves additional conditional rules and font overrides. [OpenDocument validation](docs/OPENDOCUMENT.md) reached 179 of 199 identical printed pages with 106 of 118 packages passing strict XML checks.
