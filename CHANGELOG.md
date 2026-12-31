@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.48 · Development
+
+Docs evaluates nested numeric formulas, lazy IF branches, logical tests, rounding and mixed or absolute local addresses. Compatible scalar sums export as additions. Writer 26.8 still reports expression errors for the six combined IF and absolute-reference cases. Strict ODF · Image only exports a separate static copy using the native renderer. Keep the editable source for text, formulas and accessibility. All nine visual alternatives passed the ODF 1.3 XML checks. Editable exports remain at 109/118. [Report](docs/RC48.es.md)
+
 ## Helion Suite 1.0.0-rc.47 · Development
 
 Docs recalculates numeric ODT table dependencies during edits, including framed tables. Undo and redo include calculated changes. Local relative arithmetic and single-range SUM, AVERAGE, MIN and MAX export in Writer syntax. Unsupported expressions and complex number formats can retain stale values. Writer passed all 12 edited files and 24 stale-cache checks. A Rust audit tool distinguishes embedded MathML from ODF document XML. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC47.es.md)
