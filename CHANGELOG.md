@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.44 · Development
+
+Docs supports arbitrary text angles, simple lists and rectangular text tables in nested frames. Paragraph-relative frame heights now use standard ODF percentages. All six new examples passed strict XML checks and matched in LibreOffice print comparisons after both saves. The historical strict score remains 109/118. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC44.es.md)
+
 ## Helion Suite 1.0.0-rc.43 · Development
 
 Docs composes 90° and 270° runs with vertical writing, preserves headings and multiple paragraphs in text frames, and omits redundant LibreOffice attributes for paragraph-relative image dimensions. Sheets and Slides were rebuilt. All six additional examples matched after two saves in LibreOffice print comparisons. Five passed strict XML checks. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC43.es.md)
