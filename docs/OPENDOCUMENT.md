@@ -1,4 +1,4 @@
-# OpenDocument validation · RC38 (unreleased)
+# OpenDocument validation · RC38
 
 All 118 documents kept their page count. 193 of the 199 printed pages matched exactly, up from 82 in RC16. **Six pages differ in the historical series.** With a common clock one differs. With the same path and clock all 199 match on this sample. Keep a copy of the original when editing imported documents.
 

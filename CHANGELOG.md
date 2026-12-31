@@ -1,46 +1,71 @@
 # Changelog
 
-## Unreleased · Helion Suite RC38
+## Helion Suite 1.0.0-rc.38
+
+**[Helion Docs](https://github.com/exo273/helion-docs/releases/tag/v1.0.0-rc.38)** · Writer documents retain editable titles inside frames, the paragraph after each title and inline frames in tracked deletions. ODT round trips also preserve character borders, vector images with PNG fallbacks and more page layouts. All 59 printed pages matched, up from 47 in RC27. Page-relative box heights are resolved against the current paper size. Editing the first line break can change the extent of a leading frame.
+
+**[Helion Sheets](https://github.com/exo273/helion-sheets/releases/tag/v1.0.0-rc.38)** · Calc workbooks retain cached formula results, numeric text masks, anchored shapes and conditional formatting priorities. Eligible numeric comparisons and literal text searches now use standard ODF style maps. Text searches currently cover printable ASCII on a populated single-column range of up to 65,536 cells. 64 of 65 pages matched, up from 57 in RC27. The remaining page contains a live clock.
+
+**[Helion Slides](https://github.com/exo273/helion-slides/releases/tag/v1.0.0-rc.38)** · Impress presentations retain SVG master backgrounds, mixed print sizes, picture bullets and editable linear formulas. Pulse animations use reversible scaling for compatibility with Impress 24.2.7. Both packaged formula objects passed MathML 3 checks after two saves. 70 of 75 pages matched, up from 55 in RC27. The remaining pages show the current time or file location.
+
+**[Helion Notes](https://github.com/exo273/helion-notes/releases/tag/v1.0.0-rc.38)** · This release rebuilds Notes for the RC38 suite. There are no functional changes to Notes since RC27. Notes is outside the OpenDocument comparison.
+
+### OpenDocument validation
+
+| Suite | Same page count | Same words in order | Identical pages | Strict XML |
+|---|---:|---:|---:|---:|
+| RC16 | 111/118 | 81/118 | 82/199 | 115/118 |
+| RC27 | 118/118 | 115/118 | 159/199 | 108/118 |
+| RC37 | 118/118 | 115/118 | 191/199 | 107/118 |
+| RC38 | 118/118 | 115/118 | 193/199 | 108/118 |
+
+**34 more pages match than in RC27.** The historical comparison uses LibreOffice PDF output at 640 pixels on the long edge. With the same clock, 198 of 199 pages matched. Printing the file location field from the same path brought the controlled comparison to 199 of 199. These numbers describe a fixed sample of printed pages. They do not measure every editing operation or certify full ODF compatibility.
+
+Eight files still use LibreOffice extensions. Checking embedded formulas against MathML 3 separately brings the package count to 110/118. The historical series keeps its original XML test.
+
+[Validation history](https://github.com/exo273/helion-suite/blob/v1.0.0-rc.38/docs/OPENDOCUMENT.md) · [Per-file results in Spanish](https://github.com/exo273/helion-suite/blob/v1.0.0-rc.38/docs/RC38.es.md) · [CSV](https://github.com/exo273/helion-suite/blob/v1.0.0-rc.38/docs/opendocument.csv)
+
+### RC38 · Development milestone
 
 OpenDocument reached 193/199 identical pages on the historical series, 198/199 with a common clock and 199/199 with a common clock and path. Eight files still use extensions. See the [validation history](docs/OPENDOCUMENT.md).
 
-## Unreleased · Helion Suite RC37
+### RC37 · Development milestone
 
 OpenDocument reached 191/199 identical printed pages on the historical series and 196/199 with a common clock. Strict XML passes increased to 107/118. See the [validation history](docs/OPENDOCUMENT.md).
 
-## Unreleased · Helion Suite RC36
+### RC36 · Development milestone
 
 OpenDocument validation reached 190 of 199 identical printed pages (95.48%). All 118 files kept their page count. Strict ODF 1.3 passes returned to 106 after resolving page-relative text box heights. See the [validation history](docs/OPENDOCUMENT.md).
 
-## Unreleased · Helion Suite RC35
+### RC35 · Development milestone
 
 OpenDocument validation reached 187 of 199 identical printed pages (93.97%). Slides reached 68 of 75 (90.67%). All 118 files retained their page count. Writer character borders required an extension, reducing strict ODF 1.3 passes from 106 to 105. See the [validation history](docs/OPENDOCUMENT.md).
 
-## Unreleased · Helion Suite RC34
+### RC34 · Development milestone
 
 OpenDocument validation reached 183 of 199 identical printed pages (91.96%). Three Impress list and indentation cases and one Calc print layout now match. All 118 files retained their page count. See the [validation history](docs/OPENDOCUMENT.md).
 
-## Unreleased · Helion Suite RC33
+### RC33 · Development milestone
 
 - Docs restores mixed vertical cell layouts and tiled backgrounds. Sheets preserves additional conditional rules and font overrides. [OpenDocument validation](docs/OPENDOCUMENT.md) reached 179 of 199 identical printed pages with 106 of 118 packages passing strict XML checks.
 
-## Unreleased · Helion Suite RC32
+### RC32 · Development milestone
 
 - Docs preserves tiled shape fills and supported freeform paths. Strict ODF 1.3 XML checks improved from 103 to 106 packages out of 118. Printed page matches held at 177 of 199. See [validation details](docs/OPENDOCUMENT.md).
 
-## Unreleased · Helion Suite RC31
+### RC31 · Development milestone
 
 - Docs preserves header and footer paints, positioned shapes and editable tables inside rounded frames. Slides retains supported external object references with offline previews.
 - [OpenDocument validation](docs/OPENDOCUMENT.md) recorded 177 of 199 identical printed pages, up from 174. Strict ODF 1.3 XML passes dropped from 105 to 103 of 118 packages due to two Writer extensions.
 
-## Unreleased · Helion Suite RC30
+### RC30 · Development milestone
 
 - Docs · Preserve color, gradient, hatch, bitmap and transparency settings on supported paragraph-anchored Writer frames. Tiled header and footer backgrounds can still differ.
 - Slides · Keep rotated shapes, adjacent group members, inherited colors and rounded corners on ODP export. Retain local previews for supported embedded Writer text and linear formulas, including Writer objects shown as icons. Text edits invalidate the cached preview.
 
 [OpenDocument validation](docs/OPENDOCUMENT.md) · 174 of 199 printed pages matched, up from 167. All seven recovered pages also matched after a second save. Strict XML passes held at 105 of 118 packages.
 
-## Unreleased · Helion Suite RC29
+### RC29 · Development milestone
 
 - Docs · Retain the frame around a standalone editable paragraph in ODT, including vertical writing and relative size. Mixed content and multi-paragraph frames are still flattened.
 - Slides · Render and save alternating dots and dashes on ODP lines, including absolute lengths and spacing relative to the stroke width.
@@ -48,7 +73,7 @@ OpenDocument validation reached 183 of 199 identical printed pages (91.96%). Thr
 
 [OpenDocument validation](docs/OPENDOCUMENT.md) · 167 of 199 printed pages matched, up from 162. Strict XML passes fell from 107 to 105 of 118 packages due to preserved Writer extensions.
 
-## Unreleased · Helion Suite RC28
+### RC28 · Development milestone
 
 - Docs · Keep the line break after a chapter number when saving Writer outlines as ODT. Readers without the LibreOffice extension can use a tab.
 - Slides · Save pulse effects as reversible ODF scaling so Impress 24.2.7 can open the presentation. Recover affected files by saving a new ODP copy in the updated Slides.
