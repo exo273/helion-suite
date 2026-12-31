@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased · Helion Suite RC28
+
+- Docs · Keep the line break after a chapter number when saving Writer outlines as ODT. Readers without the LibreOffice extension can use a tab.
+- Slides · Save pulse effects as reversible ODF scaling so Impress 24.2.7 can open the presentation. Recover affected files by saving a new ODP copy in the updated Slides.
+- Sheets · Preserve inherited column formatting on repeated blank ODS cells while respecting explicit row and cell styles.
+
+[OpenDocument validation](docs/OPENDOCUMENT.md) · 162 of 199 pages matched, up from 159. Strict XML passes fell from 108 to 107 of 118 packages.
+
 ## Helion Suite 1.0.0-rc.27
 
 [OpenDocument validation history](docs/OPENDOCUMENT.md) · [CSV](docs/opendocument.csv)
