@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Helion Suite RC33
+
+- Docs restores mixed vertical cell layouts and tiled backgrounds. Sheets preserves additional conditional rules and font overrides. [OpenDocument validation](docs/OPENDOCUMENT.md) reached 179 of 199 identical printed pages with 106 of 118 packages passing strict XML checks.
+
 ## Unreleased · Helion Suite RC32
 
 - Docs preserves tiled shape fills and supported freeform paths. Strict ODF 1.3 XML checks improved from 103 to 106 packages out of 118. Printed page matches held at 177 of 199. See [validation details](docs/OPENDOCUMENT.md).
