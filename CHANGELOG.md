@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.46 · Development
+
+Docs recalculates dependent numeric expressions on save in ordinary and framed ODT tables. Drawings support affine matrices, scaling and skew. Simple page-relative shape groups use standard offsets to prevent overlap. Ten additional ODT examples passed strict XML checks and matched both saves in LibreOffice. Writer confirmed the edited results with Writer syntax and reported errors for OpenFormula. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC46.es.md)
+
 ## Helion Suite 1.0.0-rc.45 · Development
 
 Docs preserves merged cells, typed values, formulas and cell styling inside text frames, supports rotated drawings, and exports page-relative image dimensions without Writer extension attributes. Nine additional files passed strict checks after two saves. Writer confirmed an edited total of 135. One OpenFormula control still shows an expression error in Writer. [Validation history](docs/OPENDOCUMENT.md) · [Detailed report](docs/RC45.es.md)
