@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.49 · Development
+
+Hybrid ODF preserves editable paragraphs and tables. All 118 hybrid exports passed the XML schema checks. Regular exports remain at 109/118. Writer recalculated all 24 formula examples, including the six previous failures. [Validation and limitations](docs/RC49.es.md) Keep your original for advanced formatting.
+
 ## Helion Suite 1.0.0-rc.48 · Development
 
 Docs evaluates nested numeric formulas, lazy IF branches, logical tests, rounding and mixed or absolute local addresses. Compatible scalar sums export as additions. Writer 26.8 still reports expression errors for the six combined IF and absolute-reference cases. Strict ODF · Image only exports a separate static copy using the native renderer. Keep the editable source for text, formulas and accessibility. All nine visual alternatives passed the ODF 1.3 XML checks. Editable exports remain at 109/118. [Report](docs/RC48.es.md)
