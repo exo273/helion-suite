@@ -1,5 +1,9 @@
 # Changelog
 
+## Helion Suite 1.0.0-rc.50 · Development
+
+Hybrid ODP restores table textures and structured equations. Hybrid ODS keeps independent conditional rules live. All 118 hybrid files reopened. The ODF-only XML check passed 116 files and separate validation of embedded MathML brought the total to 118. [Validation report](docs/RC50.es.md)
+
 ## Helion Suite 1.0.0-rc.49 · Development
 
 Hybrid ODF preserves editable paragraphs and tables. All 118 hybrid exports passed the XML schema checks. Regular exports remain at 109/118. Writer recalculated all 24 formula examples, including the six previous failures. [Validation and limitations](docs/RC49.es.md) Keep your original for advanced formatting.
