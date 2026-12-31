@@ -1,6 +1,16 @@
 # Changelog
 
-## Helion Suite 1.0.0-rc.53 · Development
+## Helion Suite 1.0.0-rc.53 · Linux x86_64 and ARM64
+
+**[Helion Docs](https://github.com/exo273/helion-docs/releases/tag/v1.0.0-rc.53)** · Edit ODT tables inside frames and recalculate supported numeric expressions during edits, undo and redo. Writer compatibility now covers nested conditions and mixed or absolute local references, including six previously failing examples. Vertical text, rotated runs and nested frames retain more structure. Check complex number formats, unsupported formulas and simplified character borders before replacing an original.
+
+**[Helion Sheets](https://github.com/exo273/helion-sheets/releases/tag/v1.0.0-rc.53)** · Choose **LibreOffice · ODS** in print preview for continuous Calc data bars on independent ranges. Other columns can keep portable style maps. The portable hybrid option uses eight lengths per sign and supports dynamic color scales. Overlapping rules can fall back to static formatting. The Calc copy adjusts light text on dark backgrounds for legibility.
+
+**[Helion Slides](https://github.com/exo273/helion-slides/releases/tag/v1.0.0-rc.53)** · Choose **LibreOffice · ODP** to attach stretched gradients and tiled fills directly to editable table cells in Impress. Supported merged matrices retain MathML spans and gain a StarMath print layout. Impress automation may also need to update the outer frame when resizing a row. Portable hybrid ODP keeps grouped backgrounds.
+
+**[Helion Notes](https://github.com/exo273/helion-notes/releases/tag/v1.0.0-rc.53)** · Notes is rebuilt with the RC53 suite version. There are no functional changes since RC38. Notes is outside the OpenDocument test set.
+
+[Validation and examples](docs/OPENDOCUMENT.md) · [Per-file results](docs/rc53-audit.csv)
 
 Slides improves merged matrix printing. New LibreOffice export profiles provide native Calc data bars and cell-bound Impress backgrounds. All 118 portable hybrid files and 80 LibreOffice copies reopened in Helion. [Validation report](docs/RC53.es.md)
 
