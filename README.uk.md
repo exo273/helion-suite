@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Репозиторії
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.uk.md) · [Helion Docs](apps/docs/README.uk.md) · [Helion Sheets](apps/sheets/README.uk.md) · [Helion Slides](apps/slides/README.uk.md) · [Helion Notes](apps/notes/README.uk.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.uk.md) · [Helion Docs](apps/docs/README.uk.md) · [Helion Sheets](apps/sheets/README.uk.md) · [Helion Slides](apps/slides/README.uk.md) · [Helion Notes](apps/notes/README.uk.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Як долучитися (EN)](CONTRIBUTING.md)
 
 Як Helion працює з вашими файлами? Почніть із прикладів. Якщо помітите відмінності, вкажіть версію, дистрибутив і кроки для відтворення з вигаданими даними.
 

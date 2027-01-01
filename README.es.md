@@ -105,7 +105,7 @@ Se midieron binarios nativos sin empaquetar. [35 mediciones de arranque y apertu
 - [Helion Core](core) — Configuración, sincronización y agentes.
 - [gethelion.app](https://gethelion.app)
 
-¿Encontraste un problema? Abre una incidencia en el repositorio de la aplicación o en este proyecto. Incluye la versión, tu distribución y los pasos para reproducirlo. Usa datos ficticios al compartir ejemplos.
+Abre una [incidencia](https://github.com/exo273/helion-suite/issues) o envía un pull request aquí para cualquier aplicación de Helion. La [guía de contribución](CONTRIBUTING.es.md) explica cómo compilar, qué pruebas ejecutar y cómo solicitar una revisión.
 
 ## Verificar la firma
 

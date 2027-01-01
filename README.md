@@ -105,7 +105,7 @@ Tests used unpackaged native binaries. [35 launch and file opening measurements]
 - [Helion Core](core) — Settings, sync and agents.
 - [gethelion.app](https://gethelion.app)
 
-Found a problem? Open an issue in the app repository or here. Include your version, distribution and steps to reproduce. Use fictional data in examples.
+Open an [issue](https://github.com/exo273/helion-suite/issues) or send a pull request here for any Helion app. See [Contributing](CONTRIBUTING.md) for build instructions, tests and the review process.
 
 ## Verify the signature
 

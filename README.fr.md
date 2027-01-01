@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Dépôts
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.fr.md) · [Helion Docs](apps/docs/README.fr.md) · [Helion Sheets](apps/sheets/README.fr.md) · [Helion Slides](apps/slides/README.fr.md) · [Helion Notes](apps/notes/README.fr.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.fr.md) · [Helion Docs](apps/docs/README.fr.md) · [Helion Sheets](apps/sheets/README.fr.md) · [Helion Slides](apps/slides/README.fr.md) · [Helion Notes](apps/notes/README.fr.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Contribuer (EN)](CONTRIBUTING.md)
 
 Comment Helion traite-t-il vos fichiers ? Essayez les exemples. En cas de différence, indiquez la version, votre distribution et les étapes à suivre pour la reproduire avec des données fictives.
 
