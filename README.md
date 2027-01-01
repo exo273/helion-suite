@@ -4,9 +4,9 @@
 
 # Helion Suite
 
-**[Download · 1.0.0-rc.53](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.53)** · [Changelog](CHANGELOG.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Download · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
-**On main** · Try the GTK ribbon and Helion CLI 1.0 RC1 from source. The RC53 downloads predate these changes. · [Test results](docs/VALIDATION.md)
+**RC58** · GTK ribbon and headless app commands. Build the separate CLI 1.0 RC1 launcher from source. · [Test results](docs/VALIDATION.md)
 
 Write a report, check the numbers and present the results on your Linux desktop. Helion brings together four native apps built with **Rust, GTK 4 and libadwaita**. Install them independently, work offline and save files without creating an account.
 
@@ -22,10 +22,10 @@ Select an app to browse its code or open a sample in the last column. On GitHub,
 
 | App | What you can do | Version | Sample |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs) | Lay out pages and export PDF | 1.0.0-rc.53 | [DOCX](examples/en/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets) | Analyze data and forecast trends | 1.0.0-rc.53 | [XLSX](examples/en/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides) | Design slides and rehearse | 1.0.0-rc.53 | [MSLIDE](examples/en/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes) | Organize notes and study | 1.0.0-rc.53 | [MD](examples/en/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs) | Lay out pages and export PDF | 1.0.0-rc.58 | [DOCX](examples/en/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets) | Analyze data and forecast trends | 1.0.0-rc.58 | [XLSX](examples/en/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides) | Design slides and rehearse | 1.0.0-rc.58 | [MSLIDE](examples/en/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes) | Organize notes and study | 1.0.0-rc.58 | [MD](examples/en/notes.md) |
 
 ### Docs · From draft to PDF
 
@@ -76,7 +76,7 @@ Release candidate. Work on copies of your files.
 **If you received a package**, verify its SHA-256 against the checksums for that build. For AppImage, enable execution in file properties. For Flatpak, open the file in your software manager or use this Docs example.
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.53-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.58-x86_64.flatpak
 ```
 
 Flatpak may require the GNOME 51 runtime and restrict access to local agents or shared folders.
@@ -110,7 +110,7 @@ Found a problem? Open an issue in the app repository or here. Include your versi
 Download the package and its .sigstore.json file to the same folder. Before opening it, run Cosign 3 with the exact package name. Proceed only if you see `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.53-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.58-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

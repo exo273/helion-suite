@@ -2,7 +2,7 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
-These changes are available on **main**. The [RC53 packages](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.53) predate this preview. CLI 1.0 RC1 is the launcher version. RC58 identifies the OpenDocument work in Docs, Sheets and Slides.
+**RC58** packages all four applications with headless commands. Build the separate CLI 1.0 RC1 launcher and its MCP server [from source](CLI.md).
 
 ## A ribbon for the desktop
 

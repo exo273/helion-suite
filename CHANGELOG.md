@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased · Desktop and automation
+## 1.0.0-rc.58 · Desktop and automation
 
 [What’s new and screenshots](docs/WHATS_NEW.md) · [Novedades y capturas](docs/WHATS_NEW.es.md) · [Validation](docs/VALIDATION.md)
 
 * Choose compact controls or a GTK ribbon in Settings → Styles. Slides groups media playback with presentation commands.
 * Resolve Spanish dictionary variants and provide a fallback for spell checking.
 * Use the [CLI and MCP server](docs/CLI.md) to create, edit, merge and convert files across the suite.
-* Review the [OpenDocument changes through RC58](docs/OPENDOCUMENT.md). The latest packaged download remains RC53.
+* Review the [OpenDocument changes through RC58](docs/OPENDOCUMENT.md).
 
 ## Helion CLI 1.0.0-rc.1 · source preview
 
@@ -61,7 +61,7 @@
 * Detect document types automatically. Convert batches using `--headless --convert-to` and `--outdir`. Keep the original single-file commands.
 * See the [CLI guide](docs/CLI.md) for examples and limitations.
 
-## 1.0.0-rc.58
+### OpenDocument
 
 [RC58 validation](docs/RC58.es.md) · The ordinary print comparison matched 183/199 pages directly and 190/199 with controls for time, path and review profile. Standalone equations require separate MathML validation. Hybrid XML passed the ODF checks on all 118 files.
 
