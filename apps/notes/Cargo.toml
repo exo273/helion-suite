@@ -6,7 +6,7 @@ version="1.0.0-rc.58"
 
 [dependencies]
 pangocairo="0.21"
-helion-core={path="vendor/helion-core"}
+helion-core={path="../../core"}
 gtk={package="gtk4",version="0.10",features=["v4_12"]}
 adw={package="libadwaita",version="0.8",features=["v1_5"]}
 serde={version="1",features=["derive","rc"]}
@@ -16,6 +16,3 @@ sourceview5 = "0.10"
 soup3="0.8"
 futures-channel="0.3"
 lopdf={version="0.48",default-features=false}
-
-[profile.dev]
-debug=0

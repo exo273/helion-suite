@@ -6,7 +6,7 @@ version="1.0.0-rc.58"
 
 [dependencies]
 chrono={version="0.4",default-features=false,features=["std"]}
-helion-core={path="vendor/helion-core"}
+helion-core={path="../../core"}
 gtk={package="gtk4",version="0.10",features=["v4_14"]}
 adw={package="libadwaita",version="0.8",features=["v1_5"]}
 pangocairo="0.21"
@@ -20,14 +20,3 @@ roxmltree="0.21"
 calamine="0.41"
 encoding_rs="0.8"
 regex="1"
-[profile.dev]
-debug=0
-
-[profile.dev.package.ironcalc_base]
-opt-level=2
-[profile.dev.package.ironcalc]
-opt-level=2
-
-[patch.crates-io]
-ironcalc_base={path="vendor/ironcalc_base"}
-ironcalc={path="vendor/ironcalc"}

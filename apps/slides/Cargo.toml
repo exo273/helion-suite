@@ -5,7 +5,7 @@ edition="2024"
 version="1.0.0-rc.58"
 
 [dependencies]
-helion-core={path="vendor/helion-core"}
+helion-core={path="../../core"}
 gtk={package="gtk4",version="0.10",features=["v4_12"]}
 adw={package="libadwaita",version="0.8",features=["v1_5"]}
 serde={version="1",features=["derive","rc"]}
@@ -17,5 +17,3 @@ cairo-rs={version="0.21",features=["pdf","svg","png","v1_16"]}
 zip={version="4",default-features=false,features=["deflate"]}
 roxmltree="0.21"
 kurbo = { version = "0.11.3", features = ["serde"] }
-[profile.dev]
-debug=0

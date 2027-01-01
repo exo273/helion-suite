@@ -6,7 +6,7 @@ version="1.0.0-rc.58"
 
 [dependencies]
 kurbo = "0.11.3"
-helion-core={path="vendor/helion-core"}
+helion-core={path="../../core"}
 gtk={package="gtk4",version="0.10",features=["v4_14"]}
 adw={package="libadwaita",version="0.8",features=["v1_5"]}
 pangocairo="0.21"
@@ -20,6 +20,3 @@ ego-tree="0.10"
 serde={version="1",features=["derive"]}
 serde_json="1"
 schemars="1"
-
-[profile.dev]
-debug=0
