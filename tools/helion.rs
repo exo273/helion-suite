@@ -8,7 +8,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 1.0.0-rc.1
+const HELP: &str = r#"Helion CLI 1.0.0-rc.2
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
@@ -51,13 +51,28 @@ Image formats: png, jpg, jpeg, svg. Multiple pages use NAME-001.EXT.
 Run helion APP --help for file formats. Existing files are never replaced."#;
 fn command(app: &str) -> Command {
     let exe = format!("helion-{app}");
-    let mut cmd = match env::current_exe()
+    let sibling = env::current_exe()
         .ok()
-        .map(|p| p.with_file_name(&exe))
-        .filter(|p| p.is_file())
-    {
-        Some(p) => Command::new(p),
-        None => Command::new(exe),
+        .filter(|p| p.file_name() == Some(OsStr::new("helion")))
+        .map(|p| p.with_file_name(&exe));
+    let managed = env::var_os("HOME").map(|home| {
+        let mut name = app.to_owned();
+        name[..1].make_ascii_uppercase();
+        PathBuf::from(home)
+            .join(".local/share/helion-suite-installer")
+            .join(format!("{name}.AppImage"))
+    });
+    let local = sibling.filter(|p| p.is_file());
+    let mut cmd = if let Some(p) = local {
+        Command::new(p)
+    } else if let Some(p) = managed.filter(|p| p.is_file()) {
+        let mut command = Command::new(p);
+        if !Path::new("/dev/fuse").exists() {
+            command.env("APPIMAGE_EXTRACT_AND_RUN", "1");
+        }
+        command
+    } else {
+        Command::new(exe)
     };
     cmd.arg("--headless");
     cmd
@@ -220,7 +235,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 1.0.0-rc.1");
+            println!("Helion CLI 1.0.0-rc.2");
             return Ok(0);
         }
         "printers" | "--list-printers" if args.len() == 1 => {

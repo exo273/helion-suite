@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '1.0.0-rc.1'
+"$h" --version | grep -F '1.0.0-rc.2'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
