@@ -51,6 +51,26 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
     if args.first().is_some_and(|s| s == "--headless") {
         args.remove(0);
     }
+    // Accept both common spellings for filter and destination options.
+    let mut normalized = Vec::new();
+    let mut flags = true;
+    for arg in args {
+        if arg == "--" {
+            flags = false;
+        }
+        if flags
+            && let Some((key @ ("--outdir" | "--convert-to" | "--to"), value)) =
+                arg.to_str().and_then(|v| v.split_once('='))
+        {
+            if value.is_empty() {
+                return Err(format!("Missing value for {key}"));
+            }
+            normalized.extend([OsString::from(key), OsString::from(value)]);
+        } else {
+            normalized.push(arg)
+        }
+    }
+    let args = normalized;
     let first = args.first().and_then(|a| a.to_str()).unwrap_or("");
     match first {
         "" | "-h" | "--help" => {
