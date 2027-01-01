@@ -7,11 +7,13 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 0.6.0
+const HELP: &str = r#"Helion CLI 0.7.0
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
 helion info FILE | text FILE | --cat FILE
+helion docs|slides create OUTPUT PLAN.json|- [--json] [--dry-run]
+helion docs|slides batch INPUT PLAN.json|- [-o COPY] [--json] [--dry-run]
 helion sheets create OUTPUT.xlsx [PLAN.json|-]
 helion sheets tabs FILE [--json]
 helion sheets add FILE NAME | delete FILE NAME
@@ -126,6 +128,15 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
         args.remove(0);
     }
     // Pass edit values verbatim, including literal strings resembling options.
+    if let Some(app @ ("docs" | "slides")) = args.first().and_then(|v| v.to_str())
+        && matches!(
+            args.get(1).and_then(|v| v.to_str()),
+            Some("create" | "batch")
+        )
+    {
+        let err = command(app).args(&args[1..]).exec();
+        return Err(err.to_string());
+    }
     if args.first().is_some_and(|s| s == "sheets")
         && matches!(
             args.get(1).and_then(|s| s.to_str()),
@@ -193,7 +204,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 0.6.0");
+            println!("Helion CLI 0.7.0");
             return Ok(0);
         }
         "printers" | "--list-printers" if args.len() == 1 => {
