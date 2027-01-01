@@ -14,7 +14,7 @@ jobs:
       - name: Install desktop and headless dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev libsoup-3.0-dev libwebkitgtk-6.0-dev libgtksourceview-5-dev libhunspell-dev fonts-liberation poppler-utils
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev libsoup-3.0-dev libwebkitgtk-6.0-dev libgtksourceview-5-dev libhunspell-dev fonts-liberation poppler-utils graphviz
           libdir=$(pkg-config --variable=libdir hunspell)
           if [[ ! -e "$libdir/libhunspell.so" ]]; then
             lib=$(find "$libdir" -maxdepth 1 -name 'libhunspell-*.so' -print -quit)

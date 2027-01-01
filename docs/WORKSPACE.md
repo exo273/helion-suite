@@ -4,7 +4,7 @@
 
 ## Build and test
 
-Use Rust 2024 and Cargo on Linux with pkg-config, GTK 4.14+, libadwaita 1.5+, libsoup 3, Hunspell, WebKitGTK 6.0 and GtkSourceView 5 development packages. The [Linux workflow](../.github/workflows/workspace.yml) lists Ubuntu packages.
+Use Rust 2024 and Cargo on Linux with pkg-config, GTK 4.14+, libadwaita 1.5+, libsoup 3, Hunspell, WebKitGTK 6.0 and GtkSourceView 5 development packages. Install Graphviz for Notes diagrams and Poppler utilities for PDF tests. The [Linux workflow](../.github/workflows/workspace.yml) lists Ubuntu packages.
 
 ```sh
 git clone https://github.com/exo273/helion-suite.git
