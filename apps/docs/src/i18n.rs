@@ -66,7 +66,10 @@ fn catalog(code: &str) -> Catalog {
 
         _ => return Catalog::new(),
     };
-    serde_json::from_str(src).expect("embedded catalog")
+    let mut messages = helion_core::messages_for(code);
+    let local: Catalog = serde_json::from_str(src).expect("embedded catalog");
+    messages.extend(local);
+    messages
 }
 pub fn tr(s: &str) -> &str {
     static M: OnceLock<Catalog> = OnceLock::new();
@@ -135,6 +138,8 @@ fn all_languages() {
 }
 
 pub fn configure() {
+    // Called during single-threaded startup, before GTK initializes gettext.
+    unsafe { std::env::set_var("LANGUAGE", current_language()) };
     helion_core::localize(tr);
     helion_core::home::register_language(helion_core::home::Language {
         choices: &LANGUAGES,

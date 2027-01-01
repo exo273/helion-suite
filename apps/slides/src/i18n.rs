@@ -65,7 +65,10 @@ fn catalog(code: &str) -> Catalog {
         "ru" => include_str!("../locales/ru.json"),
         _ => return Catalog::new(),
     };
-    serde_json::from_str(data).expect("Invalid translation catalog")
+    let mut messages = helion_core::messages_for(code);
+    let local: Catalog = serde_json::from_str(data).expect("Invalid translation catalog");
+    messages.extend(local);
+    messages
 }
 static LOCALE: OnceLock<(String, Catalog)> = OnceLock::new();
 pub fn init() {
