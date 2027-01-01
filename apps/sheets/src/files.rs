@@ -176,7 +176,7 @@ pub fn start(
             Err(e) => {
                 let u = OPEN
                     .with_borrow(|v| v.last().cloned())
-                    .unwrap_or_else(|| build(&app, empty(), None));
+                    .unwrap_or_else(|| build(&app, blank(), None));
                 u.alert(&e)
             }
         }
