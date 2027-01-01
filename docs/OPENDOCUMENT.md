@@ -1,4 +1,10 @@
-# OpenDocument validation · RC56
+# OpenDocument validation · RC57
+
+[RC57 report](RC57.es.md) · [Per-file audit](rc57-audit.csv)
+
+ODP · Print now retains editable equations in Impress 24.2.7.2. Three decks printed identically before and after an unedited save. Editing can change spacing. The ordinary export benchmark separately matched 181 of 199 pages at 640 pixels. See the audit for differences.
+
+## RC56 archive
 
 [RC56 report](RC56.es.md) · [Per-file audit](rc56-audit.csv)
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.57
+
+[RC57 validation](docs/RC57.es.md) · Slides keeps equations editable in print copies. The ordinary and hybrid XML checks passed on 118 files over two saves. A fresh ordinary export comparison matched 181 of 199 pages pixel for pixel.
+
 ## 1.0.0-rc.56
 
 [RC56 validation](docs/RC56.es.md) · Both ordinary and hybrid profiles passed the ODF XML checks twice on 118 files. Added a print copy for Impress 24.2. Keep the editable source.
