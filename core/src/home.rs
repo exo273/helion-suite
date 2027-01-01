@@ -143,6 +143,7 @@ fn settings(win: &gtk::ApplicationWindow) -> Row {
     sections.add_titled(&cloud_page, Some("cloud"), "Nextcloud");
     sections.add_titled(&panel::documents(true), Some("mcp"), "MCP");
     general.append(&start);
+    updates::append(&general);
     let icon = appearance::Picker::append(&general);
     let language = LANGUAGE.get().map(|spec| {
         let current = (spec.current)();

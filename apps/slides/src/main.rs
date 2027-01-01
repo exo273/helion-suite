@@ -845,6 +845,7 @@ fn main() {
     }
     legacy::connect();
     i18n::configure();
+    helion_core::updates::register("Slides", env!("CARGO_PKG_VERSION"));
     helion_core::appearance::register(
         "io.github.exo273.HelionSlides",
         include_bytes!("../helion-slides.svg"),

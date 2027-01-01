@@ -1219,6 +1219,7 @@ fn main() {
     }
     legacy::connect();
     helion_core::localize(i18n::tr);
+    helion_core::updates::register("Notes", env!("CARGO_PKG_VERSION"));
     helion_core::appearance::register(
         "io.github.exo273.HelionNotes",
         include_bytes!("../helion-notes.svg"),

@@ -211,6 +211,7 @@ fn settings(
             .unwrap_or(0) as u32,
     );
     col.append(&ui);
+    helion_core::updates::append(&col);
     let icon = helion_core::appearance::Picker::append(&col);
     let toggle = gtk::CheckButton::with_label(tr("Revisar ortografía"));
     toggle.set_active(prefs.enabled);

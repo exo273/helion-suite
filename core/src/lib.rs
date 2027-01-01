@@ -4,6 +4,7 @@ use std::{
     rc::Rc,
 };
 pub mod appearance;
+pub mod updates;
 pub mod cli;
 pub mod dictionaries;
 pub mod styles;

@@ -626,6 +626,7 @@ fn main() {
     }
     legacy::connect();
     i18n::configure();
+    helion_core::updates::register("Docs", env!("CARGO_PKG_VERSION"));
     helion_core::appearance::register(
         "io.github.exo273.HelionDocs",
         include_bytes!("../helion-docs.svg"),
