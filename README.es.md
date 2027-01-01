@@ -3,6 +3,8 @@
 ![Helion Suite · Tu oficina en Linux. Sheets y Slides con un informe trimestral](assets/es/cover.png)
 
 # Helion Suite
+[Instalador para Linux](https://gethelion.app/downloads/#installer) · Elige las aplicaciones y activa las actualizaciones diarias si lo deseas.
+
 
 **[Descargar · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novedades](docs/WHATS_NEW.es.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 

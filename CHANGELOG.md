@@ -2,6 +2,7 @@
 
 ## Unreleased · Shared repository
 
+* [Helion Suite Installer 0.1](installer/README.md) adds per-user AppImage installation, signed updates from gethelion.app and an optional daily timer.
 * Build the launcher, Core and all four apps from [one Cargo workspace](docs/WORKSPACE.md). Each app still produces its own Linux executable, AppImage and Flatpak.
 * Original commits retain their IDs. App tags have their own namespaces. The signed RC58 downloads and the suite release tags are unchanged.
 * [Docs](apps/docs/CHANGELOG.md) · [Sheets](apps/sheets/CHANGELOG.md) · [Slides](apps/slides/CHANGELOG.md) · [Notes](apps/notes/CHANGELOG.md) · [Core](core/CHANGELOG.md)

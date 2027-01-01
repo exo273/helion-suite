@@ -1,0 +1,48 @@
+# Helion Suite Installer 0.1
+
+[Download](https://gethelion.app/en/downloads/#installer) the Linux installer for x86_64 or aarch64. It uses GTK 4, SVG icon support, curl and OpenSSL 3. Automatic updates require a systemd user session. The graphical installer follows the system language for Spanish and otherwise uses English. Run as your normal user.
+
+## Verify and start
+
+From this source directory, use the pinned [public key](release.pub) to verify the downloaded executable before opening it.
+
+```sh
+set -e
+name=helion-installer-$(uname -m)
+for file in "$name" "$name.sig"; do
+  curl -fSso "$file" "https://gethelion.app/updates/v1/$file"
+done
+openssl pkeyutl -verify -pubin -inkey release.pub -rawin -in "$name" -sigfile "$name.sig"
+chmod +x "$name"
+./"$name"
+```
+
+Select any combination of Docs, Sheets, Slides and Notes. Leaving a previously managed app unchecked skips installation without uninstalling it. Flatpaks and standalone AppImages remain separate, so a second launcher can appear if you already use another distribution. The initial channel contains RC58. Check the release notes before using preview builds in production.
+
+## Command line
+
+```sh
+./helion-installer-$(uname -m) --install docs sheets --auto
+# Alternatively install the full suite
+./helion-installer-$(uname -m) --install --all
+manager="$HOME/.local/share/helion-suite-installer/helion-installer"
+"$manager" --update
+systemctl --user status helion-update.timer
+journalctl --user -u helion-update.service
+"$manager" --no-auto
+```
+
+The optional persistent daily timer runs with up to 30 minutes of jitter. It checks **all managed apps**, including previously installed ones. The updater itself is upgraded by downloading a new installer. Apps already running use the new version after relaunch.
+
+The client verifies the Ed25519 signature of the channel from gethelion.app and remembers the highest accepted serial. It compares local SHA-256 digests before downloading whole changed AppImages from the same host. Each package is staged and verified before an atomic rename. If an update fails, earlier successful installs remain. A user-level lock prevents concurrent installs.
+
+To remove a managed app, remove its AppImage under `~/.local/share/helion-suite-installer/` and its corresponding `helion-managed-<app>.desktop` entry in `~/.local/share/applications/`. To remove the full installer, disable automatic updates first, remove the managed files and the two helion-update units in `~/.config/systemd/user/`, then run `systemctl --user daemon-reload`. Keep personal files and profiles.
+
+## Build and test
+
+```sh
+cargo build --locked --release -p helion-installer
+cargo test --locked --release -p helion-installer
+```
+
+Tests cover a signed catalog, rollback, tampering and same-size file corruption. The ARM64 CLI was smoke-tested under QEMU user emulation using host download tools. Native ARM desktop integration and timer scheduling still need hardware validation.
