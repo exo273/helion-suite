@@ -957,6 +957,7 @@ version = "0.1.0"
 dependencies = [
  "cairo-rs",
  "gtk4",
+ "semver",
  "serde",
  "serde_json",
  "soup3",
@@ -986,9 +987,10 @@ dependencies = [
 
 [[package]]
 name = "helion-installer"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "gtk4",
+ "semver",
  "serde",
  "serde_json",
  "sha2",

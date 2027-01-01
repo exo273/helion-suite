@@ -8,6 +8,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
+mod policy;
 mod ui;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 const APPS: [&str; 4] = ["Docs", "Sheets", "Slides", "Notes"];
@@ -179,7 +180,7 @@ fn timer(enable: bool) -> Result<()> {
     if enable {
         write_atomic(
             &service,
-            "[Unit]\nDescription=Helion Suite update\n[Service]\nType=oneshot\nExecStart=%h/.local/share/helion-suite-installer/helion-installer --update\n",
+            "[Unit]\nDescription=Helion Suite update\n[Service]\nType=oneshot\nExecStart=%h/.local/share/helion-suite-installer/helion-installer --scheduled\n",
         )?;
         write_atomic(
             &timer,
@@ -201,11 +202,15 @@ fn auto() -> bool {
 fn installed(app: &str) -> bool {
     root().join(format!("{app}.AppImage")).is_file()
 }
-fn apply(selected: Vec<&str>, automatic: Option<bool>, report: impl Fn(String)) -> Result<()> {
+fn locked() -> Result<File> {
     let dir = root();
     fs::create_dir_all(&dir)?;
     let lock = File::create(dir.join("lock"))?;
     lock.try_lock()?;
+    Ok(lock)
+}
+fn catalog() -> Result<Catalog> {
+    let dir = root();
     let channel = dir.join("channel.json");
     download("channel.json", &channel, 65536)?;
     let counter = dir.join("serial");
@@ -216,6 +221,26 @@ fn apply(selected: Vec<&str>, automatic: Option<bool>, report: impl Fn(String)) 
     };
     let c = signed_catalog(&dir, &fs::read(channel)?, floor)?;
     write_atomic(&counter, c.serial.to_string())?;
+    Ok(c)
+}
+#[derive(Clone, Copy)]
+enum Choice {
+    Keep,
+    Set(bool),
+}
+fn apply(selected: Vec<&str>, automatic: Option<Choice>, report: impl Fn(String)) -> Result<()> {
+    let _lock = locked()?;
+    execute(selected, automatic, false, report)
+}
+fn execute(
+    selected: Vec<&str>,
+    automatic: Option<Choice>,
+    scheduled: bool,
+    report: impl Fn(String),
+) -> Result<()> {
+    let dir = root();
+    let mut policy = policy::read()?;
+    let c = catalog()?;
     if automatic.is_some() {
         let tmp = dir.join("installer.new");
         fs::copy(env::current_exe()?, &tmp)?;
@@ -235,15 +260,29 @@ fn apply(selected: Vec<&str>, automatic: Option<bool>, report: impl Fn(String)) 
             p.version,
             p.size / 1000000
         ));
-        let bin = dir.join(format!("{app}.AppImage"));
+        let local = scheduled && policy.get(app).is_some_and(|m| m != "managed");
+        let bin = if local {
+            if semver::Version::parse(&p.version)? <= semver::Version::parse(&policy[app])? {
+                continue;
+            }
+            policy::local_bin(app)
+        } else {
+            dir.join(format!("{app}.AppImage"))
+        };
         if !valid(&bin, p)? {
-            let tmp = dir.join("download.part");
+            let tmp = bin.with_extension("download.part");
             let result = (|| -> Result<()> {
                 download(&format!("packages/{}", p.file), &tmp, p.size)?;
                 if !valid(&tmp, p)? {
                     return Err("SHA-256 mismatch".into());
                 }
                 executable(&tmp)?;
+                if local {
+                    let backup = bin.with_extension("before-helion-update");
+                    if !backup.exists() {
+                        fs::hard_link(&bin, backup)?;
+                    }
+                }
                 fs::rename(&tmp, &bin)?;
                 Ok(())
             })();
@@ -253,11 +292,31 @@ fn apply(selected: Vec<&str>, automatic: Option<bool>, report: impl Fn(String)) 
             result?;
         }
         executable(&bin)?;
+        if local {
+            policy.insert(app.into(), p.version.clone());
+            write_atomic(&dir.join("automatic.json"), serde_json::to_vec(&policy)?)?;
+            continue;
+        }
+        if let Some(enabled) = automatic {
+            match enabled {
+                Choice::Set(false) => {
+                    policy.remove(app);
+                }
+                Choice::Set(true) => {
+                    policy.insert(app.into(), "managed".into());
+                }
+                Choice::Keep => {
+                    if policy.contains_key(app) {
+                        policy.insert(app.into(), "managed".into());
+                    }
+                }
+            }
+        }
         launcher(app, &bin)?;
         write_atomic(&dir.join(format!("{app}.version")), &p.version)?;
     }
-    if let Some(enabled) = automatic {
-        timer(enabled)?
+    if automatic.is_some() {
+        policy::save(policy)?
     }
     Ok(())
 }
@@ -289,14 +348,57 @@ fn main() -> Result<()> {
             }
             apply(
                 apps,
-                Some(auto() || args.iter().any(|s| s == "--auto")),
+                Some(if args.iter().any(|s| s == "--auto") {
+                    Choice::Set(true)
+                } else {
+                    Choice::Keep
+                }),
                 |s| println!("{s}"),
             )
         }
-        Some("--no-auto") => timer(false),
+        Some("--scheduled") => {
+            let _lock = locked()?;
+            let apps = policy::selected(&policy::read()?);
+            if apps.is_empty() {
+                return Ok(());
+            }
+            execute(apps, None, true, |s| println!("{s}"))
+        }
+        Some("--check" | "--set-auto" | "--auto-status") => {
+            let app = APPS
+                .into_iter()
+                .find(|a| args.get(1).is_some_and(|s| s.eq_ignore_ascii_case(a)))
+                .ok_or("Unknown app")?;
+            let _lock = locked()?;
+            match args[0].as_str() {
+                "--check" => println!(
+                    "{}",
+                    catalog()?
+                        .files
+                        .into_iter()
+                        .find(|p| p.app == app && p.arch == ARCH)
+                        .ok_or("Missing package")?
+                        .version
+                ),
+                "--set-auto" => policy::set(app, args.get(2).ok_or("Missing policy")?)?,
+                _ => println!(
+                    "{}",
+                    if policy::read()?.contains_key(app) {
+                        "on"
+                    } else {
+                        "off"
+                    }
+                ),
+            }
+            Ok(())
+        }
+        Some("--no-auto") => {
+            let _lock = locked()?;
+            policy::save(policy::Policy::new())
+        }
         _ => {
             println!(
-                "helion-installer [--install (--all | docs sheets slides notes) [--auto] | --update | --no-auto]"
+                "helion-installer [--install (--all | docs sheets slides notes) [--auto] | --update | --check APP | --auto-status APP | --set-auto APP managed|off | --no-auto]"
             );
             Ok(())
         }

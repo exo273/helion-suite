@@ -103,10 +103,19 @@ pub fn show() -> Result<()> {
         }
     });
     let daily = gtk::CheckButton::with_label(tr(
-        "Automatically update installed apps daily",
-        "Actualizar las apps instaladas cada día",
+        "Update selected apps automatically each day",
+        "Actualizar automáticamente las apps seleccionadas cada día",
     ));
-    daily.set_active(auto());
+    let preferences = policy::read()?;
+    let count = choices
+        .iter()
+        .filter(|(app, c)| c.is_active() && preferences.contains_key(*app))
+        .count();
+    daily.set_active(count > 0);
+    daily.set_inconsistent(
+        count > 0 && count < choices.iter().filter(|(_, c)| c.is_active()).count(),
+    );
+    daily.connect_toggled(|b| b.set_inconsistent(false));
     body.append(&daily);
     let status = gtk::Label::new(Some(tr(
         "Unchecked apps will not be removed.",
@@ -131,7 +140,11 @@ pub fn show() -> Result<()> {
             status.set_text(tr("Select an app", "Selecciona una app"));
             return;
         }
-        let enabled = daily.is_active();
+        let enabled = if daily.is_inconsistent() {
+            Choice::Keep
+        } else {
+            Choice::Set(daily.is_active())
+        };
         let Some(window) = view.upgrade() else { return };
         window.set_deletable(false);
         list.set_sensitive(false);
