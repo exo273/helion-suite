@@ -1,10 +1,10 @@
 # Helion CLI 1.0 RC1
 
-Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
+From the [workspace root](WORKSPACE.md), build the launcher and all four applications together. Keep their binaries in the same directory or on PATH.
 
 ```sh
-mkdir -p ~/.local/bin
-cargo install --locked --path . --root "$HOME/.local" --force
+cargo build --workspace --release --locked
+export PATH="${CARGO_TARGET_DIR:-$PWD/target}/release:$PATH"
 helion --help
 helion sheets --help
 ```

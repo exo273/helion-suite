@@ -16,7 +16,7 @@ Each initial source revision was extracted with `git archive` and tested on Linu
 | Shared Core library, tested separately | 17 | 0 | 3 |
 | **Total** | **452** | **0** | **40** |
 
-Public checkouts account for 435 passing tests. Each application includes its copy of the shared library in `vendor/helion-core`.
+Public checkouts account for 435 passing tests. For RC58 each application included its own snapshot of Core. The [unified workspace](WORKSPACE.md) now uses one shared crate.
 
 The final Sheets checkout was retested after fixing conditional formatting on Calc reimport. The separate LibreOffice 24.2 check reopened the saved workbook with four rules and verified that values still change the formatting.
 

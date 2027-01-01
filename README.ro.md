@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Descarcă · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Noutăți](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Descarcă · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Noutăți](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Scrie documente, analizează date, creează prezentări și ia notițe. Patru aplicaţii native care funcţionează offline.
 
@@ -16,10 +16,10 @@ Scrie documente, analizează date, creează prezentări și ia notițe. Patru ap
 
 | Helion | Compatibilitate | RC | Exemplu editabil |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ro.md) | DOCX · PDF | 1.0.0-rc.58 | [DOCX](examples/ro/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ro.md) | XLSX · CSV | 1.0.0-rc.58 | [XLSX](examples/ro/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ro.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.58 | [MSLIDE](examples/ro/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ro.md) | Markdown · PDF | 1.0.0-rc.58 | [MD](examples/ro/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs/README.ro.md) | DOCX · PDF | 1.0.0-rc.58 | [DOCX](examples/ro/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets/README.ro.md) | XLSX · CSV | 1.0.0-rc.58 | [XLSX](examples/ro/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides/README.ro.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.58 | [MSLIDE](examples/ro/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes/README.ro.md) | Markdown · PDF | 1.0.0-rc.58 | [MD](examples/ro/notes.md) |
 
 ### Docs · Documente
 
@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Depozite de cod
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ro.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ro.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ro.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ro.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ro.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ro.md) · [Helion Docs](apps/docs/README.ro.md) · [Helion Sheets](apps/sheets/README.ro.md) · [Helion Slides](apps/slides/README.ro.md) · [Helion Notes](apps/notes/README.ro.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
 
 Cum se descurcă Helion cu fișierele tale? Începe cu exemplele. Dacă observi diferențe, indică versiunea, distribuția și pașii de reproducere cu date fictive.
 

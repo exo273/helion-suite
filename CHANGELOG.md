@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Shared repository
+
+* Build the launcher, Core and all four apps from [one Cargo workspace](docs/WORKSPACE.md). Each app still produces its own Linux executable, AppImage and Flatpak.
+* Original commits retain their IDs. App tags have their own namespaces. The signed RC58 downloads and the suite release tags are unchanged.
+* [Docs](apps/docs/CHANGELOG.md) · [Sheets](apps/sheets/CHANGELOG.md) · [Slides](apps/slides/CHANGELOG.md) · [Notes](apps/notes/CHANGELOG.md) · [Core](core/CHANGELOG.md)
+
 ## 1.0.0-rc.58 · Desktop and automation
 
 [What’s new and screenshots](docs/WHATS_NEW.md) · [Novedades y capturas](docs/WHATS_NEW.es.md) · [Validation](docs/VALIDATION.md)

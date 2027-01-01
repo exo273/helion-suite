@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Scarica · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Novità](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Scarica · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novità](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Scrivi documenti, analizza i dati, crea presentazioni e prendi appunti. Quattro applicazioni native che funzionano offline.
 
@@ -16,10 +16,10 @@ Scrivi documenti, analizza i dati, crea presentazioni e prendi appunti. Quattro 
 
 | Helion | Compatibilità | RC | Esempio modificabile |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.it.md) | DOCX · PDF | 1.0.0-rc.58 | [DOCX](examples/it/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.it.md) | XLSX · CSV | 1.0.0-rc.58 | [XLSX](examples/it/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.it.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.58 | [MSLIDE](examples/it/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.it.md) | Markdown · PDF | 1.0.0-rc.58 | [MD](examples/it/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs/README.it.md) | DOCX · PDF | 1.0.0-rc.58 | [DOCX](examples/it/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets/README.it.md) | XLSX · CSV | 1.0.0-rc.58 | [XLSX](examples/it/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides/README.it.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.58 | [MSLIDE](examples/it/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes/README.it.md) | Markdown · PDF | 1.0.0-rc.58 | [MD](examples/it/notes.md) |
 
 ### Docs · Documenti
 
@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Repository
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.it.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.it.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.it.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.it.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.it.md) · [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.it.md) · [Helion Docs](apps/docs/README.it.md) · [Helion Sheets](apps/sheets/README.it.md) · [Helion Slides](apps/slides/README.it.md) · [Helion Notes](apps/notes/README.it.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
 
 Come si comporta Helion con i tuoi file? Inizia dagli esempi. Se noti differenze, indica la versione, la distribuzione e i passaggi per riprodurle con dati fittizi.
 

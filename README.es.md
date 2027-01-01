@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Descargar · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Novedades](docs/WHATS_NEW.es.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Descargar · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novedades](docs/WHATS_NEW.es.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 **RC58** · Cinta GTK y comandos sin interfaz. El lanzador independiente CLI 1.0 RC1 se compila desde el código fuente. · [Resultados de pruebas](docs/VALIDATION.md)
 
@@ -22,10 +22,10 @@ Elige una aplicación para ver su código o descarga un ejemplo desde la última
 
 | Aplicación | Qué puedes hacer | Versión | Ejemplo |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs) | Maquetar documentos y exportar PDF | 1.0.0-rc.58 | [DOCX](examples/es/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets) | Analizar datos y estimar tendencias | 1.0.0-rc.58 | [XLSX](examples/es/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides) | Diseñar diapositivas y ensayar | 1.0.0-rc.58 | [MSLIDE](examples/es/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes) | Organizar apuntes y estudiar | 1.0.0-rc.58 | [MD](examples/es/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs) | Maquetar documentos y exportar PDF | 1.0.0-rc.58 | [DOCX](examples/es/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets) | Analizar datos y estimar tendencias | 1.0.0-rc.58 | [XLSX](examples/es/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides) | Diseñar diapositivas y ensayar | 1.0.0-rc.58 | [MSLIDE](examples/es/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes) | Organizar apuntes y estudiar | 1.0.0-rc.58 | [MD](examples/es/notes.md) |
 
 ### Docs · Del borrador al PDF
 
@@ -67,7 +67,7 @@ Organiza cuadernos por espacios, enlaza subpáginas y convierte apuntes en tarje
 
 - **Inicio y plantillas.** Docs, Sheets y Slides comparten preferencias de impresión y ofrecen 16 plantillas, desde actas de reunión hasta planes de ahorro y presentaciones.
 - **Nextcloud opcional.** Trabaja en una carpeta sincronizada o configura WebDAV. En Notes puedes sincronizar espacios completos.
-- **Chat y MCP.** Conecta un agente compatible desde la configuración. Si usas un proveedor remoto, puede recibir el contenido que compartas. [Ver el panel de chat](assets/es/light/core.webp) · [Modo oscuro](assets/es/dark/core.webp) · [Configuración de Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core).
+- **Chat y MCP.** Conecta un agente compatible desde la configuración. Si usas un proveedor remoto, puede recibir el contenido que compartas. [Ver el panel de chat](assets/es/light/core.webp) · [Modo oscuro](assets/es/dark/core.webp) · [Configuración de Core](core).
 
 ## Pruebas
 
@@ -96,11 +96,11 @@ Mediana de cinco arranques por aplicación en Linux x86_64 con un Xeon E5-2650 v
 
 Se midieron binarios nativos sin empaquetar. [35 mediciones de arranque y apertura](docs/startup.csv) · [Prueba independiente de cálculo en Sheets RC 23.2](docs/helion-sheets-rc23.2.csv).
 
-## Repositorios
+## Código fuente
 
-[Helion Docs](https://github.com/exo273/helion-docs) · [Helion Sheets](https://github.com/exo273/helion-sheets) · [Helion Slides](https://github.com/exo273/helion-slides) · [Helion Notes](https://github.com/exo273/helion-notes)
+[Helion Docs](apps/docs) · [Helion Sheets](apps/sheets) · [Helion Slides](apps/slides) · [Helion Notes](apps/notes)
 
-- [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) — Configuración, sincronización y agentes.
+- [Helion Core](core) — Configuración, sincronización y agentes.
 - [gethelion.app](https://gethelion.app)
 
 ¿Encontraste un problema? Abre una incidencia en el repositorio de la aplicación o en este proyecto. Incluye la versión, tu distribución y los pasos para reproducirlo. Usa datos ficticios al compartir ejemplos.

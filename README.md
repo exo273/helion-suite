@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Download · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Download · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 **RC58** · GTK ribbon and headless app commands. Build the separate CLI 1.0 RC1 launcher from source. · [Test results](docs/VALIDATION.md)
 
@@ -22,10 +22,10 @@ Select an app to browse its code or open a sample in the last column. On GitHub,
 
 | App | What you can do | Version | Sample |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](https://github.com/exo273/helion-docs) | Lay out pages and export PDF | 1.0.0-rc.58 | [DOCX](examples/en/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](https://github.com/exo273/helion-sheets) | Analyze data and forecast trends | 1.0.0-rc.58 | [XLSX](examples/en/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](https://github.com/exo273/helion-slides) | Design slides and rehearse | 1.0.0-rc.58 | [MSLIDE](examples/en/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](https://github.com/exo273/helion-notes) | Organize notes and study | 1.0.0-rc.58 | [MD](examples/en/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs) | Lay out pages and export PDF | 1.0.0-rc.58 | [DOCX](examples/en/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets) | Analyze data and forecast trends | 1.0.0-rc.58 | [XLSX](examples/en/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides) | Design slides and rehearse | 1.0.0-rc.58 | [MSLIDE](examples/en/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes) | Organize notes and study | 1.0.0-rc.58 | [MD](examples/en/notes.md) |
 
 ### Docs · From draft to PDF
 
@@ -67,7 +67,7 @@ Organize notebooks into spaces, link nested pages and turn notes into flashcards
 
 - **Start screen and templates.** Docs, Sheets and Slides share print preferences and offer 16 templates for reports, savings plans, presentations and more.
 - **Optional Nextcloud sync.** Work in a synced folder or configure WebDAV. In Notes you can sync entire spaces.
-- **Chat and MCP.** Connect a compatible agent in settings. Remote providers may receive the content you share. [Core setup](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core).
+- **Chat and MCP.** Connect a compatible agent in settings. Remote providers may receive the content you share. [Core setup](core).
 
 ## Testing
 
@@ -96,11 +96,11 @@ Median of five launches per app on Linux x86_64 with a Xeon E5-2650 v2. We measu
 
 Tests used unpackaged native binaries. [35 launch and file opening measurements](docs/startup.csv) · [Separate Sheets RC 23.2 calculation benchmark](docs/helion-sheets-rc23.2.csv).
 
-## Repositories
+## Source code
 
-[Helion Docs](https://github.com/exo273/helion-docs) · [Helion Sheets](https://github.com/exo273/helion-sheets) · [Helion Slides](https://github.com/exo273/helion-slides) · [Helion Notes](https://github.com/exo273/helion-notes)
+[Helion Docs](apps/docs) · [Helion Sheets](apps/sheets) · [Helion Slides](apps/slides) · [Helion Notes](apps/notes)
 
-- [Helion Core](https://github.com/exo273/helion-docs/tree/main/vendor/helion-core) — Settings, sync and agents.
+- [Helion Core](core) — Settings, sync and agents.
 - [gethelion.app](https://gethelion.app)
 
 Found a problem? Open an issue in the app repository or here. Include your version, distribution and steps to reproduce. Use fictional data in examples.
