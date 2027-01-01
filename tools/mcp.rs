@@ -59,11 +59,11 @@ fn definitions(allow_print: bool) -> Value {
         ),
         (
             "docs",
-            "Word processing. Use schema for plan syntax, create or batch for JSON plans and merge for mail merge.",
+            "Word processing. Use schema for plan syntax, create or batch for JSON plans and merge for mail merge. Use render with native templates. Place {{#each rows as r}} and {{/each}} on separate paragraphs around {{r.name}}. Inline {{#if active}}yes{{else}}no{{/if}} works too.",
         ),
         (
             "slides",
-            "Presentation editing. Use schema for plan syntax, create or batch for JSON plans and merge for personalized slides.",
+            "Presentation editing. Use schema for plan syntax, create or batch for JSON plans and merge for personalized slides. Use render with native templates. Put {{#each rows as r}} and {{/each}} on dedicated slides around {{r.name}}. Inline {{#if active}}yes{{else}}no{{/if}} works too.",
         ),
         (
             "sheets",

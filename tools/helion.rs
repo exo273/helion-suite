@@ -8,7 +8,7 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 0.9.0
+const HELP: &str = r#"Helion CLI 1.0.0-rc.1
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
@@ -17,6 +17,8 @@ helion mcp [--allow-print]
 helion docs|slides merge TEMPLATE DATA (--outdir DIR | --combined OUTPUT)
   [--format EXT] [--name PATTERN] [--sheet NAME | --index N] [--dry-run] [--json]
 helion docs|slides render TEMPLATE VARS.json|- [-o COPY] [--json] [--dry-run]
+  Native blocks: {{#if active}}...{{else}}...{{/if}} and {{#each rows as r}}...{{r.name}}...{{/each}}.
+  For whole paragraphs or slides, put each directive in its own paragraph or on its own slide.
 helion docs|slides replace FILE QUERY TEXT [-o COPY] [--dry-run] [--json]
 helion docs|slides schema | inspect FILE | find FILE QUERY
 helion docs|slides create OUTPUT PLAN.json|- [--vars FILE] [--json] [--dry-run]
@@ -218,7 +220,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 0.9.0");
+            println!("Helion CLI 1.0.0-rc.1");
             return Ok(0);
         }
         "printers" | "--list-printers" if args.len() == 1 => {
