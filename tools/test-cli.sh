@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '0.9.'
+"$h" --version | grep -F '1.0.0-rc.1'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
@@ -368,3 +368,68 @@ test "$(grep -Fc '"isError":false' mcp.jsonl)" = 5
 grep -Fq 'Physical printing disabled' mcp.jsonl
 grep -Fq 'MCP example' mcp.jsonl
 "$h" text mcp.pptx | grep -Fq 'Agent'
+
+cat >members.json <<'JSON'
+{"rows":[{"customer":"Ana","plan":"Pro","tags":["A","β"]},{"customer":"José","plan":"Basic","tags":[]}]}
+JSON
+cat >native-doc.json <<'JSON'
+[
+ {"op":"heading","text":"Guests"},
+ {"op":"paragraph","text":"{{#ea","runs":[{"text":"ch rows as row}}","style":{"bold":true}}]},
+ {"op":"paragraph","text":"{{row.customer}} {{#if row.plan == Pro}}VIP{{else}}Standard{{/if}}"},
+ {"op":"paragraph","text":"{{#if row.tags}}"},
+ {"op":"paragraph","text":"Tags {{#each row.tags}}[{{item}}]{{/each}}"},
+ {"op":"paragraph","text":"{{else}}"},
+ {"op":"paragraph","text":"No tags"},
+ {"op":"paragraph","text":"{{/if}}"},
+ {"op":"paragraph","text":"{{/each}}"}
+]
+JSON
+for ext in docx odt;do
+ "$h" docs create "native-letter.$ext" native-doc.json
+ "$h" docs render "native-letter.$ext" members.json -o "native-out.$ext"
+ "$h" text "native-out.$ext" >native-doc.txt
+ grep -Fq 'Ana VIP' native-doc.txt
+ grep -Fq 'Tags [A][β]' native-doc.txt
+ grep -Fq 'José Standard' native-doc.txt
+ test "$(grep -c 'No tags' native-doc.txt)" = 1
+ ! grep -Fq '{{' native-doc.txt || exit 1
+done
+cat >native-deck.json <<'JSON'
+[
+ {"op":"slide","title":"Guests"},
+ {"op":"slide","title":"{{#each rows as row}}"},
+ {"op":"slide","title":"{{row.customer}}","subtitle":"{{#if row.plan == Pro}}VIP{{else}}Standard{{/if}}","notes":"Plan {{row.plan}}"},
+ {"op":"slide","title":"{{#if row.plan == Pro}}"},
+ {"op":"slide","title":"Benefits for {{row.customer}}"},
+ {"op":"slide","title":"{{/if}}"},
+ {"op":"slide","title":"{{/each}}"}
+]
+JSON
+for ext in pptx odp mslide;do
+ "$h" slides create "deck-native.$ext" native-deck.json
+ "$h" slides merge "deck-native.$ext" audience.xlsx --combined "native-out.$ext"
+ "$h" info "native-out.$ext" | grep -q '"slides":4'
+ "$h" text "native-out.$ext" >native-slides.txt
+ grep -Fq 'Benefits for Jane' native-slides.txt
+ grep -Fq 'Günter' native-slides.txt
+ grep -Fq 'Standard' native-slides.txt
+ ! grep -Fq '{{' native-slides.txt || exit 1
+done
+"$h" docs create native-broken.docx - <<'JSON'
+[{"op":"paragraph","text":"{{#if active}}"},{"op":"paragraph","text":"{{/each}}"}]
+JSON
+reject docs render native-broken.docx members.json -o broken-out.docx
+test ! -e broken-out.docx
+reject slides render deck-native.pptx - -o native-invalid.pptx <<<'{"rows":"not an array"}'
+test ! -e native-invalid.pptx
+
+for pair in docs:docx slides:pptx; do
+    app=${pair%:*}
+    ext=${pair#*:}
+    "$h" "$app" merge "$plans/members.$ext" "$plans/recipients.csv" --combined "members-list.$ext"
+    "$h" text "members-list.$ext" >members-list.txt
+    grep -Fq 'Members (2)' members-list.txt
+    grep -Fq 'Ana García, SpA · Priority' members-list.txt
+    grep -Fq 'José Pérez · Standard' members-list.txt
+done
