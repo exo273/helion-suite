@@ -1,4 +1,4 @@
-# Helion CLI 0.9
+# Helion CLI 1.0 RC1
 
 Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
 
@@ -46,11 +46,39 @@ Use a header row with unique nonempty names. Match the trimmed names exactly in 
 
 With `--outdir`, each row supplies the variables for one file. Use a JSON plan or put `{{customer}}` directly into an existing document or presentation. The default names start at record-0001 with DOCX or PPTX output. Supply a filename stem without directories to `--name`. Use `--format` for the extension. Merge creates files locally and does not send email.
 
-With `--combined`, one JSON plan receives `rows` and `count`. The output extension selects the format. Use a loop to create a slide or paragraph per record.
+With `--combined`, a native template or JSON plan receives `rows` and `count`. The output extension selects the format. Use a loop to create a slide or paragraph per record.
+
+### Native templates in Docs and Slides
+
+Open a DOCX or ODT in Docs. Type the following four paragraphs. For PPTX, ODP or MSLIDE, make four slides, one per line. Put each control directive alone in its own paragraph or as the only nonempty object text on a dedicated slide. The directive paragraphs or slides disappear from the result.
+
+```text
+Members ({{count}})
+{{#each rows as member}}
+{{member.customer}} · {{#if member.plan == Pro}}Priority{{else}}Standard{{/if}}
+{{/each}}
+```
+
+Save the files as `members.docx` and `members.pptx`, or copy the [Docs template](members.docx) and [Slides template](members.pptx) to the suite root. Run these commands from the suite root with the [sample contacts](recipients.csv).
+
+```sh
+helion docs merge members.docx docs/recipients.csv --combined list.docx
+helion slides merge members.pptx docs/recipients.csv --combined list.pptx
+helion docs render members.docx - -o one.docx <<'JSON'
+{"count":1,"rows":[{"customer":"Ana","plan":"Pro"}]}
+JSON
+```
+
+The sample CSV produces one heading and two member paragraphs, or one title slide and two member slides. For one file per contact, use `--outdir` with a template referencing `{{customer}}` and `{{plan}}` directly.
+
+* Use `{{#if active}}` for a truth test or `{{#if plan == Pro}}` for a case-sensitive text comparison. The optional `{{else}}` selects the alternate content. Close with `{{/if}}`.
+* Use `{{#each tags}}[{{item}}]{{/each}}` to repeat text in place. An explicit alias such as `as member` lets inner loops refer to outer records. Supply nested arrays via JSON. Spreadsheet fields are scalar strings.
+* Nest whole blocks around multiple paragraphs or slides. Keep inline blocks within one paragraph, cell, object or notes field. Inline replacements inherit the opening character's style. Values are inserted once. Inactive branches skip variable lookup.
+* Resolve reviews and disable change tracking in Docs before expanding blocks. Slides rejects locked placeholders and results with zero slides. Keep controls away from fields, headers, footers and charts. Use `--dry-run` before merging unfamiliar templates.
 
 ### Conditional operations and loops
 
-Use these operations inside JSON plans for merge or with `--vars` on create and batch. Native templates support placeholder replacement only.
+Use these operations inside JSON plans for merge or with `--vars` on create and batch.
 
 ```json
 [
@@ -72,7 +100,14 @@ Use `--dry-run` to check expansion and destinations without exporting. Duplicate
 Run `helion mcp` over standard input and output. Example client configuration follows.
 
 ```json
-{"mcpServers":{"helion":{"command":"/absolute/path/to/helion","args":["mcp"]}}}
+{"mcpServers":{"helion-suite":{"command":"/absolute/path/to/helion","args":["mcp"]}}}
+```
+
+To register the launcher in Codex, run the following commands and start a new session.
+
+```sh
+codex mcp add helion-suite -- "$HOME/.local/bin/helion" mcp
+codex mcp get helion-suite
 ```
 
 Use trusted clients only. The server operates with your filesystem permissions and can modify files. Prefer absolute paths and explicit output copies. Physical printing requires starting the server with `mcp --allow-print`. Otherwise print requests require `--dry-run`.
@@ -87,7 +122,7 @@ Use `schema` to discover Docs and Slides operations. Pass a JSON object or array
 
 ## JSON authoring for Docs and Slides
 
-Run these examples from the suite directory with the 0.9 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
+Run these examples from the suite directory with the 1.0 RC1 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
 
 ```sh
 helion docs create report.docx docs/report-plan.json --json
@@ -185,7 +220,7 @@ The generated [Docs schema](docs.schema.json) and [Slides schema](slides.schema.
 
 ## Sheets cells and formulas
 
-Use the 0.9 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
+Use the 1.0 RC1 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
 
 ```sh
 helion sheets get budget.xlsx A1:C8 --index 1

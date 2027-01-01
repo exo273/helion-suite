@@ -1,5 +1,11 @@
 # Changelog
 
+## Helion CLI 1.0.0-rc.1 · local builds
+
+* Repeat paragraphs and slides or select content with nested native template directives in DOCX, ODT, PPTX, ODP and MSLIDE.
+* Merge a CSV or workbook into one native template with `--combined`. See the [example](docs/CLI.md#native-templates-in-docs-and-slides).
+* Discover native syntax through the unified MCP tools. See [Codex setup](docs/CLI.md#unified-mcp-server).
+
 ## Helion CLI 0.9.0 · local builds
 
 * Generate individual documents and presentations from CSV and XLSX, or combine records in one file. Preview destinations with `--dry-run`.
