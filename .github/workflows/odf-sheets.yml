@@ -1,5 +1,16 @@
-name: OpenDocument
-on: [push, workflow_dispatch]
+name: OpenDocument · Sheets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/sheets/**'
+      - 'core/**'
+      - 'Cargo.*'
+      - '.github/workflows/odf-sheets.yml'
+defaults:
+  run:
+    working-directory: apps/sheets
 permissions:
   contents: read
 jobs:
@@ -62,6 +73,6 @@ jobs:
           mkdir external
           libreoffice -env:UserInstallation="file://$HELION_INTEROP/profile" --headless --convert-to ods --outdir external arrays.ods temporal.ods money.ods checks.ods graphs.ods pilot.ods conditional.ods
           for sample in arrays temporal money checks graphs pilot conditional; do test -s "external/$sample.ods"; done
-          cd "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE/apps/sheets"
           cargo test --locked ods::external_odf_precision -- --ignored --exact
           cargo test --locked pivot::odf::calc_reports -- --ignored --exact

@@ -1,0 +1,27 @@
+name: Helion workspace
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install desktop and headless dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev libsoup-3.0-dev libwebkitgtk-6.0-dev libgtksourceview-5-dev libhunspell-dev fonts-liberation poppler-utils
+          libdir=$(pkg-config --variable=libdir hunspell)
+          if [[ ! -e "$libdir/libhunspell.so" ]]; then
+            lib=$(find "$libdir" -maxdepth 1 -name 'libhunspell-*.so' -print -quit)
+            test -n "$lib"
+            ln -s "$lib" "$RUNNER_TEMP/libhunspell.so"
+            echo "LIBRARY_PATH=$RUNNER_TEMP" >> "$GITHUB_ENV"
+          fi
+      - run: cargo test --workspace --locked
+      - run: cargo build --workspace --locked
+      - run: HELION_BIN="$PWD/target/debug/helion" bash tools/test-cli.sh

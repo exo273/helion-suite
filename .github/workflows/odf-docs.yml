@@ -1,5 +1,16 @@
-name: OpenDocument
-on: [push, workflow_dispatch]
+name: OpenDocument · Docs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/docs/**'
+      - 'core/**'
+      - 'Cargo.*'
+      - '.github/workflows/odf-docs.yml'
+defaults:
+  run:
+    working-directory: apps/docs
 permissions:
   contents: read
 jobs:
@@ -58,5 +69,5 @@ jobs:
           PY
           mkdir external
           libreoffice -env:UserInstallation="file://$HELION_INTEROP/profile" --headless --convert-to odt --outdir external references.odt review.odt structure.odt
-          cd "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE/apps/docs"
           cargo test --locked odt::writer_roundtrip -- --ignored --exact

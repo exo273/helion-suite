@@ -1,5 +1,16 @@
-name: OpenDocument
-on: [push, workflow_dispatch]
+name: OpenDocument · Slides
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/slides/**'
+      - 'core/**'
+      - 'Cargo.*'
+      - '.github/workflows/odf-slides.yml'
+defaults:
+  run:
+    working-directory: apps/slides
 permissions:
   contents: read
 jobs:
@@ -63,5 +74,5 @@ jobs:
               --headless --infilter=impress8 --convert-to odp --outdir external "$name.odp"
             test -s "external/$name.odp" || { echo "::error::Impress failed to convert $name.odp"; exit 1; }
           done
-          cd "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE/apps/slides"
           cargo test --locked office::motion::impress -- --ignored --exact
