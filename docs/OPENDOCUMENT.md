@@ -1,4 +1,10 @@
-# OpenDocument validation · RC53
+# OpenDocument validation · RC54
+
+[RC54 details](RC54.es.md) · [Per-file results](rc54-audit.csv)
+
+All 118 portable hybrid packages passed the ODF 1.3 XML schema checks in two consecutive hybrid exports. MathML 3 was checked separately. Ordinary exports passed for 109 of 118 files. The hybrid equation previews print in Impress but may replace editable formulas when resaved there. Use the LibreOffice ODP profile for that workflow.
+
+## RC53 archive
 
 ### OpenDocument validation
 

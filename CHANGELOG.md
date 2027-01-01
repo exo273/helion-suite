@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.54
+
+[RC54 validation report](docs/RC54.es.md) · Portable hybrid XML passed the ODF 1.3 schema checks for 118 of 118 files across two export cycles. Slides adds inline MathML with SVG previews. Sheets reduces Calc-specific formatting on independent ranges. Ordinary export remains at 109 of 118 on the same XML check.
+
 ## Helion Suite 1.0.0-rc.53 · Linux x86_64 and ARM64
 
 **[Helion Docs](https://github.com/exo273/helion-docs/releases/tag/v1.0.0-rc.53)** · Edit ODT tables inside frames and recalculate supported numeric expressions during edits, undo and redo. Writer compatibility now covers nested conditions and mixed or absolute local references, including six previously failing examples. Vertical text, rotated runs and nested frames retain more structure. Check complex number formats, unsupported formulas and simplified character borders before replacing an original.
