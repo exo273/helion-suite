@@ -277,7 +277,7 @@ pub fn options(u: &Rc<Ui>, j: Option<usize>, o: Obj) {
             obj.autoplay = auto.is_active();
             if let Some(path) = path.borrow().as_ref() {
                 if let Err(e) = source(&mut obj, path, include.is_active()) {
-                    error.set_text(&e);
+                    error.set_text(tr(&e));
                     return;
                 }
             } else if !include.is_active() {

@@ -160,7 +160,7 @@ pub fn autosave(u: &Rc<Ui>) {
                     }
                     Err(e) => {
                         u.autosave.set(true);
-                        u.status.set_text(&e)
+                        u.status.set_text(tr(&e))
                     }
                 }
             }

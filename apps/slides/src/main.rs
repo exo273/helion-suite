@@ -159,7 +159,7 @@ impl Ui {
     fn error(&self, s: &str) {
         gtk::AlertDialog::builder()
             .message(tr("Helion Slides"))
-            .detail(s)
+            .detail(tr(s))
             .build()
             .show(Some(&self.win))
     }
@@ -694,7 +694,7 @@ fn build(app: &adw::Application) -> Rc<Ui> {
                     if slide.hidden {
                         continue;
                     }
-                    text.push_str(&format!("Diapositiva {}\n", i + 1));
+                    text.push_str(&format!("{} {}\n", tr("Diapositiva"), i + 1));
                     for obj in &slide.objects {
                         if !obj.hidden && matches!(obj.kind.as_str(), "text" | "table") {
                             text.push_str(&obj.text);
@@ -822,6 +822,8 @@ fn main() {
     headless::author();
     helion_core::cli::dispatch("slides", "MSLIDE, PPTX, ODP, PDF, TXT", headless::run);
     if std::env::args_os().nth(1).is_some_and(|a| a == "--mcp") {
+        i18n::init();
+        helion_core::localize(tr);
         helion_core::mcp::desktop(
             "slides",
             "io.github.exo273.HelionSlides",
