@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '0.3.'
+"$h" --version | grep -F '0.4.'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
@@ -66,3 +66,62 @@ if command -v pdfinfo >/dev/null; then
     pdfinfo long.pdf >note.meta
     grep -Eq '^Pages: +3$' note.meta
 fi
+
+# No real printer is needed, even on a machine with CUPS installed.
+mkdir -p "$XDG_CONFIG_HOME/helion-core"
+printf '%s' '{"printer":"Office","duplex":true,"grayscale":true}' >"$XDG_CONFIG_HOME/helion-core/print.json"
+"$h" print a.docx --dry-run >prefs
+grep -q '"printer":"Office"' prefs
+grep -q '"color":"monochrome"' prefs
+grep -q 'two-sided-long-edge' prefs
+"$h" --headless --pt Proof a.mslide --dry-run --copies 3 --duplex short --paper Letter >proof
+grep -q '"printer":"Proof"' proof
+grep -q '"copies":3' proof
+grep -q 'two-sided-short-edge' proof
+"$h" -p sample.xlsx a.json --dry-run >jobs
+test "$(wc -l <jobs)" = 2
+reject print a.docx --copies 0 --dry-run
+reject print a.docx --duplex unknown --dry-run
+
+printf "Skip\n00123|'pi\361\363n|A'|=1+1\n" >legacy.csv
+"$h" convert legacy.csv quoted.csv --input-delimiter pipe --input-quote "'" --skip-rows 1 \
+    --as-text --input-encoding windows-1252 --output-encoding utf-16 --quote-all --delimiter comma --line-ending crlf
+"$h" convert quoted.csv round.xlsx --as-text
+"$h" text round.xlsx >result
+grep -F $'00123\tpiñón|A\t=1+1' result
+"$h" --headless --infilter="Text - txt - csv (StarCalc):124,39,1,2" \
+    --convert-to "csv:Text - txt - csv (StarCalc):44,34,76,1" --outdir exported --as-text legacy.csv
+grep -F '00123,piñón|A,=1+1' exported/legacy.csv
+"$h" convert sample.xlsx utf8.csv --quote-all --line-ending crlf --bom
+printf '\357\273\277"Product";"Units"\r\n"Árbol";"23"\r\n' >expected
+cmp utf8.csv expected
+reject convert legacy.csv bad.xlsx
+reject convert sample.csv bad.tsv --input-delimiter ';' --input-quote ';'
+reject convert sample.xlsx bad.csv --encoding unavailable
+reject convert a.docx bad.pdf --delimiter pipe
+test ! -e bad.csv
+reject convert sample.xlsx ascii.csv --encoding ascii
+"$h" convert legacy.csv auto.tsv --skip-rows 1 --input-encoding windows-1252 --input-quote "'" --as-text
+cmp auto.tsv result
+# Capture the exact CUPS arguments and job without touching the host scheduler.
+mkdir mock
+cat >mock/lp <<'LP'
+#!/bin/sh
+printf '%s\n' "$@" >args
+cat >job.pdf
+exit "${LP_RESULT:-0}"
+LP
+chmod +x mock/lp
+export PATH="$D/mock:$PATH"
+"$h" print a.docx --printer Proof --copies 3 --duplex short --paper Letter --color color
+grep -Fxq Proof args
+grep -Fxq 3 args
+grep -Fxq sides=two-sided-short-edge args
+grep -Fxq media=Letter args
+grep -Fxq print-color-mode=color args
+head -c4 job.pdf | grep -q '^%PDF'
+export LP_RESULT=1
+reject print a.docx
+rm job.pdf
+reject print a.docx --title --dry-run
+test ! -e job.pdf
