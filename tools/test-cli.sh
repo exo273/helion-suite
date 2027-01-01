@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '0.6.'
+"$h" --version | grep -F '0.7.'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
@@ -202,3 +202,36 @@ invalid batch sales.xlsx - --json -o broken.xlsx <<'PLAN'
 [{"op":"fill","range":"Sales!C3","value":{"formula":"=1/0"}}]
 PLAN
 test ! -e broken.xlsx
+
+# JSON authoring exercises the same examples as the CLI guide.
+plans="$examples/../../docs"
+"$h" docs create report.docx "$plans/report-plan.json" --json | grep -q '"pages":2'
+"$h" docs create preview.pdf "$plans/report-plan.json" --dry-run | grep -q '"output":null'
+test ! -e preview.pdf
+cp report.docx before.docx
+"$h" docs batch report.docx - -o edited.odt <<'PLAN'
+[{"op":"paragraph","text":"Follow-up notes"}]
+PLAN
+"$h" text edited.odt >edited.txt
+grep -q 'January' edited.txt
+grep -q 'Follow-up notes' edited.txt
+cmp before.docx report.docx
+reject docs create report.docx "$plans/report-plan.json"
+reject docs create invalid.docx - <<'PLAN'
+[{"op":"heading","text":"First"},{"op":"table","rows":[[1,2],[3]]}]
+PLAN
+test ! -e invalid.docx
+"$h" slides create results.pptx "$plans/presentation-plan.json" --json | grep -q '"slides":2'
+"$h" slides batch results.pptx - -o copy.mslide <<'PLAN'
+[{"op":"select","index":2},{"op":"text","text":"Approved","bounds":[50,600,300,50]},{"op":"slide","title":"Questions"}]
+PLAN
+"$h" info copy.mslide | grep -q '"slides":3'
+"$h" text copy.mslide >deck.txt
+grep -q 'Approved' deck.txt
+grep -q 'Quarterly results' deck.txt
+"$h" slides create results.odp "$plans/presentation-plan.json"
+"$h" info results.odp | grep -q '"slides":2'
+reject slides batch results.pptx - -o invalid.pptx <<'PLAN'
+[{"op":"select","index":3}]
+PLAN
+test ! -e invalid.pptx
