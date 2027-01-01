@@ -1,4 +1,4 @@
-# Helion CLI 0.4
+# Helion CLI 0.5
 
 Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
 
@@ -30,6 +30,33 @@ helion --cat report.docx
 ```
 
 Batch mode creates the destination directory if needed and defaults to the working directory. It prints generated paths to stdout. Input files are processed sequentially. Duplicate destination names are rejected before conversion. If an individual file fails, the others are still attempted. Successfully written files remain on disk and the batch returns a nonzero exit code.
+
+## Sheets cells and formulas
+
+Use the 0.5 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
+
+```sh
+helion sheets get budget.xlsx A1:C8 --index 1
+helion sheets get budget.xlsx 'Annual sales!$B$2' --json
+helion sheets set budget.xlsx A1 10 A2 20 B1 '=SUM(A1:A2)' --english --dry-run
+helion sheets set budget.xlsx A1 10 A2 20 B1 '=SUMA(A1:A2)' -o review.xlsx
+helion sheets formulas review.xlsx --range A1:C8
+helion sheets validate review.xlsx --strict --json
+helion sheets clear review.xlsx A1:A2 -o cleared.xlsx
+helion sheets recalc review.xlsx -o refreshed.xlsx
+```
+
+Select a worksheet with `--sheet NAME`, a one-based `--index N` or a sheet-qualified address. Unqualified addresses default to the first sheet. Quote formulas and absolute references to protect shell metacharacters.
+
+* `get` prints the displayed value or a tab-separated range. Use `--raw` for underlying values or `--formula` for expressions. JSON includes typed values, display text, formulas and errors.
+* `set` applies address and value pairs in order. Use `--english` for English formulas and decimal points, or `--literal` to keep text such as `0012` and `=draft`. Use `--` before positional arguments that resemble flags.
+* `clear` clears a cell or range. Both editing commands recalculate and check dependencies across the workbook. They reject new calculation errors unless you explicitly pass `--allow-errors`.
+* `recalc` refreshes the entire workbook, including stored formula results. Use `--strict` to block saving on any reported validation warning or error. This also works for edits and is incompatible with `--allow-errors`.
+* `formulas` lists the sheet, address, formula and displayed result. `validate` reports evaluation errors and engine warnings. Both scan all sheets unless you select a sheet or range. Validation covers evaluated results. It cannot guarantee Excel equivalence or check unexecuted conditional branches.
+
+All six commands accept `--json`. Exit codes are 0 for success, 1 for file, selection or processing failures, 2 for invalid command syntax and 3 for failed validation. Validation fails on errors and, with `--strict`, on warnings too.
+
+Writes always create a new XLSX or ODS file and refuse existing paths. Without `-o`, the copy gets an `.edited` or `.recalculated` suffix beside the input. ODS inputs default to ODS and other inputs to XLSX. Use `--dry-run` instead of `-o` to evaluate without saving. XLSM macros are neither executed nor preserved in copies. For custom CSV encodings and delimiters, run `helion convert` first.
 
 ## Printing
 

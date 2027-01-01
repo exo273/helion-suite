@@ -1,5 +1,10 @@
 # Changelog
 
+## Helion CLI 0.5.0 · local builds
+
+* Read cells, list formulas and validate workbooks or selected ranges with optional JSON output.
+* Edit multiple cells, clear ranges and refresh cached results in new XLSX or ODS copies. Preview changes with `--dry-run` and reject validation warnings with `--strict`.
+
 ## Helion CLI 0.4.0 · local builds
 
 * List CUPS printers, submit PDFs directly and inspect print settings with `--dry-run`. Select copies, media, color and duplex per job.
