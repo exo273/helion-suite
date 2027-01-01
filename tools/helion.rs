@@ -1,4 +1,5 @@
-// rustc --edition 2024 -O tools/helion.rs -o helion
+// cargo build --release --locked
+mod mcp;
 use std::{
     collections::HashSet,
     env,
@@ -7,17 +8,21 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 0.8.0
+const HELP: &str = r#"Helion CLI 0.9.0
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
 helion info FILE | text FILE | --cat FILE
+helion mcp [--allow-print]
+helion docs|slides merge TEMPLATE DATA (--outdir DIR | --combined OUTPUT)
+  [--format EXT] [--name PATTERN] [--sheet NAME | --index N] [--dry-run] [--json]
 helion docs|slides render TEMPLATE VARS.json|- [-o COPY] [--json] [--dry-run]
 helion docs|slides replace FILE QUERY TEXT [-o COPY] [--dry-run] [--json]
 helion docs|slides schema | inspect FILE | find FILE QUERY
 helion docs|slides create OUTPUT PLAN.json|- [--vars FILE] [--json] [--dry-run]
 helion docs|slides batch INPUT PLAN.json|- [--vars FILE] [-o COPY] [--json] [--dry-run]
 helion sheets create OUTPUT.xlsx [PLAN.json|-]
+helion sheets records FILE [--sheet NAME | --index N]
 helion sheets tabs FILE [--json]
 helion sheets add FILE NAME | delete FILE NAME
 helion sheets rename FILE NAME NEW | duplicate FILE NAME NEW
@@ -130,11 +135,16 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
     if args.first().is_some_and(|s| s == "--headless") {
         args.remove(0);
     }
+    if args.first().is_some_and(|s| s == "mcp" || s == "--mcp") {
+        return mcp::start(&args[1..]);
+    }
     // Pass edit values verbatim, including literal strings resembling options.
     if let Some(app @ ("docs" | "slides")) = args.first().and_then(|v| v.to_str())
         && matches!(
             args.get(1).and_then(|v| v.to_str()),
-            Some("replace" | "render" | "create" | "batch" | "schema" | "inspect" | "find")
+            Some(
+                "merge" | "replace" | "render" | "create" | "batch" | "schema" | "inspect" | "find"
+            )
         )
     {
         let err = command(app).args(&args[1..]).exec();
@@ -144,7 +154,8 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
         && matches!(
             args.get(1).and_then(|s| s.to_str()),
             Some(
-                "tabs"
+                "records"
+                    | "tabs"
                     | "add"
                     | "duplicate"
                     | "delete"
@@ -207,7 +218,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 0.8.0");
+            println!("Helion CLI 0.9.0");
             return Ok(0);
         }
         "printers" | "--list-printers" if args.len() == 1 => {
