@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.59 · Update preferences
+
+Check for a new version in Settings → General without installing it. Choose automatic updates independently for this app with Helion Suite Installer 0.2. Flatpak updates remain with Flatpak.
+
+En Configuración → General puedes buscar versiones sin instalarlas. Activa las actualizaciones diarias solo para esta aplicación con Helion Suite Installer 0.2. Flatpak gestiona sus propias actualizaciones.
+
+
 ## 1.0.0-rc.58 · GTK ribbon and Helion CLI 1.0 RC1
 
 Insert a table or chart from the ribbon. Use native DOCX and ODT templates to repeat formatted paragraphs, select text with conditions and merge spreadsheet records.

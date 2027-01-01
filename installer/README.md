@@ -1,4 +1,4 @@
-# Helion Suite Installer 0.2 (source)
+# Helion Suite Installer 0.2.0
 
 [Download](https://gethelion.app/en/downloads/#installer) the Linux installer for x86_64 or aarch64. It uses GTK 4, SVG icon support, curl and OpenSSL 3. Automatic updates require a systemd user session. The graphical installer follows the system language for Spanish and otherwise uses English. Run as your normal user.
 
@@ -17,7 +17,7 @@ chmod +x "$name"
 ./"$name"
 ```
 
-Select any combination of Docs, Sheets, Slides and Notes. Leaving a previously managed app unchecked skips installation without uninstalling it. Flatpaks and standalone AppImages remain separate, so a second launcher can appear if you already use another distribution. The initial channel contains RC58. Check the release notes before using preview builds in production.
+Select any combination of Docs, Sheets, Slides and Notes. Leaving a previously managed app unchecked skips installation without uninstalling it. Flatpaks and standalone AppImages remain separate, so a second launcher can appear if you already use another distribution. RC59 is the first release with per-app controls. Check the release notes before using preview builds in production.
 
 ## Command line
 
@@ -32,7 +32,7 @@ journalctl --user -u helion-update.service
 "$manager" --no-auto
 ```
 
-In builds with the update panel, open **Settings → General** in each app. **Check for updates** reports the latest version without installing it or changing your preference. Automatic updates require Installer 0.2 or newer. The published 0.1 installer cannot manage separate app preferences.
+In builds with the update panel, open **Settings → General** in each app. **Check for updates** reports the latest version without installing it or changing your preference. Automatic updates require Installer 0.2 or newer. If upgrading from 0.1, run installer 0.2 once and select your apps to upgrade the installed manager.
 
 The persistent daily timer runs with up to 30 minutes of jitter. It checks only apps opted in to automatic updates. Turning off the last app disables the timer. The previous global setting is inherited by managed apps until the first preference change. Manual `--update` still includes every managed app. Use `--check Docs` to read a version, `--auto-status Docs` to inspect a preference, `--set-auto Docs managed` to enable a managed app and `--set-auto Docs off` to disable it.
 

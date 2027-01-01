@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC59 · Per-app updates
+
+Check for a new version in Settings → General and choose which apps update daily. Run Installer 0.2 once to upgrade an existing 0.1 installation. The signed channel is hosted on gethelion.app. Flatpak manages its own updates.
+
 **RC58** packages all four applications with headless commands. Build the separate CLI 1.0 RC1 launcher and its MCP server [from source](CLI.md).
 
 ## A ribbon for the desktop

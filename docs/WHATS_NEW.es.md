@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC59 · Actualizaciones por aplicación
+
+En Configuración → General, busca versiones sin instalarlas y elige qué aplicaciones se actualizan a diario. Al pasar del instalador 0.1 al 0.2, ejecuta el nuevo instalador una vez y selecciona tus aplicaciones. El canal firmado se sirve desde gethelion.app. Flatpak sigue gestionando sus propias actualizaciones.
+
 La **RC58** incluye las cuatro aplicaciones con comandos sin interfaz. El lanzador independiente de la CLI 1.0 RC1 y su servidor MCP se compilan desde el [código fuente](CLI.md).
 
 ## Una cinta para el escritorio
