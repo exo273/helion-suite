@@ -61,7 +61,7 @@ pub fn load(app: &adw::Application, p: PathBuf) {
         }
         Err(err) => {
             let u = build(app, Doc::default(), None);
-            u.error(&format!("No se pudo leer el documento. {err}"))
+            u.error(&format!("{} {}", tr("No se pudo leer el documento."), tr(&err)))
         }
     }
 }
@@ -74,9 +74,9 @@ impl Ui {
         glib::spawn_future_local(async move {
             let dialog = gtk::FileDialog::builder()
                 .title(if image {
-                    "Insertar imagen"
+                    tr("Insertar imagen")
                 } else if recovery {
-                    "Recuperar borrador"
+                    tr("Recuperar borrador")
                 } else {
                     tr("Abrir")
                 })
@@ -85,7 +85,7 @@ impl Ui {
             if image {
                 filter.add_mime_type("image/png");
                 filter.add_mime_type("image/jpeg");
-                filter.set_name(Some("PNG y JPEG"))
+                filter.set_name(Some(tr("PNG y JPEG")))
             } else {
                 filter.add_suffix("docx");
                 filter.add_suffix("odt");
@@ -175,7 +175,7 @@ impl Ui {
                 && let Err(err) = u.write_draft(&u.e.borrow().now.doc)
             {
                 u.hint
-                    .set_text(&format!("Error al crear el borrador · {err}"));
+                    .set_text(&format!("{} · {err}", tr("Error al crear el borrador")));
             }
             let current = u.path.borrow().clone();
             let path = if let Some(path) = current.as_ref().filter(|_| !ask && !pdf) {
@@ -208,7 +208,7 @@ impl Ui {
                 };
                 let chooser = gtk::FileDialog::builder()
                     .title(if pdf {
-                        "Exportar PDF"
+                        tr("Exportar PDF")
                     } else {
                         tr("Guardar como")
                     })
@@ -299,7 +299,7 @@ impl Ui {
                     } else {
                         tr("Guardar como")
                     })
-                    .detail(warnings.join("\n\n"))
+                    .detail(warnings.iter().map(|s| tr(s)).collect::<Vec<_>>().join("\n\n"))
                     .buttons([tr("Cancelar"), tr("Guardar")])
                     .cancel_button(0)
                     .default_button(0)
@@ -332,7 +332,7 @@ impl Ui {
                 return;
             }
             if pdf {
-                u.hint.set_text("PDF exportado")
+                u.hint.set_text(tr("PDF exportado"))
             } else {
                 let mut e = u.e.borrow_mut();
                 e.saved = e.now.doc.clone();
@@ -343,7 +343,7 @@ impl Ui {
                 u.recovered.set(false);
                 u.clear_draft();
                 u.sync(false);
-                u.hint.set_text("Guardado");
+                u.hint.set_text(tr("Guardado"));
                 if exit {
                     u.win.close()
                 }
@@ -403,7 +403,7 @@ impl Ui {
                         Ok(_) => last = u.rev.get(),
                         Err(_) => u
                             .hint
-                            .set_text("No se pudo guardar la copia de recuperación"),
+                            .set_text(tr("No se pudo guardar la copia de recuperación")),
                     }
                 } else {
                     u.clear_draft();
@@ -511,13 +511,13 @@ fn recover(app: &adw::Application, path: PathBuf) {
             let source = lines.next().filter(|s| !s.is_empty()).map(PathBuf::from);
             d.warnings.extend(lines.map(str::to_owned));
             let u = build_with_backup(app, d, source, Some(path));
-            u.hint.set_text("Borrador recuperado · Guarda una copia");
+            u.hint.set_text(tr("Borrador recuperado · Guarda una copia"));
         }
         Err(e) => {
             if let Some(w) = app.active_window() {
                 gtk::AlertDialog::builder()
                     .message(tr("No se pudo recuperar el borrador"))
-                    .detail(e)
+                    .detail(tr(&e))
                     .build()
                     .show(Some(&w))
             }
@@ -543,9 +543,9 @@ impl Ui {
         atomic(&self.backup, &word::encode(d)?)
     }
     pub fn notice(&self) {
-        let w = self.e.borrow().now.doc.warnings.join("\n• ");
+        let w = self.e.borrow().now.doc.warnings.iter().map(|s| tr(s)).collect::<Vec<_>>().join("\n• ");
         if !w.is_empty() {
-            self.error(&format!("El original está protegido. Estos elementos pueden cambiar o perderse al guardar una copia.\n\n• {w}"))
+            self.error(&format!("{}\n\n• {w}", tr("El original está protegido. Estos elementos pueden cambiar o perderse al guardar una copia.")))
         }
     }
     pub fn drafts(self: &Rc<Self>) {

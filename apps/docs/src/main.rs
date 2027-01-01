@@ -293,7 +293,7 @@ impl Ui {
                 .count(),
             d.words(),
             tr("palabras"),
-            b.paper(page).name()
+            tr(b.paper(page).name())
         ));
         if d.review.track || !d.review.empty() {
             let n = d.review.comments.iter().filter(|t| !t.resolved).count();
@@ -333,7 +333,7 @@ impl Ui {
                         }
                     }
                 });
-                let b = button(self, &format!("Página {}", n + 1), "", move |u| {
+                let b = button(self, &format!("{} {}", tr("Página"), n + 1), "", move |u| {
                     let pos = u.e.borrow().book.start(n);
                     if n > 0 && pos == 0 {
                         let step = u.e.borrow().book.origin(n, u.scale()) - GAP;
@@ -598,7 +598,7 @@ fn build_with_backup(
     u.sync(true);
     if u.original.is_some() {
         u.hint
-            .set_text("Original protegido · Guarda una copia para conservar los cambios")
+            .set_text(tr("Original protegido · Guarda una copia para conservar los cambios"))
     }
     OPEN.with_borrow_mut(|v| v.push(u.clone()));
     win.present();
@@ -617,6 +617,7 @@ fn main() {
     headless::author();
     helion_core::cli::dispatch("docs", "DOCX, ODT, PDF, TXT", headless::run);
     if std::env::args_os().nth(1).is_some_and(|a| a == "--mcp") {
+        helion_core::localize(tr);
         helion_core::mcp::desktop(
             "docs",
             "io.github.exo273.HelionDocs",

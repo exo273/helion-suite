@@ -247,11 +247,11 @@ impl Ui {
             ) {
                 Ok(()) => {
                     u.hint
-                        .set_text("Plantilla guardada en Archivo → Plantillas");
+                        .set_text(tr("Plantilla guardada en Archivo → Plantillas"));
                     true
                 }
                 Err(e) => {
-                    msg.set_text(&e);
+                    msg.set_text(tr(&e));
                     false
                 }
             }

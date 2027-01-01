@@ -787,7 +787,7 @@ pub fn open(path: &Path) -> Result<Doc> {
 pub fn checked_docx(d: &Doc) -> Result<Vec<u8>> {
     let bytes = encode(d)?;
     let reopened = decode(Cursor::new(&bytes))
-        .map_err(|e| format!("No se pudo verificar el DOCX generado. {e}"))?;
+        .map_err(|e| format!("{} {}", crate::tr("No se pudo verificar el DOCX generado."), crate::tr(&e)))?;
     verify_content(d, &reopened)?;
     Ok(bytes)
 }
@@ -845,7 +845,7 @@ fn verify_content(a: &Doc, b: &Doc) -> Result<()> {
         return Ok(());
     };
     Err(format!(
-        "Se canceló el guardado porque se detectaron diferencias en {problem} al comprobar el DOCX. El archivo de destino queda intacto. Conserva esta ventana abierta y exporta una copia en PDF."
+        "{} · {}. {}", crate::tr("Diferencias al verificar el DOCX"), crate::tr(problem), crate::tr("Se canceló el guardado para proteger el archivo. Mantén abierta esta ventana y exporta una copia en PDF.")
     ))
 }
 
@@ -883,7 +883,7 @@ fn decode(file: impl Read + std::io::Seek) -> Result<Doc> {
             let xml = part(&mut z, path)?;
             if !std::str::from_utf8(&xml).is_ok_and(|v| Document::parse(v).is_ok()) {
                 return Err(format!(
-                    "Parte del documento ilegible: {path}. Conserva el original."
+                    "{} · {path}. {}", crate::tr("Parte del documento ilegible"), crate::tr("Conserva el original.")
                 ));
             }
         }
