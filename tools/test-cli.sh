@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '0.4.'
+"$h" --version | grep -F '0.5.'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
@@ -125,3 +125,45 @@ reject print a.docx
 rm job.pdf
 reject print a.docx --title --dry-run
 test ! -e job.pdf
+
+sheets() { "$h" sheets "$@"; }
+invalid() {
+    local status=0
+    sheets "$@" >failure.json || status=$?
+    test "$status" = 3
+    grep -q '"ok":false' failure.json
+}
+cp a.xlsx original.xlsx
+sheets set a.xlsx A1 8 A2 4 B1 '=SUMA(A1:A2)' B2 '=B1*2' C1 '=A1/A2' --json >edit.json
+cmp original.xlsx a.xlsx
+test "$(sheets get a.edited.xlsx B2 --raw)" = 24
+test "$(sheets get a.edited.xlsx B1 --formula)" = '=SUMA(A1:A2)'
+sheets formulas a.edited.xlsx --range B1:B2 --json | grep -q '"count":2'
+sheets get a.edited.xlsx 'Hoja1!$B$1:$B$2' --json | grep -q '"value":24.0'
+sheets set a.edited.xlsx A2 2 -o updated.xlsx --index 1
+sheets recalc updated.xlsx --strict --json >recalc.json
+test "$(sheets get updated.recalculated.xlsx B2 --sheet Hoja1 --raw)" = 20
+sheets recalc updated.xlsx -o updated.ods
+test "$(sheets get updated.ods B2 --raw)" = 20
+sheets clear updated.xlsx B1:B2 -o cleared.xlsx
+test -z "$(sheets get cleared.xlsx B1)"
+sheets set a.xlsx A1 1.5 B1 '=SUM(A1,2)' --english --dry-run --json | grep -q '"value":3.5'
+sheets set a.xlsx A1 00123 A2 '=2+2' --literal -o ids.xlsx
+test "$(sheets get ids.xlsx A1)" = 00123
+test "$(sheets get ids.xlsx A2)" = '=2+2'
+invalid set updated.xlsx A2 0 -o blocked.xlsx --json
+test ! -e blocked.xlsx
+grep -q '#DIV/0!' failure.json
+sheets set updated.xlsx A2 0 A3 '=A3' A4 '=INDEX(A1:A2,9)' A5 '=1+' --allow-errors -o invalid.xlsx
+invalid validate invalid.xlsx --json
+for code in '#DIV/0!' '#CIRC!' '#REF!' '#ERROR!';do grep -Fq "$code" failure.json;done
+sheets validate invalid.xlsx --range B1:B2
+sheets set a.xlsx A1 '=FORECAST.ETS(4,{1,2,3},{1,2,3})' --english -o ets.xlsx
+sheets validate ets.xlsx --json | grep -q '"warnings":1'
+invalid validate ets.xlsx --strict --json
+reject sheets set a.xlsx A1 10 XFE2 3 -o partial.xlsx
+test ! -e partial.xlsx
+reject sheets get a.xlsx A1 --index 0
+reject sheets set a.xlsx A1 10 -o a.xlsx
+reject sheets get a.xlsx A1:XFD1048576
+cmp a.xlsx original.xlsx
