@@ -1,0 +1,803 @@
+{
+  "$defs": {
+    "Finish": {
+      "properties": {
+        "angle": {
+          "default": 55,
+          "format": "int16",
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "depth": {
+          "default": 0,
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "light": {
+          "default": 65,
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "material": {
+          "$ref": "#/$defs/Material",
+          "default": "Flat"
+        },
+        "palette": {
+          "default": 0,
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ring": {
+          "default": false,
+          "type": "boolean"
+        },
+        "roughness": {
+          "default": 45,
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rounding": {
+          "default": null,
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "shade": {
+          "default": false,
+          "type": "boolean"
+        },
+        "transparency": {
+          "default": null,
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Material": {
+      "enum": [
+        "Flat",
+        "Matte",
+        "Glass",
+        "Frosted",
+        "Metal",
+        "Pearl",
+        "Gloss"
+      ],
+      "type": "string"
+    },
+    "Op": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Expand {{name}} placeholders once in existing text.",
+          "properties": {
+            "op": {
+              "const": "render",
+              "type": "string"
+            },
+            "variables": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "op",
+            "variables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "List the current structure and one-based indexes.",
+          "properties": {
+            "op": {
+              "const": "inspect",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Locate literal matches. Offsets count Unicode characters from zero, end exclusive.",
+          "properties": {
+            "case_sensitive": {
+              "default": false,
+              "type": "boolean"
+            },
+            "notes": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "find",
+              "type": "string"
+            },
+            "query": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "slide": {
+              "format": "uint",
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "query"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Replace all literal matches in scope, ignoring case by default.",
+          "properties": {
+            "case_sensitive": {
+              "default": false,
+              "type": "boolean"
+            },
+            "notes": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "replace",
+              "type": "string"
+            },
+            "query": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "slide": {
+              "format": "uint",
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "with": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "query",
+            "with"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Select the copy. Default position is after the source.",
+          "properties": {
+            "index": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "duplicate-slide",
+              "type": "string"
+            },
+            "to": {
+              "format": "uint",
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "index"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Remove a slide and select its successor or the last remaining slide.",
+          "properties": {
+            "index": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "delete-slide",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "index"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Move a slide to its final one-based position and select it.",
+          "properties": {
+            "index": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "move-slide",
+              "type": "string"
+            },
+            "to": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "op",
+            "index",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Update slide properties and select that slide.",
+          "properties": {
+            "background": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration": {
+              "format": "double",
+              "maximum": 60,
+              "minimum": 0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "hidden": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "index": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "update-slide",
+              "type": "string"
+            },
+            "transition": {
+              "format": "uint",
+              "maximum": 3,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "index"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Update an object on the currently selected slide.",
+          "properties": {
+            "bounds": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fill": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "index": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "edit-object",
+              "type": "string"
+            },
+            "rows": {
+              "items": {
+                "items": true,
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "size": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "index"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Remove an object from the currently selected slide.",
+          "properties": {
+            "index": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "delete-object",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "index"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "font": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "footer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "numbers": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "deck",
+              "type": "string"
+            },
+            "palette": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "size": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Insert at a one-based position or append. Select the new slide.",
+          "properties": {
+            "at": {
+              "format": "uint",
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "background": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration": {
+              "format": "double",
+              "maximum": 60,
+              "minimum": 0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "slide",
+              "type": "string"
+            },
+            "subtitle": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "transition": {
+              "format": "uint",
+              "maximum": 3,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Select a slide by one-based index.",
+          "properties": {
+            "index": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "select",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "index"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "align": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bold": {
+              "default": false,
+              "type": "boolean"
+            },
+            "bounds": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "bullets": {
+              "default": false,
+              "type": "boolean"
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "font": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "italic": {
+              "default": false,
+              "type": "boolean"
+            },
+            "op": {
+              "const": "text",
+              "type": "string"
+            },
+            "size": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "underline": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "bounds",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "angle": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "border": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bounds": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "fill": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "op": {
+              "const": "shape",
+              "type": "string"
+            },
+            "surface": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Finish"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "bounds",
+            "kind",
+            "fill"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bounds": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "op": {
+              "const": "table",
+              "type": "string"
+            },
+            "rows": {
+              "items": {
+                "items": true,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "size": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "bounds",
+            "rows"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bounds": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "op": {
+              "const": "chart",
+              "type": "string"
+            },
+            "rows": {
+              "items": {
+                "items": true,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "surface": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Finish"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "bounds",
+            "kind",
+            "rows"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "base64": {
+              "type": "string"
+            },
+            "bounds": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "op": {
+              "const": "image",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "bounds",
+            "base64"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "$ref": "#/$defs/Op"
+  },
+  "minItems": 1,
+  "title": "Helion slides plan",
+  "type": "array"
+}

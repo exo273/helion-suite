@@ -1,0 +1,693 @@
+{
+  "$defs": {
+    "Op": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Expand {{name}} placeholders once in existing text.",
+          "properties": {
+            "op": {
+              "const": "render",
+              "type": "string"
+            },
+            "variables": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "op",
+            "variables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "List the current structure and one-based indexes.",
+          "properties": {
+            "op": {
+              "const": "inspect",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Locate literal matches. Offsets count Unicode characters from zero, end exclusive.",
+          "properties": {
+            "case_sensitive": {
+              "default": false,
+              "type": "boolean"
+            },
+            "op": {
+              "const": "find",
+              "type": "string"
+            },
+            "paragraph": {
+              "format": "uint",
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "query": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "whole_word": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "query"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Replace all literal matches in scope, ignoring case by default.",
+          "properties": {
+            "case_sensitive": {
+              "default": false,
+              "type": "boolean"
+            },
+            "op": {
+              "const": "replace",
+              "type": "string"
+            },
+            "paragraph": {
+              "format": "uint",
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "query": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "whole_word": {
+              "default": false,
+              "type": "boolean"
+            },
+            "with": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "query",
+            "with"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Edit or style a paragraph. Optional zero-based [start, end) character offsets.",
+          "properties": {
+            "align": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "end": {
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "edit",
+              "type": "string"
+            },
+            "paragraph": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "start": {
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Style"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "paragraph"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Edit a table cell by paragraph number and one-based column.",
+          "properties": {
+            "column": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "set-cell",
+              "type": "string"
+            },
+            "paragraph": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "paragraph",
+            "column",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Insert a new paragraph before the given one-based index.",
+          "properties": {
+            "before": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "op": {
+              "const": "insert-paragraph",
+              "type": "string"
+            },
+            "style": {
+              "$ref": "#/$defs/Style",
+              "default": {
+                "bold": null,
+                "color": null,
+                "font": null,
+                "highlight": null,
+                "italic": null,
+                "link": null,
+                "size": null,
+                "strike": null,
+                "underline": null
+              }
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "before",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Remove one ordinary paragraph.",
+          "properties": {
+            "op": {
+              "const": "delete-paragraph",
+              "type": "string"
+            },
+            "paragraph": {
+              "format": "uint",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "op",
+            "paragraph"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "header": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "landscape": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "margins_mm": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "numbers": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "page",
+              "type": "string"
+            },
+            "paper": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "align": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "level": {
+              "format": "uint8",
+              "maximum": 3,
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "heading",
+              "type": "string"
+            },
+            "style": {
+              "$ref": "#/$defs/Style",
+              "default": {
+                "bold": null,
+                "color": null,
+                "font": null,
+                "highlight": null,
+                "italic": null,
+                "link": null,
+                "size": null,
+                "strike": null,
+                "underline": null
+              }
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "align": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "paragraph",
+              "type": "string"
+            },
+            "runs": {
+              "items": {
+                "$ref": "#/$defs/Run"
+              },
+              "type": "array"
+            },
+            "style": {
+              "$ref": "#/$defs/Style",
+              "default": {
+                "bold": null,
+                "color": null,
+                "font": null,
+                "highlight": null,
+                "italic": null,
+                "link": null,
+                "size": null,
+                "strike": null,
+                "underline": null
+              }
+            },
+            "text": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "numbered": {
+              "default": false,
+              "type": "boolean"
+            },
+            "op": {
+              "const": "list",
+              "type": "string"
+            },
+            "style": {
+              "$ref": "#/$defs/Style",
+              "default": {
+                "bold": null,
+                "color": null,
+                "font": null,
+                "highlight": null,
+                "italic": null,
+                "link": null,
+                "size": null,
+                "strike": null,
+                "underline": null
+              }
+            }
+          },
+          "required": [
+            "op",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "fill": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "header": {
+              "default": false,
+              "type": "boolean"
+            },
+            "op": {
+              "const": "table",
+              "type": "string"
+            },
+            "rows": {
+              "items": {
+                "items": true,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "style": {
+              "$ref": "#/$defs/Style",
+              "default": {
+                "bold": null,
+                "color": null,
+                "font": null,
+                "highlight": null,
+                "italic": null,
+                "link": null,
+                "size": null,
+                "strike": null,
+                "underline": null
+              }
+            }
+          },
+          "required": [
+            "op",
+            "rows"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "base64": {
+              "type": "string"
+            },
+            "op": {
+              "const": "image",
+              "type": "string"
+            },
+            "width_mm": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "base64"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "depth": {
+              "format": "uint8",
+              "maximum": 100,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "kind": {
+              "type": "string"
+            },
+            "material": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "op": {
+              "const": "chart",
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "width_mm": {
+              "format": "double",
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "kind",
+            "values"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "page-break",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Run": {
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "$ref": "#/$defs/Style",
+          "default": {
+            "bold": null,
+            "color": null,
+            "font": null,
+            "highlight": null,
+            "italic": null,
+            "link": null,
+            "size": null,
+            "strike": null,
+            "underline": null
+          }
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "Style": {
+      "additionalProperties": false,
+      "properties": {
+        "bold": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "color": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "font": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "highlight": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "italic": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "link": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "default": null,
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "strike": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "underline": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "$ref": "#/$defs/Op"
+  },
+  "minItems": 1,
+  "title": "Helion docs plan",
+  "type": "array"
+}
