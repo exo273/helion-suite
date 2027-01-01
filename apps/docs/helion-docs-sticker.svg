@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<title>Helion Docs</title>
+<defs><linearGradient id="base" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#29caff"/><stop offset="0.500" stop-color="#267afa"/><stop offset="1.000" stop-color="#2744ca"/></linearGradient><linearGradient id="paper" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#eefcff"/><stop offset="0.500" stop-color="#b5e8ff"/><stop offset="1.000" stop-color="#74b6ff"/></linearGradient><linearGradient id="fold" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#eefcff"/><stop offset="0.500" stop-color="#b5e8ff"/><stop offset="1.000" stop-color="#74b6ff"/></linearGradient><linearGradient id="rail" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#29caff"/><stop offset="0.500" stop-color="#267afa"/><stop offset="1.000" stop-color="#2744ca"/></linearGradient><linearGradient id="ribbon" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff598"/><stop offset="0.500" stop-color="#ffbe40"/><stop offset="1.000" stop-color="#ff783e"/></linearGradient><path id="glyph" d="M34 10H76L107 41V105Q107 116 96 116H34Q21 116 21 103V23Q21 10 34 10Z"/></defs>
+
+<g transform="translate(0 0)">
+<use xlink:href="#glyph" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<use xlink:href="#glyph" fill="url(#base)"/>
+
+<path d="M21 87L107 50V105Q107 116 96 116H34Q21 116 21 103Z" fill="#0645ce" opacity=".1"/>
+<path d="M73 12V37Q73 47 84 47H106V41Z" fill="#123d9c" opacity=".25"/>
+<path d="M76 10V31Q76 41 86 41H107Z" fill="url(#fold)"/>
+<path d="M39 38H56" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<path d="M39 60H89M39 76H89M39 92H70" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="6.5"/>
+
+<use xlink:href="#glyph" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="1.6" stroke-linejoin="round"/>
+</g></svg>

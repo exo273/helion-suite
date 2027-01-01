@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Helion Docs
+GenericName=Word processor
+GenericName[es]=Procesador de textos
+Comment[es]=Crea y edita documentos de Word
+Comment=Create and edit Word documents
+Exec=helion-docs %F
+Icon=io.github.exo273.HelionDocs
+Terminal=false
+StartupNotify=true
+Categories=Office;WordProcessor;
+Keywords=Word;DOCX;Documentos;Texto;Writer;
+MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/vnd.openxmlformats-officedocument.wordprocessingml.document;
