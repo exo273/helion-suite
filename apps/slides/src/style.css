@@ -1,0 +1,55 @@
+@define-color accent_bg_color #bb391e;
+@define-color accent_color #ec6748;
+@define-color accent_fg_color #fff;
+.rail {padding:8px;background:alpha(currentColor,.025);border-right:1px solid alpha(currentColor,.1);}
+.thumb {padding:6px;border:2px solid transparent;border-radius:10px;}
+.thumb:hover {background:alpha(currentColor,.055);}
+.thumb.active {border-color:@accent_color;background:alpha(@accent_color,.09);}
+.toolstrip {border-bottom:1px solid alpha(currentColor,.1);}
+.ribbon {padding:5px 10px;}
+.ribbon separator {margin:5px 4px;}
+.ribbon button {border-radius:7px;}
+.thumb:focus-visible {outline:2px solid @accent_color;outline-offset:-2px;}
+.notesbar {padding:3px 12px;border-top:1px solid alpha(currentColor,.1);}
+.notesbar button {min-height:24px;min-width:26px;padding:2px 5px;}
+.notesbar button.chosen {background:alpha(@accent_color,.18);}
+.foot {border-top:1px solid alpha(currentColor,.09);}
+.ribbon button,.tabs button {padding:4px 8px;min-height:26px;}
+.tabs button {box-shadow:none;font-weight:500;border-radius:9px;}
+.tabs button:checked {background:alpha(@accent_color,.1);color:@window_fg_color;font-weight:600;box-shadow:none;}
+.tabs {padding:4px 10px 2px;}
+.foot {padding:4px 14px;}
+.notes {font-size:11pt;}
+.strong {font-weight:bold;}
+.em {font-style:italic;}
+.mono {font-family:monospace;}
+.connections {padding:18px;}
+.section {font-weight:600;}
+.subdued {opacity:.72;}
+.ribbon button.chosen {background:alpha(@accent_color,.18);color:@window_fg_color;}
+.editbox {outline:2px solid @accent_color;outline-offset:1px;}
+textview.inline,textview.inline text {background:transparent;padding:0; margin:0;}
+textview.inline text selection {background:alpha(#4995ef,.38);}
+textview.inline text {caret-color:@accent_color;}
+.layer-panel { padding:12px; background:alpha(currentColor,.025); border-left:1px solid alpha(currentColor,.1); }
+.layer { border-radius:9px; padding:3px; }
+.layer button { min-width:26px; min-height:28px; padding:3px 5px; }
+.layer.chosen { background:alpha(@accent_color,.15); }
+.layer:hover { background:alpha(currentColor,.08); }
+button.shape-tile, button.sample-tile { padding:4px; border-radius:10px; background:alpha(currentColor,.05); }
+button.shape-tile:hover, button.shape-tile:focus-visible, button.sample-tile:hover {background:alpha(@accent_color,.14);color:@accent_color;box-shadow:inset 0 0 0 1px alpha(@accent_color,.55);}
+button.shape-tile:active {background:alpha(@accent_color,.25);}
+button.sample-tile:checked,button.swatches:checked {background:alpha(@accent_color,.16);box-shadow:inset 0 0 0 2px @accent_color;}
+button.swatches { padding:4px; border-radius:8px; }
+
+button.visual-card { padding: 8px; border-radius: 11px; background: alpha(currentColor,0.055); border: 2px solid transparent; box-shadow: none; }
+button.visual-card:hover { background: alpha(@accent_color,0.12); }
+button.visual-card.picked { border-color: @accent_color; background: alpha(@accent_color,0.16); }
+
+button.context-action { padding: 4px 9px; min-height: 24px; border-radius: 7px; }
+.ribbon button.compact-format { min-width:22px; padding:4px 5px; }
+.ribbon button.paint-apply { min-width:22px; padding:4px 4px; }
+.ribbon .paint-arrow button { min-width:14px; padding:4px 0; }
+.ribbon .paint-arrow image { -gtk-icon-size:12px; }
+.ribbon .paint-group:hover { background:alpha(currentColor,.05); border-radius:7px; }
+button.paint-chip { min-width:20px; min-height:20px; padding:2px; border-radius:6px; }

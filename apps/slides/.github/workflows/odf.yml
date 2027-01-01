@@ -1,0 +1,67 @@
+name: OpenDocument
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and validation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libhunspell-dev libgtk-4-dev libadwaita-1-dev libsoup-3.0-dev python3-lxml fonts-liberation libwebkitgtk-6.0-dev libreoffice-impress
+          # Some distributions expose only the versioned linker name.
+          libdir=$(pkg-config --variable=libdir hunspell)
+          if [[ ! -e "$libdir/libhunspell.so" ]]; then
+            lib=$(find "$libdir" -maxdepth 1 -name 'libhunspell-*.so' -print -quit)
+            test -n "$lib"
+            ln -s "$lib" "$RUNNER_TEMP/libhunspell.so"
+            echo "LIBRARY_PATH=$RUNNER_TEMP" >> "$GITHUB_ENV"
+          fi
+      - name: Generate and validate ODF 1.3 packages
+        run: |
+          export HELION_INTEROP="$(mktemp -d)"
+          export SLIDES_TEST="$HELION_INTEROP"
+          cargo test --locked -- files::format_exchange office::tests::roundtrip office::exchange::editable_odp office::motion:: office::master:: office::od:: save_format:: --test-threads=1
+          cd "$HELION_INTEROP"
+          base=https://docs.oasis-open.org/office/OpenDocument/v1.3/os/schemas/OpenDocument-v1.3
+          curl -fsSL --retry 3 "$base-schema.rng" -o schema.rng
+          curl -fsSL --retry 3 "$base-manifest-schema.rng" -o manifest.rng
+          echo '40bad03efdbb02825230d357da0aa6ac679934c5bf56c6281752c0c24d58e4e6  schema.rng' | sha256sum -c
+          echo '8aee71f03484be112af972d622cc9031280c007b0a454ae8815e8e333c9bdd17  manifest.rng' | sha256sum -c
+          /usr/bin/python3 - <<'PY'
+          from zipfile import ZipFile, ZIP_STORED
+          from lxml import etree as xml
+          schema = xml.RelaxNG(file="schema.rng")
+          manifest = xml.RelaxNG(file="manifest.rng")
+          ns = "{urn:oasis:names:tc:opendocument:xmlns:manifest:1.0}"
+          for path in "test.odp Basic.odp Datos.odp Editado.odp Motion.odp Charts.odp Master.odp".split():
+              print(path, flush=True)
+              with ZipFile(path) as archive:
+                  first = archive.infolist()[0]
+                  assert first.filename == "mimetype" and first.compress_type == ZIP_STORED and not first.extra
+                  mime = archive.read("mimetype").decode("ascii")
+                  assert mime == "application/vnd.oasis.opendocument.presentation"
+                  root = xml.fromstring(archive.read("META-INF/manifest.xml"))
+                  manifest.assertValid(root)
+                  entries = {e.get(ns+"full-path"): e.get(ns+"media-type") for e in root.findall(ns+"file-entry")}
+                  assert entries["/"] == mime
+                  assert "content.xml" in archive.namelist()
+                  for name in archive.namelist():
+                      if name in ("mimetype", "META-INF/manifest.xml"):
+                          continue
+                      assert name in entries, name
+                      if name.endswith(".xml"):
+                          schema.assertValid(xml.fromstring(archive.read(name)))
+          PY
+          mkdir -p external
+          libreoffice --version
+          for name in Charts Motion Master; do
+            libreoffice -env:UserInstallation="file://$HELION_INTEROP/profile-$name" \
+              --headless --infilter=impress8 --convert-to odp --outdir external "$name.odp"
+            test -s "external/$name.odp" || { echo "::error::Impress failed to convert $name.odp"; exit 1; }
+          done
+          cd "$GITHUB_WORKSPACE"
+          cargo test --locked office::motion::impress -- --ignored --exact

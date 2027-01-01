@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<title>Helion Slides</title>
+<defs><linearGradient id="base" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#ffb736"/><stop offset="0.500" stop-color="#ff7140"/><stop offset="1.000" stop-color="#e43b32"/></linearGradient><linearGradient id="paper" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff8e5"/><stop offset="0.500" stop-color="#ffd59e"/><stop offset="1.000" stop-color="#ff9576"/></linearGradient><linearGradient id="fold" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff8e5"/><stop offset="0.500" stop-color="#ffd59e"/><stop offset="1.000" stop-color="#ff9576"/></linearGradient><linearGradient id="rail" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#ffb736"/><stop offset="0.500" stop-color="#ff7140"/><stop offset="1.000" stop-color="#e43b32"/></linearGradient><linearGradient id="ribbon" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff598"/><stop offset="0.500" stop-color="#ffbe40"/><stop offset="1.000" stop-color="#ff783e"/></linearGradient><path id="glyph" d="M17 14H111Q119 14 119 22V26Q119 31 113 32V87Q119 88 119 94Q119 102 111 102H71V112Q71 119 64 119Q57 119 57 112V102H17Q9 102 9 94Q9 88 15 87V32Q9 31 9 25V22Q9 14 17 14Z"/></defs>
+
+<g transform="translate(0 0)">
+<use xlink:href="#glyph" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<use xlink:href="#glyph" fill="url(#base)"/>
+
+<path d="M15 31H113V37H15ZM15 87H113V102H15Z" fill="#982234" opacity=".26"/>
+<rect x="9" y="14" width="110" height="17" rx="7" fill="url(#fold)"/>
+<rect x="9" y="87" width="110" height="14" rx="7" fill="url(#rail)"/>
+<path d="M45 41A19 19 0 1 0 64 60H45Z" fill="#fff"/>
+<path d="M50 36A19 19 0 0 1 69 55H50Z" fill="url(#fold)"/>
+<path d="M79 52H99M79 66H92" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+
+<use xlink:href="#glyph" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="1.6" stroke-linejoin="round"/>
+</g></svg>

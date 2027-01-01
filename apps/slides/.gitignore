@@ -1,0 +1,6 @@
+/target/
+/helion-slides
+*.tmp
+*.mslide
+*.log
+node_modules/
