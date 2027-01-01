@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '0.5.'
+"$h" --version | grep -F '0.6.'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
@@ -167,3 +167,38 @@ reject sheets get a.xlsx A1 --index 0
 reject sheets set a.xlsx A1 10 -o a.xlsx
 reject sheets get a.xlsx A1:XFD1048576
 cmp a.xlsx original.xlsx
+
+cp "$examples/../../docs/sales-plan.json" plan.json
+sheets create sales.xlsx plan.json --json >created.json
+grep -q '"value":7.0' created.json
+test "$(sheets get sales.xlsx Sales!A2)" = 0012
+test "$(sheets get sales.xlsx Sales!A3)" = '=text'
+sheets get sales.xlsx Summary!B4 --json | grep -q '"value":true'
+sheets tabs sales.xlsx --json | grep -q '"name":"Summary"'
+sheets duplicate sales.xlsx Sales Backup -o backup.xlsx
+test "$(sheets get backup.xlsx Backup!C2 --raw)" = 2.5
+sheets rename backup.xlsx Backup Archive -o archive.xlsx
+sheets delete archive.xlsx Archive -o trimmed.xlsx
+sheets add trimmed.xlsx New -o extra.xlsx
+sheets tabs extra.xlsx | grep New
+sheets style extra.xlsx Sales!B2:B3 'format=0.00' italic=true -o styled.xlsx
+test "$(sheets get styled.xlsx Sales!B2)" != 3
+sheets batch styled.xlsx - -o final.ods <<'PLAN'
+[{"op":"clear","range":"Sales!B2"},{"op":"fill","range":"Sales!B3","value":12}]
+PLAN
+test "$(sheets get final.ods Summary!A1 --raw)" = 12
+invalid delete sales.xlsx Sales --json -o refs.xlsx
+test ! -e refs.xlsx
+grep -Fq '#REF!' failure.json
+reject sheets delete a.xlsx Hoja1
+reject sheets create sales.xlsx
+reject sheets add sales.xlsx sales
+reject sheets style sales.xlsx A1 color=bad
+reject sheets batch sales.xlsx - -o partial.xlsx <<'PLAN'
+[{"op":"add","name":"Temp"},{"op":"write","at":"Temp!XFD1","rows":[[1,2]]}]
+PLAN
+test ! -e partial.xlsx
+invalid batch sales.xlsx - --json -o broken.xlsx <<'PLAN'
+[{"op":"fill","range":"Sales!C3","value":{"formula":"=1/0"}}]
+PLAN
+test ! -e broken.xlsx
