@@ -1,6 +1,6 @@
 # Third-party notices · Helion Sheets
 
-Helion code, including the [Core source snapshot](vendor/helion-core/), uses [AGPL-3.0-only](LICENSE). Third-party files retain their own licenses and copyright notices. This inventory covers the locked Linux x86_64 build.
+Helion code, including the [shared Core source](../../core/), uses [AGPL-3.0-only](LICENSE). Third-party files retain their own licenses and copyright notices. This inventory covers the locked Linux x86_64 build.
 
 - [vendor/ironcalc/LICENSE-MIT](vendor/ironcalc/LICENSE-MIT)
 - [vendor/ironcalc/LICENSE-Apache-2.0](vendor/ironcalc/LICENSE-Apache-2.0)

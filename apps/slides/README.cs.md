@@ -4,7 +4,7 @@
   <p><strong>Prezentace · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.58 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Stáhnout · 1.0.0-rc.58](https://github.com/exo273/helion-slides/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Novinky](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-slides/issues) · MSLIDE · PPTX · ODP
+**[Stáhnout · 1.0.0-rc.58](https://github.com/exo273/helion-slides/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Novinky](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · MSLIDE · PPTX · ODP
 
 <p align="center"><a href="README.es.md">Español</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <strong>Čeština</strong> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
@@ -64,13 +64,13 @@ GNOME 51 se v případě potřeby nainstaluje samostatně. Izolace může omezit
 
 ## Sestavení a testy
 
-[Helion Core](vendor/helion-core/) · `vendor/helion-core`
+[Helion Core](../../core/) · `../../core`
 
 Git · Rust 2024 · Cargo · pkg-config · GTK ≥ 4.12 · WebKitGTK 6.0 · GStreamer · libadwaita ≥ 1.5 · Cairo · Pango · Hunspell · libsoup 3
 
 ```sh
-git clone https://github.com/exo273/helion-slides.git
-cd helion-slides
+git clone https://github.com/exo273/helion-suite.git
+cd helion-suite/apps/slides
 cargo build --release --locked
 cargo test --locked
 ```
@@ -79,11 +79,11 @@ cargo test --locked
 
 ## Repozitáře
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.cs.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.cs.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.cs.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.cs.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.cs.md) · [Helion Core](vendor/helion-core/)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.cs.md) · [Helion Docs](../docs/README.cs.md) · [Helion Sheets](../sheets/README.cs.md) · [Helion Slides](README.cs.md) · [Helion Notes](../notes/README.cs.md) · [Helion Core](../../core/)
 
 Jak Helion pracuje s vašimi soubory? Začněte ukázkami. Při nesrovnalostech uveďte verzi, distribuci a postup, jak problém zopakovat se smyšlenými daty.
 
-[GitHub Issues](https://github.com/exo273/helion-slides/issues/new?template=feedback.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SVG](helion-slides.svg) · [Sticker](helion-slides-sticker.svg)
+[GitHub Issues](https://github.com/exo273/helion-suite/issues/new?template=feedback.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SVG](helion-slides.svg) · [Sticker](helion-slides-sticker.svg)
 
 ## Ověření podpisu
 
@@ -96,7 +96,7 @@ cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 
-[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](../../.github/workflows/sign.yml)
 
 ## Licence
 

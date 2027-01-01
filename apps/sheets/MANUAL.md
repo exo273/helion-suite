@@ -5,7 +5,7 @@
   <h1>Helion Sheets</h1>
 </div>
 
-Hoja de cálculo de escritorio para Linux, escrita en Rust con GTK4 y libadwaita. Comparte la cinta compacta de [Docs](https://github.com/exo273/helion-docs) y [Slides](https://github.com/exo273/helion-slides). [Helion Core](https://github.com/exo273/helion-core) aporta el panel de agentes, MCP y Nextcloud.
+Hoja de cálculo de escritorio para Linux, escrita en Rust con GTK4 y libadwaita. Comparte la cinta compacta de [Docs](../docs) y [Slides](../slides). [Helion Core](../../core) aporta el panel de agentes, MCP y Nextcloud.
 
 ![Panel de ventas con importes y unidades por pedido](editor.png)
 
@@ -262,15 +262,14 @@ El servidor MCP local se ejecuta por stdio con `~/.local/bin/helion-sheets --mcp
 
 ## Compilar e instalar
 
-Se necesita Rust con edición 2024, pkg-config, GTK 4.14+, libadwaita 1.5+, Pango, Cairo y libsoup 3. Helion Core se incluye en `vendor/helion-core`.
+Se necesita Rust con edición 2024, pkg-config, GTK 4.14+, libadwaita 1.5+, Pango, Cairo y libsoup 3. Helion Core se incluye en `../../core`.
 
 ```sh
-git clone https://github.com/exo273/helion-sheets.git
-cd helion-sheets
-export CARGO_NET_GIT_FETCH_WITH_CLI=true
+git clone https://github.com/exo273/helion-suite.git
+cd helion-suite/apps/sheets
 cargo test --locked
 cargo build --release --locked
-./target/release/helion-sheets --install
+"${CARGO_TARGET_DIR:-../../target}/release/helion-sheets" --install
 ```
 
 El instalador coloca el ejecutable en `~/.local/bin`, registra el lanzador y los iconos del usuario e instala un presupuesto de ejemplo. Para probar la interfaz en una sesión gráfica aislada, ejecuta `cargo test --locked editor_smoke -- --ignored`.

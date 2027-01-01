@@ -4,7 +4,7 @@
 
 Settings → Styles switches between compact controls and the GTK ribbon. The [CLI guide](https://github.com/exo273/helion-suite/blob/main/docs/CLI.md) covers headless commands, templates, printing and MCP.
 
-Shared Rust library for [Notes](https://github.com/exo273/helion-notes), [Docs](https://github.com/exo273/helion-docs), [Slides](https://github.com/exo273/helion-slides) and [Sheets](https://github.com/exo273/helion-sheets). Each app builds against a pinned revision. No Helion account or background service is required.
+Shared Rust library for [Notes](../apps/notes), [Docs](../apps/docs), [Slides](../apps/slides) and [Sheets](../apps/sheets). All four applications share this workspace crate. No Helion account or background service is required.
 
 ## Settings
 

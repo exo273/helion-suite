@@ -17,7 +17,7 @@ Pulsa el logotipo de Helion para volver a **Inicio → Configuración** sin cerr
 
 ## Helion Core
 
-La biblioteca [Helion Core](https://github.com/exo273/helion-core) es privada. Para compilar necesitas acceso a los dos repositorios y libsoup 3. Puedes usar `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build --locked` con Git autenticado.
+La biblioteca [Helion Core](../../core) se compila desde este mismo repositorio y requiere libsoup 3. Consulta la [guía de compilación](../../docs/WORKSPACE.md).
 
 - Chat usa el proveedor elegido. Activa «Incluir texto del archivo» para adjuntar su contenido. El historial local se incluye en las consultas posteriores.
 - Nextcloud trabaja con la última versión guardada en .docx. Elige una carpeta local sincronizada o una URL WebDAV HTTPS, marca la opción automática si la necesitas y pulsa «Sincronizar ahora». Las versiones remotas se guardan por separado para revisión.

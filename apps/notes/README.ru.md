@@ -4,7 +4,7 @@
   <p><strong>Заметки · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.58 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Скачать · 1.0.0-rc.58](https://github.com/exo273/helion-notes/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Что нового](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-notes/issues) · Markdown · PDF
+**[Скачать · 1.0.0-rc.58](https://github.com/exo273/helion-notes/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Что нового](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Markdown · PDF
 
 <p align="center"><a href="README.es.md">Español</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <strong>Русский</strong></p>
 
@@ -55,13 +55,13 @@ Git · Rust 2024 + Cargo · `pkg-config` · GTK ≥ 4.12 · libadwaita ≥ 1.5 �
 sudo pacman -S --needed base-devel git rust gtk4 libadwaita gtksourceview5 webkitgtk-6.0 libsoup3 graphviz hunspell hunspell-es_es hunspell-en_us
 ```
 
-[Helion Core](vendor/helion-core/) · `vendor/helion-core`
+[Helion Core](../../core/) · `../../core`
 
 ```bash
-git clone https://github.com/exo273/helion-notes.git
-cd helion-notes
+git clone https://github.com/exo273/helion-suite.git
+cd helion-suite/apps/notes
 cargo build --release --locked
-cp "${CARGO_TARGET_DIR:-target}/release/helion-notes" ./helion-notes
+cp "${CARGO_TARGET_DIR:-../../target}/release/helion-notes" ./helion-notes
 ./instalar.sh
 ```
 
@@ -82,7 +82,7 @@ CachyOS x86-64 · `cd HelionNotes` → `./instalar.sh`
 ```bash
 git pull --ff-only
 cargo build --release --locked
-cp "${CARGO_TARGET_DIR:-target}/release/helion-notes" ./helion-notes
+cp "${CARGO_TARGET_DIR:-../../target}/release/helion-notes" ./helion-notes
 ./instalar.sh
 ```
 
@@ -369,11 +369,11 @@ bash prepare.sh
 
 ## Репозитории
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ru.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.ru.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.ru.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.ru.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.ru.md) · [Helion Core](vendor/helion-core/)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ru.md) · [Helion Docs](../docs/README.ru.md) · [Helion Sheets](../sheets/README.ru.md) · [Helion Slides](../slides/README.ru.md) · [Helion Notes](README.ru.md) · [Helion Core](../../core/)
 
 Как Helion работает с вашими файлами? Начните с примеров. Если заметите различия, укажите версию, дистрибутив и шаги для воспроизведения на вымышленных данных.
 
-[GitHub Issues](https://github.com/exo273/helion-notes/issues/new?template=feedback.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SVG](helion-notes.svg) · [Sticker](helion-notes-sticker.svg)
+[GitHub Issues](https://github.com/exo273/helion-suite/issues/new?template=feedback.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SVG](helion-notes.svg) · [Sticker](helion-notes-sticker.svg)
 
 ## Проверка подписи
 
@@ -386,7 +386,7 @@ cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 
-[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](../../.github/workflows/sign.yml)
 
 ## Лицензия
 

@@ -6,7 +6,7 @@
   <p><a href="#start">Instalacja</a> · <a href="#excel">Zgodność z programem Excel</a> · <a href="#bench">Wydajność</a> · <a href="MANUAL.md">Podręcznik (ES)</a></p>
 </div>
 
-**[Pobierz · 1.0.0-rc.58](https://github.com/exo273/helion-sheets/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Nowości](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-sheets/issues) · XLSX · ODS · CSV
+**[Pobierz · 1.0.0-rc.58](https://github.com/exo273/helion-sheets/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Nowości](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
 
 Wersja kandydująca. Pracuj na kopiach plików.
 
@@ -71,20 +71,19 @@ Porównanie z zapisanymi wartościami przy otwarciu i po ponownym otwarciu. Pokr
 
 ## Instalacja
 
-Git · Rust 2024 · Cargo · pkg-config · GTK ≥ 4.14 · libadwaita ≥ 1.5 · Pango · Cairo · libsoup 3 · [Helion Core](vendor/helion-core/)
+Git · Rust 2024 · Cargo · pkg-config · GTK ≥ 4.14 · libadwaita ≥ 1.5 · Pango · Cairo · libsoup 3 · [Helion Core](../../core/)
 
 ```sh
-git clone https://github.com/exo273/helion-sheets.git
-cd helion-sheets
-export CARGO_NET_GIT_FETCH_WITH_CLI=true
+git clone https://github.com/exo273/helion-suite.git
+cd helion-suite/apps/sheets
 cargo test --locked
 cargo build --release --locked
-./target/release/helion-sheets --install
+"${CARGO_TARGET_DIR:-../../target}/release/helion-sheets" --install
 ```
 
 Wybierz jeden z 14 języków w **Widok → Język** i uruchom Sheets ponownie. Domyślnym językiem jest angielski. Niektóre okna i formuły nadal go używają.
 
-[Helion Core](vendor/helion-core/) · [Docs](https://github.com/exo273/helion-docs) · [Slides](https://github.com/exo273/helion-slides) · [Notes](https://github.com/exo273/helion-notes)
+[Helion Core](../../core/) · [Docs](../docs) · [Slides](../slides) · [Notes](../notes)
 
 [Podręcznik (ES)](MANUAL.md) · [Roadmap](ROADMAP.md) · [Git](CONTRIBUTING.md) · [SVG](helion-sheets.svg) · [Sticker](helion-sheets-sticker.svg)
 
@@ -99,7 +98,7 @@ cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 
-[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](../../.github/workflows/sign.yml)
 
 ## Licencja
 

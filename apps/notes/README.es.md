@@ -4,7 +4,7 @@
   <p><strong>Notas · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.58 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Descargar · 1.0.0-rc.58](https://github.com/exo273/helion-notes/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Novedades](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.es.md) · [Issues](https://github.com/exo273/helion-notes/issues) · Markdown · PDF
+**[Descargar · 1.0.0-rc.58](https://github.com/exo273/helion-notes/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Novedades](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.es.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Markdown · PDF
 
 <p align="center"><strong>Español</strong> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
@@ -53,13 +53,13 @@ En CachyOS o Arch Linux, si aún no tienes estas dependencias, puedes instalarla
 sudo pacman -S --needed base-devel git rust gtk4 libadwaita gtksourceview5 webkitgtk-6.0 libsoup3 graphviz hunspell hunspell-es_es hunspell-en_us
 ```
 
-[Helion Core](vendor/helion-core/) · `vendor/helion-core`
+[Helion Core](../../core/) · `../../core`
 
 ```bash
-git clone https://github.com/exo273/helion-notes.git
-cd helion-notes
+git clone https://github.com/exo273/helion-suite.git
+cd helion-suite/apps/notes
 cargo build --release --locked
-cp "${CARGO_TARGET_DIR:-target}/release/helion-notes" ./helion-notes
+cp "${CARGO_TARGET_DIR:-../../target}/release/helion-notes" ./helion-notes
 ./instalar.sh
 ```
 
@@ -176,7 +176,7 @@ El PDF se genera localmente en A4, con fondo blanco y tipografía de impresión.
 
 ## Helion Core
 
-La biblioteca [Helion Core](vendor/helion-core/) comparte el transporte MCP, la configuración de agentes y la sincronización con Docs, Sheets y Slides. El código necesario para compilar viene incluido.
+La biblioteca [Helion Core](../../core/) comparte el transporte MCP, la configuración de agentes y la sincronización con Docs, Sheets y Slides. El código necesario para compilar viene incluido.
 
 En **Configuración → Chat y agentes**, pulsa **Guardar** para elegir el proveedor de las nuevas ventanas de la suite. La última carpeta de Nextcloud vinculada se propone en espacios nuevos. Los permisos y vínculos existentes siguen siendo independientes.
 
@@ -285,11 +285,11 @@ Consulta el [manual de uso](LEEME.md) para ver ejemplos de diagramas, los ajuste
 
 ## Repositorios
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.es.md) · [Helion Docs](https://github.com/exo273/helion-docs/blob/main/README.es.md) · [Helion Sheets](https://github.com/exo273/helion-sheets/blob/main/README.es.md) · [Helion Slides](https://github.com/exo273/helion-slides/blob/main/README.es.md) · [Helion Notes](https://github.com/exo273/helion-notes/blob/main/README.es.md) · [Helion Core](vendor/helion-core/)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.es.md) · [Helion Docs](../docs/README.es.md) · [Helion Sheets](../sheets/README.es.md) · [Helion Slides](../slides/README.es.md) · [Helion Notes](README.es.md) · [Helion Core](../../core/)
 
 ¿Qué tal funciona Helion con tus archivos? Prueba primero los ejemplos. Si encuentras una diferencia, indica la versión, tu distribución y los pasos para repetirla con datos ficticios.
 
-[GitHub Issues](https://github.com/exo273/helion-notes/issues/new?template=feedback.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SVG](helion-notes.svg) · [Sticker](helion-notes-sticker.svg)
+[GitHub Issues](https://github.com/exo273/helion-suite/issues/new?template=feedback.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SVG](helion-notes.svg) · [Sticker](helion-notes-sticker.svg)
 
 ## Verificar la firma
 
@@ -302,7 +302,7 @@ cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 
-[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](../../.github/workflows/sign.yml)
 
 ## Licencia
 

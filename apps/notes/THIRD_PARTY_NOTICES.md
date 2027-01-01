@@ -1,6 +1,6 @@
 # Third-party notices · Helion Notes
 
-Helion code, including the [Core source snapshot](vendor/helion-core/), uses [AGPL-3.0-only](LICENSE). Third-party files retain their own licenses and copyright notices. This inventory covers the locked Linux x86_64 build.
+Helion code, including the [shared Core source](../../core/), uses [AGPL-3.0-only](LICENSE). Third-party files retain their own licenses and copyright notices. This inventory covers the locked Linux x86_64 build.
 
 - [icons/LICENSE-Lucide](icons/LICENSE-Lucide)
 - [engines/licenses/](engines/licenses/)
@@ -472,4 +472,4 @@ Flatpak uses the GNOME 51 runtime. The AppImage includes additional system libra
 
 ## Spanish spelling dictionary
 
-Santiago Bosio, GPL-3.0-or-later. See [source and license](vendor/helion-core/dictionaries/README.md).
+Santiago Bosio, GPL-3.0-or-later. See [source and license](../../core/dictionaries/README.md).

@@ -6,7 +6,7 @@
   <p><a href="#start">Встановлення</a> · <a href="#excel">Сумісність з Excel</a> · <a href="#bench">Швидкодія</a> · <a href="MANUAL.md">Посібник (ES)</a></p>
 </div>
 
-**[Завантажити · 1.0.0-rc.58](https://github.com/exo273/helion-sheets/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Що нового](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-sheets/issues) · XLSX · ODS · CSV
+**[Завантажити · 1.0.0-rc.58](https://github.com/exo273/helion-sheets/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Що нового](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
 
 Кандидат на випуск. Працюйте з копіями файлів.
 
@@ -71,20 +71,19 @@
 
 ## Встановлення
 
-Git · Rust 2024 · Cargo · pkg-config · GTK ≥ 4.14 · libadwaita ≥ 1.5 · Pango · Cairo · libsoup 3 · [Helion Core](vendor/helion-core/)
+Git · Rust 2024 · Cargo · pkg-config · GTK ≥ 4.14 · libadwaita ≥ 1.5 · Pango · Cairo · libsoup 3 · [Helion Core](../../core/)
 
 ```sh
-git clone https://github.com/exo273/helion-sheets.git
-cd helion-sheets
-export CARGO_NET_GIT_FETCH_WITH_CLI=true
+git clone https://github.com/exo273/helion-suite.git
+cd helion-suite/apps/sheets
 cargo test --locked
 cargo build --release --locked
-./target/release/helion-sheets --install
+"${CARGO_TARGET_DIR:-../../target}/release/helion-sheets" --install
 ```
 
 Виберіть одну з 14 мов у меню **Вигляд → Мова** й перезапустіть Sheets. Мова за замовчуванням — англійська. Деякі вікна й формули залишаються іспанською.
 
-[Helion Core](vendor/helion-core/) · [Docs](https://github.com/exo273/helion-docs) · [Slides](https://github.com/exo273/helion-slides) · [Notes](https://github.com/exo273/helion-notes)
+[Helion Core](../../core/) · [Docs](../docs) · [Slides](../slides) · [Notes](../notes)
 
 [Посібник (ES)](MANUAL.md) · [Roadmap](ROADMAP.md) · [Git](CONTRIBUTING.md) · [SVG](helion-sheets.svg) · [Sticker](helion-sheets-sticker.svg)
 
@@ -99,7 +98,7 @@ cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 
-[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](.github/workflows/sign.yml)
+[Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) · [Sigstore](../../.github/workflows/sign.yml)
 
 ## Ліцензія
 

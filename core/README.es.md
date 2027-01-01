@@ -4,7 +4,7 @@
 
 Configuración → Estilos permite alternar entre la barra compacta y la cinta GTK. La [guía de la CLI](https://github.com/exo273/helion-suite/blob/main/docs/CLI.md) explica los comandos sin interfaz, las plantillas, la impresión y MCP.
 
-Biblioteca Rust compartida por [Notes](https://github.com/exo273/helion-notes), [Docs](https://github.com/exo273/helion-docs), [Slides](https://github.com/exo273/helion-slides) y [Sheets](https://github.com/exo273/helion-sheets). Cada aplicación enlaza una revisión fija. No hay un servicio permanente ni una cuenta Helion.
+Biblioteca Rust compartida por [Notes](../apps/notes), [Docs](../apps/docs), [Slides](../apps/slides) y [Sheets](../apps/sheets). Las cuatro aplicaciones utilizan esta biblioteca del espacio de trabajo. No hay un servicio permanente ni una cuenta Helion.
 
 ## Uso
 
@@ -32,7 +32,7 @@ Configuración en `$XDG_CONFIG_HOME/helion-core`, historial de copias sin caduci
 
 ## Desarrollo
 
-Rust 2024, GTK 4.12+, libsoup 3 y D-Bus. En Arch se requieren rust, base-devel, pkgconf, gtk4 y libsoup3. Para WebDAV instala el backend DAV de GVfs. Compila con acceso al repositorio privado. En los proyectos consumidores puedes utilizar el cliente Git ya autenticado con `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build --locked`.
+Rust 2024, GTK 4.12+, libsoup 3 y D-Bus. En Arch se requieren rust, base-devel, pkgconf, gtk4 y libsoup3. Para WebDAV instala el backend DAV de GVfs. Ejecuta `cargo build --locked -p helion-core` desde la raíz de Helion Suite.
 
 ```sh
 cargo test --locked
