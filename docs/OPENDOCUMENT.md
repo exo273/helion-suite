@@ -1,4 +1,10 @@
-# OpenDocument validation · RC55
+# OpenDocument validation · RC56
+
+[RC56 report](RC56.es.md) · [Per-file audit](rc56-audit.csv)
+
+Both ordinary and hybrid exports passed the ODF 1.3 XML checks on 118 files through two save cycles. No loext or calcext elements or attributes were found in those outputs. Some features use visual approximations and Helion processing instructions. Use ODP · Print for printing matrices in Impress 24.2 and keep a separate editable original.
+
+## RC55 archive
 
 [RC55 details](RC55.es.md) · [Per-file checks](rc55-audit.csv)
 

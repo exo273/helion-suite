@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.56
+
+[RC56 validation](docs/RC56.es.md) · Both ordinary and hybrid profiles passed the ODF XML checks twice on 118 files. Added a print copy for Impress 24.2. Keep the editable source.
+
 ## 1.0.0-rc.55
 
 [RC55 report](docs/RC55.es.md) · Ordinary ODF XML checks improved from 109 to 113 of 118. Both hybrid passes reached 118 of 118. All six sample equations remained editable after Impress saves. Use LibreOffice ODP when printing matrices with Impress 24.2.
