@@ -1,5 +1,11 @@
 # Changelog
 
+## Helion CLI 0.4.0 · local builds
+
+* List CUPS printers, submit PDFs directly and inspect print settings with `--dry-run`. Select copies, media, color and duplex per job.
+* Import and export CSV and TSV with configurable character encoding, delimiters, quoting and line endings. Preserve text IDs and skip leading records.
+* Support the first four StarCalc CSV filter fields. See the [CLI guide](docs/CLI.md) for limitations.
+
 ## Helion CLI 0.3.0 · local builds
 
 * Export selected pages as PDF, PNG, JPEG or SVG and generate thumbnails. Set PDF title, watermark and version.

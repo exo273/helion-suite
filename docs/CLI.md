@@ -1,4 +1,4 @@
-# Helion CLI 0.3
+# Helion CLI 0.4
 
 Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
 
@@ -30,6 +30,39 @@ helion --cat report.docx
 ```
 
 Batch mode creates the destination directory if needed and defaults to the working directory. It prints generated paths to stdout. Input files are processed sequentially. Duplicate destination names are rejected before conversion. If an individual file fails, the others are still attempted. Successfully written files remain on disk and the batch returns a nonzero exit code.
+
+## Printing
+
+Install the CUPS clients (lp and lpstat) and configure a local or remote CUPS scheduler. Printing uses the same headless PDF renderer as conversion. No GUI or temporary named PDF is left behind.
+
+```sh
+helion printers
+helion print contract.docx --printer Office --copies 2 --paper A4 --duplex long --dry-run
+helion print contract.docx --printer Office --copies 2 --paper A4 --duplex long
+helion --headless --pt Office deck.pptx --pages 2-4 --color monochrome
+helion -p orders.xlsx --index 2
+```
+
+* `--dry-run` renders the PDF and prints the requested settings as JSON without contacting CUPS. It does not validate printer capabilities. An empty printer name means the CUPS default.
+* Explicit settings override the printer, grayscale and duplex preferences in `$XDG_CONFIG_HOME/helion-core/print.json`. Without preferences, the defaults are the system queue, color, one copy and single-sided printing.
+* Use `--duplex off|long|short`, `--color color|monochrome`, `--copies 1..999`, `--paper A4` or another media name supported by the printer. Media selection is sent to CUPS and does not reflow the document. Each input produces a separate job. Success means the scheduler accepted it.
+* `--list-printers` lists system queues and the CUPS default. `print` accepts Helion inputs, including Notes library JSON. For an existing PDF use the system lp command.
+
+## CSV and TSV
+
+```sh
+helion convert orders.csv orders.xlsx --input-encoding windows-1252 --input-delimiter pipe --skip-rows 1 --as-text
+helion convert orders.xlsx export.csv --delimiter comma --quote-all --bom --line-ending crlf
+helion convert orders.csv converted.tsv --input-encoding latin1 --output-encoding utf-16
+helion --headless --infilter="Text - txt - csv (StarCalc):59,34,76,2" --convert-to xlsx orders.csv
+helion --headless --convert-to "csv:Text - txt - csv (StarCalc):44,34,76,1" orders.xlsx
+```
+
+* Input defaults to UTF-8 or the encoding indicated by a UTF-8 or UTF-16 BOM. Output defaults to UTF-8 without BOM and LF. Use `--input-encoding`, `--output-encoding`, `--bom` and `--line-ending lf|crlf`. UTF-16 includes a BOM by default. Explicit UTF-16LE and UTF-16BE only add one on request. Invalid sequences and characters outside the target encoding produce errors.
+* Supported labels include UTF-8, UTF-16LE, UTF-16BE, Windows-1252, ISO-8859-1, ASCII and legacy encodings from encoding_rs. Specify the legacy input encoding explicitly.
+* Choose `--input-delimiter` and `--output-delimiter` from comma, semicolon, tab, pipe or a literal graphic ASCII character. Use `--input-quote` and `--output-quote` to change the default double quote. `--quote-all` quotes every field. Shorthand `--encoding`, `--delimiter` and `--quote` affect the output if delimited, otherwise the input.
+* `--skip-rows N` skips N logical records before import. `--as-text` preserves identifiers, leading zeros and formula strings as literal text in the workbook. Delimited files carry no cell types. Other software may interpret formula strings again when reopening a CSV.
+* The [LibreOffice CSV filter syntax](https://help.libreoffice.org/latest/en-US/text/shared/guide/csv_params.html) supports a subset here. Use the first four positions for a single ASCII separator code, quote code, encoding (76 UTF-8, 1 Windows-1252, 12 Latin-1 or a supported label) and first record (one-based, import only). Additional nonempty fields are rejected.
 
 ## Pages, images and PDF
 
