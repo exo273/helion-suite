@@ -1,4 +1,10 @@
-# OpenDocument validation · RC54
+# OpenDocument validation · RC55
+
+[RC55 details](RC55.es.md) · [Per-file checks](rc55-audit.csv)
+
+Ordinary exports passed the XML checks in 113 of 118 cases. Hybrid passed all 118 twice. Helion recovered six editable equations after saves by Impress 24.2 and 26.8 Dev. Impress expands merged spans and 24.2 can clip inline equations. Use LibreOffice ODP for printing in 24.2.
+
+## RC54 archive
 
 [RC54 details](RC54.es.md) · [Per-file results](rc54-audit.csv)
 

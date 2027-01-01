@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.55
+
+[RC55 report](docs/RC55.es.md) · Ordinary ODF XML checks improved from 109 to 113 of 118. Both hybrid passes reached 118 of 118. All six sample equations remained editable after Impress saves. Use LibreOffice ODP when printing matrices with Impress 24.2.
+
 ## 1.0.0-rc.54
 
 [RC54 validation report](docs/RC54.es.md) · Portable hybrid XML passed the ODF 1.3 schema checks for 118 of 118 files across two export cycles. Slides adds inline MathML with SVG previews. Sheets reduces Calc-specific formatting on independent ranges. Ordinary export remains at 109 of 118 on the same XML check.
