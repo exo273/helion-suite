@@ -48,3 +48,21 @@ reject convert "$examples/report.docx" "$examples/report.docx" --to pdf
 reject convert missing.docx sample.csv --to pdf --outdir partial
 test -s partial/sample.pdf
 test ! -e bad.pdf
+
+# Check pagination and block content without a desktop or a live Notes library.
+{
+    printf '%s' '{"spaces":["Personal"],"pages":[{"title":"Informe","blocks":[[0,{"Code":["rust","HELION_BLOCK"]}]],"text":"\ufffc'
+    for i in {1..100}; do printf '\\nLine %s' "$i"; done
+    printf '%s\n' '"}],"current":0}'
+} >long.json
+"$h" text long.json >long.txt
+grep -q HELION_BLOCK long.txt
+"$h" convert long.json long.pdf
+if command -v pdfinfo >/dev/null; then
+    export LC_ALL=C
+    pdfinfo slides.pdf >slides.meta
+    grep -Eq '^Pages: +3$' slides.meta
+    grep -Eq '^Title: +Demo$' slides.meta
+    pdfinfo long.pdf >note.meta
+    grep -Eq '^Pages: +3$' note.meta
+fi
