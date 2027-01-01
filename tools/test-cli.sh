@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '0.7.'
+"$h" --version | grep -F '0.8.'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
@@ -235,3 +235,87 @@ reject slides batch results.pptx - -o invalid.pptx <<'PLAN'
 [{"op":"select","index":3}]
 PLAN
 test ! -e invalid.pptx
+for app in docs slides; do
+    "$h" "$app" schema >"$app.schema.json"
+    grep -q 'replace' "$app.schema.json"
+done
+cat > vars.json <<'JSON'
+{"customer":"Ana & José","amount":125,"size":22}
+JSON
+"$h" docs create letter.docx - --vars vars.json <<'JSON'
+[
+ {"op":"heading","text":"For {{customer}}","style":{"size":"{{size}}"}},
+ {"op":"paragraph","text":"Año 😀 {{customer}}"},
+ {"op":"table","rows":[["Item","Price"],["Tea","{{amount}}"]]}
+]
+JSON
+"$h" docs inspect letter.docx >details.json
+grep -Fq 'Ana & José' details.json
+"$h" docs find letter.docx JOSÉ | grep -q '"count":2'
+"$h" docs batch letter.docx - -o reply.docx --json >reply.json <<'JSON'
+[
+ {"op":"edit","paragraph":2,"start":4,"end":5,"text":"2027","style":{"bold":true}},
+ {"op":"replace","query":"José","with":"María","paragraph":2,"whole_word":true},
+ {"op":"set-cell","paragraph":4,"column":2,"text":"150"},
+ {"op":"insert-paragraph","before":2,"text":"Draft"},
+ {"op":"delete-paragraph","paragraph":2},
+ {"op":"find","query":"2027"}
+]
+JSON
+grep -q '"count":1' reply.json
+"$h" text reply.docx >reply.txt
+grep -Fq 'Año 2027 Ana & María' reply.txt
+grep -Fq 'For Ana & José' reply.txt
+grep -Fq $'Tea\t150' reply.txt
+reject docs batch letter.docx - -o unusable.docx <<'JSON'
+[{"op":"edit","paragraph":4,"text":"would flatten the table"}]
+JSON
+test ! -e unusable.docx
+"$h" docs create template.docx - <<'JSON'
+[{"op":"paragraph","text":"Hello {{cus","runs":[{"text":"tomer}}!","style":{"bold":true}}]}]
+JSON
+"$h" docs render template.docx vars.json -o rendered.docx
+"$h" text rendered.docx | grep -Fq 'Hello Ana & José!'
+reject docs render template.docx - -o missing.docx <<<'{}'
+test ! -e missing.docx
+"$h" slides create template.pptx - <<'JSON'
+[{"op":"slide","title":"Hello {{customer}}","notes":"{{amount}}"},{"op":"slide","title":"Second"}]
+JSON
+"$h" slides render template.pptx vars.json -o filled.pptx
+"$h" slides find filled.pptx 'José' | grep -q '"count":1'
+"$h" slides batch filled.pptx - --json -o edited.mslide >edited.json <<'JSON'
+[
+ {"op":"duplicate-slide","index":1,"to":3},
+ {"op":"move-slide","index":3,"to":1},
+ {"op":"edit-object","index":1,"text":"Overview","size":42},
+ {"op":"update-slide","index":1,"notes":"Ready"},
+ {"op":"delete-slide","index":3},
+ {"op":"slide","at":2,"title":"Forecast"},
+ {"op":"text","text":"temporary","bounds":[0,0,100,50]},
+ {"op":"delete-object","index":2},
+ {"op":"replace","query":"Hello","with":"Welcome","slide":3},
+ {"op":"inspect"}
+]
+JSON
+"$h" slides inspect edited.mslide >view.json
+grep -q '"notes":"Ready"' view.json
+grep -q '"notes":"125"' view.json
+grep -q '"slides":3' view.json
+"$h" text edited.mslide >order.txt
+test "$(sed '/^$/d' order.txt)" = $'Overview\nForecast\nWelcome Ana & José'
+reject slides batch edited.mslide - -o removed.pptx <<'JSON'
+[{"op":"delete-slide","index":2},{"op":"delete-slide","index":2},{"op":"delete-slide","index":1}]
+JSON
+test ! -e removed.pptx
+"$h" docs replace reply.docx 'María' 'Zoë' -o renamed.docx --json | grep -q '"count":1'
+"$h" text renamed.docx | grep -Fq 'Ana & Zoë'
+"$h" slides replace edited.mslide Welcome Greetings -o audience.pptx
+"$h" text audience.pptx | grep -Fq 'Greetings Ana & José'
+reject docs create missing-value.docx - --vars vars.json <<'JSON'
+[{"op":"heading","text":"{{undefined}}"}]
+JSON
+test ! -e missing-value.docx
+reject docs batch reply.docx - -o no-paragraph.docx <<'JSON'
+[{"op":"edit","paragraph":1,"start":0,"end":9999,"text":"outside"}]
+JSON
+test ! -e no-paragraph.docx
