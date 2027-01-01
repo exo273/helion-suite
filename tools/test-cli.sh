@@ -20,7 +20,7 @@ printf 'Product;Units\nÁrbol;23\n' > sample.csv
 "$h" sheets text sample.xlsx --index 1 | grep -F $'Árbol\t23'
 for file in *.pdf; do head -c4 "$file" | grep -q '^%PDF'; done
 
-"$h" --version | grep -F '0.8.'
+"$h" --version | grep -F '0.9.'
 "$h" --headless --convert-to pdf --outdir="batch output" \
     "$examples/report.docx" "$examples/deck.mslide" "$examples/sales.xlsx" a.json
 for f in report deck sales a; do test -s "batch output/$f.pdf"; done
@@ -319,3 +319,52 @@ reject docs batch reply.docx - -o no-paragraph.docx <<'JSON'
 [{"op":"edit","paragraph":1,"start":0,"end":9999,"text":"outside"}]
 JSON
 test ! -e no-paragraph.docx
+
+"$h" sheets records "$plans/recipients.csv" >records.json
+grep -q '"id":"001"' records.json
+"$h" docs merge "$plans/letter-plan.json" "$plans/recipients.csv" --outdir letters --name 'member-{{id}}' --json >merge.json
+grep -q '"records":2' merge.json
+"$h" text letters/member-001.docx | grep -Fq 'Priority support'
+"$h" text letters/member-002.docx | grep -Fq 'help center'
+"$h" sheets create audience.xlsx - <<'JSON'
+[{"op":"rename","name":"Hoja1","to":"Members"},{"op":"write","at":"A1","rows":[["customer","id","plan"],["Jane","010","Pro"],["Günter","011","Basic"]]}]
+JSON
+"$h" slides merge "$plans/roster-plan.json" audience.xlsx --sheet Members --combined roster.pptx
+"$h" info roster.pptx | grep -q '"slides":3'
+"$h" text roster.pptx >roster.txt
+grep -q 'Günter' roster.txt
+test "$(grep -c 'Priority support' roster.txt)" = 1
+"$h" docs merge template.docx audience.xlsx --index 1 --outdir personalized --name '{{id}}' --format odt
+"$h" text personalized/011.odt | grep -Fq 'Hello Günter!'
+"$h" slides merge "$plans/roster-plan.json" "$plans/recipients.csv" --combined dry.pdf --dry-run --json
+test ! -e dry.pdf
+reject docs merge template.docx audience.xlsx --outdir dup --name same
+test ! -e dup/same.docx
+reject docs merge template.docx audience.xlsx --outdir dup --name '../{{id}}'
+test ! -e 010.docx
+reject docs merge template.docx audience.xlsx --outdir personalized --name '{{id}}' --format odt
+printf 'customer,customer\nx,y\n' >bad-head.csv
+reject sheets records bad-head.csv
+printf 'customer,plan\nfirst,Pro\nsecond,Basic\n' >fail.csv
+echo '[{"op":"if","var":"plan","equals":"Pro","then":[{"op":"paragraph","text":"ok"}],"else":[{"op":"paragraph","text":"{{missing}}"}]}]' >fail.json
+reject docs merge fail.json fail.csv --outdir partial
+test ! -e partial/record-0001.docx
+printf 'customer,id\n=1+1,002\n' >literal.csv
+"$h" sheets records literal.csv |grep -Fq '=1+1'
+
+"$h" mcp >mcp.jsonl <<'RPC'
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"helion_docs","arguments":{"action":"create","args":["mcp.docx","-","--json"],"stdin":[{"op":"heading","text":"MCP example"}]}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"helion_cli","arguments":{"action":"text","args":["mcp.docx"]}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"helion_slides","arguments":{"action":"create","args":["mcp.pptx","-"],"stdin":[{"op":"slide","title":"Agent"}]}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"helion_sheets","arguments":{"action":"records","args":["audience.xlsx"]}}}
+{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"helion_notes","arguments":{"action":"info","args":["a.json"]}}}
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"helion_cli","arguments":{"action":"print","args":[]}}}
+RPC
+test "$(wc -l <mcp.jsonl)" = 8
+test "$(grep -Fc '"isError":false' mcp.jsonl)" = 5
+grep -Fq 'Physical printing disabled' mcp.jsonl
+grep -Fq 'MCP example' mcp.jsonl
+"$h" text mcp.pptx | grep -Fq 'Agent'
