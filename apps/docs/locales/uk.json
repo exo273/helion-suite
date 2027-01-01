@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Автоматичні оновлення",
+  "Buscar actualizaciones": "Перевірити оновлення",
+  "Actualización disponible": "Доступне оновлення",
+  "La aplicación está al día.": "Програма актуальна.",
+  "No se pudieron buscar actualizaciones.": "Не вдалося перевірити оновлення.",
+  "No se pudo guardar.": "Не вдалося зберегти.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Нові версії замінять локальний виконуваний файл на AppImage. Копію оригіналу буде збережено.",
   "Guardar como estilo local · nombre opcional": "Локальний стиль · необов’язкова назва",
   "Altura mínima en puntos · 0 automática": "Мінімальна висота в пунктах · 0 автоматично",
   "Aplica un estilo de título.": "Застосуйте стиль заголовка.",

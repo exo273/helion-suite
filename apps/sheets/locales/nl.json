@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatische updates",
+  "Buscar actualizaciones": "Zoeken naar updates",
+  "Actualización disponible": "Update beschikbaar",
+  "La aplicación está al día.": "De app is bijgewerkt.",
+  "No se pudieron buscar actualizaciones.": "Zoeken naar updates mislukt.",
+  "No se pudo guardar.": "Opslaan mislukt.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nieuwe versies vervangen het lokale programma door een AppImage. Het origineel blijft als reservekopie bewaard.",
   "Anterior": "Vorige",
   "Siguiente": "Volgende",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "XLSX herbouwt ondersteunde draaitabellen en caches uit lokale gegevens. Andere behouden alleen zichtbare cellen. Gebruik unieke, volledige koppen.",

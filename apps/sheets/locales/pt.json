@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Atualizações automáticas",
+  "Buscar actualizaciones": "Procurar atualizações",
+  "Actualización disponible": "Atualização disponível",
+  "La aplicación está al día.": "O aplicativo está atualizado.",
+  "No se pudieron buscar actualizaciones.": "Não foi possível procurar atualizações.",
+  "No se pudo guardar.": "Não foi possível salvar.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "As novas versões substituirão o executável local por um AppImage. Uma cópia do original será mantida.",
   "Anterior": "Anterior",
   "Siguiente": "Seguinte",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "XLSX recria as tabelas suportadas e as caches a partir de dados locais. As outras mantêm apenas as células visíveis. Use cabeçalhos únicos e completos.",

@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Mises à jour automatiques",
+  "Buscar actualizaciones": "Rechercher des mises à jour",
+  "Actualización disponible": "Mise à jour disponible",
+  "La aplicación está al día.": "L’application est à jour.",
+  "No se pudieron buscar actualizaciones.": "Échec de la recherche de mises à jour.",
+  "No se pudo guardar.": "Échec de l’enregistrement.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Les nouvelles versions remplaceront l’exécutable local par une AppImage. Une copie de l’original sera conservée.",
   "Guardar como estilo local · nombre opcional": "Style local · nom facultatif",
   "Altura mínima en puntos · 0 automática": "Hauteur minimale en points · 0 auto",
   "Aplica un estilo de título.": "Appliquez un style de titre.",

@@ -1,4 +1,10 @@
 {
+  "Actualizaciones automáticas": "Automatische updates",
+  "Buscar actualizaciones": "Zoeken naar updates",
+  "Actualización disponible": "Update beschikbaar",
+  "La aplicación está al día.": "De app is bijgewerkt.",
+  "No se pudieron buscar actualizaciones.": "Zoeken naar updates mislukt.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nieuwe versies vervangen het lokale programma door een AppImage. Het origineel blijft als reservekopie bewaard.",
   "Compacto": "Compact",
   "ODP · Impresión": "ODP · Afdrukken",
   "ODF híbrido": "Hybride ODF",

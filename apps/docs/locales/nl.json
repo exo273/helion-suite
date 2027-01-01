@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatische updates",
+  "Buscar actualizaciones": "Zoeken naar updates",
+  "Actualización disponible": "Update beschikbaar",
+  "La aplicación está al día.": "De app is bijgewerkt.",
+  "No se pudieron buscar actualizaciones.": "Zoeken naar updates mislukt.",
+  "No se pudo guardar.": "Opslaan mislukt.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nieuwe versies vervangen het lokale programma door een AppImage. Het origineel blijft als reservekopie bewaard.",
   "Guardar como estilo local · nombre opcional": "Lokale stijl · optionele naam",
   "Altura mínima en puntos · 0 automática": "Minimumhoogte in punten · 0 automatisch",
   "Aplica un estilo de título.": "Pas een kopstijl toe.",

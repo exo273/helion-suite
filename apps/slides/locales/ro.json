@@ -1,4 +1,10 @@
 {
+  "Actualizaciones automáticas": "Actualizări automate",
+  "Buscar actualizaciones": "Caută actualizări",
+  "Actualización disponible": "Actualizare disponibilă",
+  "La aplicación está al día.": "Aplicația este la zi.",
+  "No se pudieron buscar actualizaciones.": "Nu s-au putut căuta actualizări.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Versiunile noi vor înlocui executabilul local cu un AppImage. Se va păstra o copie a originalului.",
   "Compacto": "Compact",
   "ODP · Impresión": "ODP · Tipărire",
   "ODF híbrido": "ODF hibrid",

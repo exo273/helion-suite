@@ -1,4 +1,10 @@
 {
+  "Actualizaciones automáticas": "Automatische Updates",
+  "Buscar actualizaciones": "Nach Updates suchen",
+  "Actualización disponible": "Update verfügbar",
+  "La aplicación está al día.": "Die App ist aktuell.",
+  "No se pudieron buscar actualizaciones.": "Updatesuche fehlgeschlagen.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Neue Versionen ersetzen die lokale Programmdatei durch ein AppImage. Das Original wird gesichert.",
   "Cinta": "Menüband",
   "Compacto": "Kompakt",
   "Estilos": "Stile",

@@ -1,4 +1,10 @@
 {
+  "Actualizaciones automáticas": "Automatyczne aktualizacje",
+  "Buscar actualizaciones": "Sprawdź aktualizacje",
+  "Actualización disponible": "Dostępna aktualizacja",
+  "La aplicación está al día.": "Aplikacja jest aktualna.",
+  "No se pudieron buscar actualizaciones.": "Nie udało się sprawdzić aktualizacji.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nowe wersje zastąpią lokalny plik wykonywalny plikiem AppImage. Kopia oryginału zostanie zachowana.",
   "Cinta": "Wstążka",
   "Compacto": "Kompaktowy",
   "Estilos": "Style",

@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Actualizări automate",
+  "Buscar actualizaciones": "Caută actualizări",
+  "Actualización disponible": "Actualizare disponibilă",
+  "La aplicación está al día.": "Aplicația este la zi.",
+  "No se pudieron buscar actualizaciones.": "Nu s-au putut căuta actualizări.",
+  "No se pudo guardar.": "Salvarea a eșuat.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Versiunile noi vor înlocui executabilul local cu un AppImage. Se va păstra o copie a originalului.",
   "Anterior": "Anterior",
   "Siguiente": "Următor",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "XLSX reface tabelele acceptate și memoria cache din date locale. Celelalte păstrează doar celulele vizibile. Folosiți antete unice și complete.",

@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Αυτόματες ενημερώσεις",
+  "Buscar actualizaciones": "Έλεγχος για ενημερώσεις",
+  "Actualización disponible": "Διαθέσιμη ενημέρωση",
+  "La aplicación está al día.": "Η εφαρμογή είναι ενημερωμένη.",
+  "No se pudieron buscar actualizaciones.": "Αποτυχία ελέγχου ενημερώσεων.",
+  "No se pudo guardar.": "Αποτυχία αποθήκευσης.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Οι νέες εκδόσεις θα αντικαταστήσουν το τοπικό εκτελέσιμο αρχείο με ένα AppImage. Θα διατηρηθεί αντίγραφο του αρχικού αρχείου.",
   "Anterior": "Προηγούμενη",
   "Siguiente": "Επόμενη",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "Το XLSX αναδημιουργεί τους υποστηριζόμενους πίνακες και τις κρυφές μνήμες από τοπικά δεδομένα. Οι άλλοι διατηρούν μόνο ορατά κελιά. Χρησιμοποιήστε μοναδικές και πλήρεις κεφαλίδες.",

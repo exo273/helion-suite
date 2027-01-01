@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatické aktualizace",
+  "Buscar actualizaciones": "Vyhledat aktualizace",
+  "Actualización disponible": "Dostupná aktualizace",
+  "La aplicación está al día.": "Aplikace je aktuální.",
+  "No se pudieron buscar actualizaciones.": "Aktualizace se nepodařilo vyhledat.",
+  "No se pudo guardar.": "Uložení se nezdařilo.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nové verze nahradí místní spustitelný soubor souborem AppImage. Kopie originálu zůstane zachována.",
   "Guardar como estilo local · nombre opcional": "Místní styl · volitelný název",
   "Altura mínima en puntos · 0 automática": "Minimální výška v bodech · 0 automaticky",
   "Aplica un estilo de título.": "Použijte styl nadpisu.",

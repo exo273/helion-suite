@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatické aktualizace",
+  "Buscar actualizaciones": "Vyhledat aktualizace",
+  "Actualización disponible": "Dostupná aktualizace",
+  "La aplicación está al día.": "Aplikace je aktuální.",
+  "No se pudieron buscar actualizaciones.": "Aktualizace se nepodařilo vyhledat.",
+  "No se pudo guardar.": "Uložení se nezdařilo.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nové verze nahradí místní spustitelný soubor souborem AppImage. Kopie originálu zůstane zachována.",
   "Anterior": "Předchozí",
   "Siguiente": "Další",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "XLSX obnoví podporované tabulky a mezipaměti z místních dat. Ostatní zachovají jen viditelné buňky. Použijte jedinečná a úplná záhlaví.",

@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Αυτόματες ενημερώσεις",
+  "Buscar actualizaciones": "Έλεγχος για ενημερώσεις",
+  "Actualización disponible": "Διαθέσιμη ενημέρωση",
+  "La aplicación está al día.": "Η εφαρμογή είναι ενημερωμένη.",
+  "No se pudieron buscar actualizaciones.": "Αποτυχία ελέγχου ενημερώσεων.",
+  "No se pudo guardar.": "Αποτυχία αποθήκευσης.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Οι νέες εκδόσεις θα αντικαταστήσουν το τοπικό εκτελέσιμο αρχείο με ένα AppImage. Θα διατηρηθεί αντίγραφο του αρχικού αρχείου.",
   "Guardar como estilo local · nombre opcional": "Τοπικό στυλ · προαιρετικό όνομα",
   "Altura mínima en puntos · 0 automática": "Ελάχιστο ύψος σε στιγμές · 0 αυτόματο",
   "Aplica un estilo de título.": "Εφαρμόστε στυλ επικεφαλίδας.",

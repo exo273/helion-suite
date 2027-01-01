@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatic updates",
+  "Buscar actualizaciones": "Check for updates",
+  "Actualización disponible": "Update available",
+  "La aplicación está al día.": "This app is up to date.",
+  "No se pudieron buscar actualizaciones.": "Could not check for updates.",
+  "No se pudo guardar.": "Could not save.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "New versions will replace the local executable with an AppImage. A backup of the original will be kept.",
   "Guardar como estilo local · nombre opcional": "Save as local style · optional name",
   "Altura mínima en puntos · 0 automática": "Minimum height in points · 0 for auto",
   "Aplica un estilo de título.": "Apply a heading style.",

@@ -1,4 +1,10 @@
 {
+  "Actualizaciones automáticas": "Automatické aktualizace",
+  "Buscar actualizaciones": "Vyhledat aktualizace",
+  "Actualización disponible": "Dostupná aktualizace",
+  "La aplicación está al día.": "Aplikace je aktuální.",
+  "No se pudieron buscar actualizaciones.": "Aktualizace se nepodařilo vyhledat.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nové verze nahradí místní spustitelný soubor souborem AppImage. Kopie originálu zůstane zachována.",
   "Compacto": "Kompaktní",
   "ODP · Impresión": "ODP · Tisk",
   "ODF híbrido": "Hybridní ODF",

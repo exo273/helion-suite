@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatiska uppdateringar",
+  "Buscar actualizaciones": "Sök efter uppdateringar",
+  "Actualización disponible": "Uppdatering tillgänglig",
+  "La aplicación está al día.": "Appen är uppdaterad.",
+  "No se pudieron buscar actualizaciones.": "Kunde inte söka efter uppdateringar.",
+  "No se pudo guardar.": "Kunde inte spara.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nya versioner ersätter den lokala programfilen med en AppImage. En kopia av originalet sparas.",
   "Guardar como estilo local · nombre opcional": "Lokal stil · valfritt namn",
   "Altura mínima en puntos · 0 automática": "Minsta höjd i punkter · 0 automatisk",
   "Aplica un estilo de título.": "Använd en rubrikstil.",

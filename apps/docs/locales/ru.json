@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Автоматические обновления",
+  "Buscar actualizaciones": "Проверить обновления",
+  "Actualización disponible": "Доступно обновление",
+  "La aplicación está al día.": "Приложение обновлено.",
+  "No se pudieron buscar actualizaciones.": "Не удалось проверить обновления.",
+  "No se pudo guardar.": "Не удалось сохранить.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Новые версии заменят локальный исполняемый файл на AppImage. Копия оригинала будет сохранена.",
   "Guardar como estilo local · nombre opcional": "Локальный стиль · необязательное имя",
   "Altura mínima en puntos · 0 automática": "Минимальная высота в пунктах · 0 автоматически",
   "Aplica un estilo de título.": "Примените стиль заголовка.",

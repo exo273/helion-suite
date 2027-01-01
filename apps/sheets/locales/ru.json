@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Автоматические обновления",
+  "Buscar actualizaciones": "Проверить обновления",
+  "Actualización disponible": "Доступно обновление",
+  "La aplicación está al día.": "Приложение обновлено.",
+  "No se pudieron buscar actualizaciones.": "Не удалось проверить обновления.",
+  "No se pudo guardar.": "Не удалось сохранить.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Новые версии заменят локальный исполняемый файл на AppImage. Копия оригинала будет сохранена.",
   "Anterior": "Назад",
   "Siguiente": "Далее",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "XLSX воссоздаёт поддерживаемые таблицы и кэши из локальных данных. Остальные сохраняют только видимые ячейки. Используйте уникальные полные заголовки.",

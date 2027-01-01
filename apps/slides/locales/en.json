@@ -1,4 +1,10 @@
 {
+  "Actualizaciones automáticas": "Automatic updates",
+  "Buscar actualizaciones": "Check for updates",
+  "Actualización disponible": "Update available",
+  "La aplicación está al día.": "This app is up to date.",
+  "No se pudieron buscar actualizaciones.": "Could not check for updates.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "New versions will replace the local executable with an AppImage. A backup of the original will be kept.",
   "Compacto": "Compact",
   "ODP · Impresión": "ODP · Print",
   "ODF híbrido": "Hybrid ODF",

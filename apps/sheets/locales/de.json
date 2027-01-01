@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatische Updates",
+  "Buscar actualizaciones": "Nach Updates suchen",
+  "Actualización disponible": "Update verfügbar",
+  "La aplicación está al día.": "Die App ist aktuell.",
+  "No se pudieron buscar actualizaciones.": "Updatesuche fehlgeschlagen.",
+  "No se pudo guardar.": "Speichern fehlgeschlagen.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Neue Versionen ersetzen die lokale Programmdatei durch ein AppImage. Das Original wird gesichert.",
   "Anterior": "Zurück",
   "Siguiente": "Weiter",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "XLSX erstellt unterstützte PivotTables und Caches aus lokalen Daten neu. Bei anderen bleiben nur sichtbare Zellen erhalten. Nutzen Sie eindeutige, vollständige Überschriften.",

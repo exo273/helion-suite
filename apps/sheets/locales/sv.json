@@ -1,4 +1,11 @@
 {
+  "Actualizaciones automáticas": "Automatiska uppdateringar",
+  "Buscar actualizaciones": "Sök efter uppdateringar",
+  "Actualización disponible": "Uppdatering tillgänglig",
+  "La aplicación está al día.": "Appen är uppdaterad.",
+  "No se pudieron buscar actualizaciones.": "Kunde inte söka efter uppdateringar.",
+  "No se pudo guardar.": "Kunde inte spara.",
+  "Las nuevas versiones reemplazarán el ejecutable local por un AppImage. Se conservará una copia del original.": "Nya versioner ersätter den lokala programfilen med en AppImage. En kopia av originalet sparas.",
   "Anterior": "Föregående",
   "Siguiente": "Nästa",
   "XLSX reconstruye las tablas compatibles y sus cachés con datos locales. Las demás solo conservan las celdas visibles. Usa encabezados únicos y completos.": "XLSX återskapar stödda tabeller och cacheminnen från lokala data. Övriga behåller bara synliga celler. Använd unika, fullständiga rubriker.",
