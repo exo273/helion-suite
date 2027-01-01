@@ -1,0 +1,9 @@
+[
+  {"op":"slide","title":"Member list","subtitle":"{{count}} members"},
+  {"op":"each","var":"rows","as":"member","do":[
+    {"op":"slide","title":"{{member.customer}}","subtitle":"Member {{member.id}}"},
+    {"op":"if","var":"member.plan","equals":"Pro","then":[
+      {"op":"text","text":"Priority support","bounds":[80,320,920,80],"bold":true}
+    ]}
+  ]}
+]

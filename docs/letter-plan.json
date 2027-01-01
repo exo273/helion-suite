@@ -1,0 +1,7 @@
+[
+  {"op":"heading","text":"Welcome, {{customer}}"},
+  {"op":"paragraph","text":"Your membership number is {{id}}."},
+  {"op":"if","var":"plan","equals":"Pro",
+   "then":[{"op":"paragraph","text":"Priority support is included."}],
+   "else":[{"op":"paragraph","text":"Visit our help center to get started."}]}
+]

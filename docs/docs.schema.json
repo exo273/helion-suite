@@ -583,6 +583,66 @@
             "op"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "else": {
+              "items": {
+                "$ref": "#/$defs/Op"
+              },
+              "type": "array"
+            },
+            "equals": {},
+            "op": {
+              "const": "if"
+            },
+            "then": {
+              "items": {
+                "$ref": "#/$defs/Op"
+              },
+              "type": "array"
+            },
+            "var": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "var",
+            "then"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "as": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "do": {
+              "items": {
+                "$ref": "#/$defs/Op"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "op": {
+              "const": "each"
+            },
+            "var": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "var",
+            "do"
+          ],
+          "type": "object"
         }
       ]
     },
