@@ -64,10 +64,10 @@ impl Rule {
     }
     pub fn message(&self) -> String {
         match self {
-            Rule::List(_) | Rule::Range(..) => "Elige un valor de la lista".into(),
+            Rule::List(_) | Rule::Range(..) => tr("Elige un valor de la lista").into(),
             Rule::Between(whole, a, b) => format!(
-                "Introduce un {} entre {a} y {b}",
-                if *whole { "entero" } else { "número" }
+                "{} {a} {} {b}",
+                if *whole { tr("Escribe un entero entre") } else { tr("Escribe un número entre") }, tr("y")
             ),
         }
     }

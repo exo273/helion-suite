@@ -43,7 +43,7 @@ pub(crate) fn apply(d: &gtk::Window, b: &Row, title: &str, f: impl Fn() -> Res<(
             }
         }
         Err(e) => {
-            error.set_text(&e);
+            error.set_text(tr(&e));
             error.set_visible(true)
         }
     });
@@ -281,13 +281,13 @@ impl Ui {
                     .filter(|v| v.to_lowercase().contains(&q))
                     .collect::<Vec<_>>();
                 count.set_text(&format!(
-                    "{} de {} valores",
-                    matched.len().min(250),
-                    matched.len()
+                    "{} {} {} {}",
+                    matched.len().min(250), tr("de"),
+                    matched.len(), tr("valores")
                 ));
                 for v in matched.into_iter().take(250) {
                     let item =
-                        gtk::CheckButton::with_label(if v.is_empty() { "(Vacías)" } else { v });
+                        gtk::CheckButton::with_label(if v.is_empty() { tr("(Vacías)") } else { v });
                     item.set_active(choices.borrow().contains(v));
                     let key = v.clone();
                     let set = choices.clone();
@@ -514,7 +514,7 @@ impl Ui {
                 .filter(|(_, s)| s.to_lowercase().contains(&q))
             {
                 if count == 300 {
-                    body.append(&label("Escribe más para filtrar"));
+                    body.append(&label(tr("Escribe más para filtrar")));
                     break;
                 }
                 count += 1;
@@ -538,7 +538,7 @@ impl Ui {
                 body.append(&btn);
             }
             if count == 0 {
-                body.append(&label("Sin resultados"))
+                body.append(&label(tr("Sin resultados")))
             }
             viewport.vadjustment().set_value(0.);
         };

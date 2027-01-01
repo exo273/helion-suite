@@ -301,8 +301,8 @@ impl Ui {
         let a = self.area();
         let (d, b) = dialog(self, "Formato condicional");
         b.append(&label(&format!(
-            "Rango   {}   ·   Una regla por selección",
-            range(&a)
+            "{}   {}   ·   {}",
+            tr("Rango"), range(&a), tr("Una regla por selección")
         )));
         let grid = gtk::Grid::builder()
             .row_spacing(6)

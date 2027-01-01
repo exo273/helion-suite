@@ -246,7 +246,7 @@ impl Ui {
             Gesture::Resize { initial, width, .. } => {
                 let z = self.zoom.get();
                 *width = ((*initial + dx) / z).round().clamp(16., 1000.) * z;
-                self.error(&format!("Ancho   {:.0} px", *width / z))
+                self.error(&format!("{}   {:.0} px", tr("Ancho"), *width / z))
             }
             _ if p.0 == 0 || p.1 == 0 => return,
             Gesture::Reference {
@@ -261,7 +261,7 @@ impl Ui {
                 editor.set_text(&format!("{before}{range}{after}"));
                 editor.set_position((before.chars().count() + range.len()) as i32);
                 self.reference.set(Some(order(*start, p)));
-                self.error(&format!("Referencia   {range}"))
+                self.error(&format!("{}   {range}", tr("Referencia")))
             }
             Gesture::Fill(target) => {
                 let (lo, hi) = bounds(&self.area());
@@ -278,7 +278,7 @@ impl Ui {
                 };
                 if let Some(q) = *target {
                     self.error(&format!(
-                        "Rellenar   {}",
+                        "{}   {}", tr("Rellenar"),
                         span(order(lo, q).0, order(hi, q).1)
                     ))
                 }

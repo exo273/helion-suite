@@ -1052,7 +1052,7 @@ fn publish_one(
                     && !m.get_cell_content(s, dr + r, dc + c)?.is_empty()
                 {
                     return Err(format!(
-                        "El resumen ocuparía {}. Mueve primero esa celda.",
+                        "{} · {}", tr("El resumen ocuparía esta celda. Muévela primero."),
                         addr(dr + r, dc + c)
                     ));
                 }
@@ -1372,7 +1372,7 @@ impl Ui {
         let totals = gtk::CheckButton::with_label(tr("Totales generales"));
         totals.set_active(p.totals);
         side.append(&totals);
-        let extend = gtk::CheckButton::with_label(&format!("Ampliar hasta la fila {end}"));
+        let extend = gtk::CheckButton::with_label(&format!("{} {end}", tr("Ampliar hasta la fila")));
         extend.set_visible(end > b.bottom);
         side.append(&extend);
         let auto = gtk::CheckButton::with_label(tr("Incluir filas nuevas"));
@@ -1594,7 +1594,7 @@ impl Ui {
                     }
                     Err(e) => {
                         status.set_text(tr("Vista previa"));
-                        let l = Label::new(Some(&e));
+                        let l = Label::new(Some(tr(&e)));
                         l.set_wrap(true);
                         scroll.set_child(Some(&l));
                     }
@@ -1671,7 +1671,7 @@ fn comparison(report: &Summary, title: &str, p: &Spec) -> Row {
     items.sort_by(|a, b| b.1.total_cmp(&a.1));
     let max = items.iter().map(|(_, n)| n.abs()).fold(0., f64::max);
     let heading = label(&if items.len() > 6 {
-        format!("{title}   ·   6 mayores")
+        format!("{title}   ·   {}", tr("6 mayores"))
     } else {
         title.into()
     });

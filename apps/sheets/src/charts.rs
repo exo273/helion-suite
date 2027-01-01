@@ -329,7 +329,7 @@ pub fn render(c: &C, ch: &Chart, points: &[Point], dark: bool) {
         if count > 8 {
             text(
                 c,
-                &format!("+ {} categorías", count - 8),
+                &format!("+ {} {}", count - 8, tr("categorías")),
                 301.,
                 251.,
                 11.,

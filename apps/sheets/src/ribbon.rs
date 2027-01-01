@@ -833,7 +833,7 @@ impl Ui {
                 drop(m);
                 self.refresh();
                 self.error(&format!(
-                    "Recálculo   ·   {:.2} ms",
+                    "{}   ·   {:.2} ms", tr("Recálculo"),
                     elapsed.as_secs_f64() * 1000.
                 ))
             }

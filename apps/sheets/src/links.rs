@@ -61,7 +61,7 @@ impl Ui {
                         self.select(p, false)
                     }
                 } else {
-                    self.alert(&format!("No se encontró el destino visible «{location}»."))
+                    self.alert(&format!("{} «{location}».", tr("No se encontró el destino visible")))
                 }
             }
             Link::External { target, .. } => {
