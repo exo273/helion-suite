@@ -1,6 +1,15 @@
 # Changelog
 
-## Helion CLI 1.0.0-rc.1 · local builds
+## Unreleased · Desktop and automation
+
+[What’s new and screenshots](docs/WHATS_NEW.md) · [Novedades y capturas](docs/WHATS_NEW.es.md) · [Validation](docs/VALIDATION.md)
+
+* Choose compact controls or a GTK ribbon in Settings → Styles. Slides groups media playback with presentation commands.
+* Resolve Spanish dictionary variants and provide a fallback for spell checking.
+* Use the [CLI and MCP server](docs/CLI.md) to create, edit, merge and convert files across the suite.
+* Review the [OpenDocument changes through RC58](docs/OPENDOCUMENT.md). The latest packaged download remains RC53.
+
+## Helion CLI 1.0.0-rc.1 · source preview
 
 * Repeat paragraphs and slides or select content with nested native template directives in DOCX, ODT, PPTX, ODP and MSLIDE.
 * Merge a CSV or workbook into one native template with `--combined`. See the [example](docs/CLI.md#native-templates-in-docs-and-slides).
