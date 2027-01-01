@@ -4,19 +4,21 @@
 
 ## Rust tests
 
-Each source revision was extracted with `git archive` and tested on Linux x86_64 with `cargo test --offline --locked` using a local dependency cache. To reproduce with a fresh cache, run `cargo test --locked` in each checkout. Ignored cases are excluded from the pass count.
+Each initial source revision was extracted with `git archive` and tested on Linux x86_64 with `cargo test --offline --locked` using a local dependency cache. To reproduce with a fresh cache, run `cargo test --locked` in each checkout. Ignored cases are excluded from the pass count.
 
 | Source | Passed | Failed | Ignored |
 | --- | ---: | ---: | ---: |
 | [Docs](https://github.com/exo273/helion-docs/tree/ac1650d458e61ee86018aeb5d9ddbf9361d0584e) | 133 | 0 | 16 |
 | [Slides](https://github.com/exo273/helion-slides/tree/b8d2654ba67d898fed71425b87de6f49180a8102) | 107 | 0 | 12 |
-| [Sheets](https://github.com/exo273/helion-sheets/tree/daa923d4dfa28e4d3a03be8bf1f5d75d5098ed1b) | 148 | 0 | 8 |
+| [Sheets](https://github.com/exo273/helion-sheets/tree/dc7423e25081aacf024744fbd987fbd402b754bd) | 149 | 0 | 8 |
 | [Notes](https://github.com/exo273/helion-notes/tree/a0fbdf3f745eafac19fd95e3f1ace5ff8644d2ca) | 45 | 0 | 1 |
 | [Suite launcher](https://github.com/exo273/helion-suite/tree/c4363238a4f2f15d1f900527112bcaddf3b8e019) | 1 | 0 | 0 |
 | Shared Core library, tested separately | 17 | 0 | 3 |
-| **Total** | **451** | **0** | **40** |
+| **Total** | **452** | **0** | **40** |
 
-Public checkouts account for 434 passing tests. Each application includes its copy of the shared library in `vendor/helion-core`.
+Public checkouts account for 435 passing tests. Each application includes its copy of the shared library in `vendor/helion-core`.
+
+The final Sheets checkout was retested after fixing conditional formatting on Calc reimport. The separate LibreOffice 24.2 check reopened the saved workbook with four rules and verified that values still change the formatting.
 
 ## Integration checks
 
