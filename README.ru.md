@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Скачать · 1.0.0-rc.53](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.53)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC53](docs/OPENDOCUMENT.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Скачать · 1.0.0-rc.53](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.53)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC53](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Пишите документы, анализируйте данные, создавайте презентации и делайте заметки. Четыре нативных приложения, которые работают в автономном режиме.
 
