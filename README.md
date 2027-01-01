@@ -4,7 +4,9 @@
 
 # Helion Suite
 
-**[Download · 1.0.0-rc.53](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.53)** · [Changelog](CHANGELOG.md) · [OpenDocument · RC16 → RC53](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Download · 1.0.0-rc.53](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.53)** · [Changelog](CHANGELOG.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+
+**On main** · Try the GTK ribbon and Helion CLI 1.0 RC1 from source. The RC53 downloads predate these changes. · [Test results](docs/VALIDATION.md)
 
 Write a report, check the numbers and present the results on your Linux desktop. Helion brings together four native apps built with **Rust, GTK 4 and libadwaita**. Install them independently, work offline and save files without creating an account.
 
