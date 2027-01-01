@@ -11,7 +11,7 @@ use std::{
 mod policy;
 mod ui;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
-const APPS: [&str; 4] = ["Docs", "Sheets", "Slides", "Notes"];
+const APPS: [&str; 5] = ["Docs", "Sheets", "Slides", "Notes", "CLI"];
 const BASE: &str = "https://gethelion.app/updates/v1";
 const ARCH: &str = env::consts::ARCH;
 #[derive(Deserialize)]
@@ -100,10 +100,14 @@ fn signed_catalog(dir: &Path, bytes: &[u8], floor: u64) -> Result<Catalog> {
         return Err("Outdated update channel".into());
     }
     for app in APPS {
+        if app == "CLI" && c.serial < 60 {
+            continue;
+        }
+        let ext = if app == "CLI" { "bin" } else { "AppImage" };
         let mut matching = c.files.iter().filter(|p| p.arch == ARCH && p.app == app);
         let p = matching.next().ok_or("Missing package")?;
         if matching.next().is_some()
-            || p.file != format!("Helion-{app}-{}-{ARCH}.AppImage", p.version)
+            || p.file != format!("Helion-{app}-{}-{ARCH}.{ext}", p.version)
             || p.file.contains('/')
             || p.size == 0
         {
@@ -150,6 +154,22 @@ fn icon(name: &str) -> &'static [u8] {
         "Notes" => include_bytes!("../../apps/notes/helion-notes.svg"),
         _ => include_bytes!("../../helion.svg"),
     }
+}
+fn link_cli(dir: &Path, bin: &Path) -> Result<PathBuf> {
+    fs::create_dir_all(dir)?;
+    for name in ["helion", "helion-suite-cli"] {
+        let path = dir.join(name);
+        match std::os::unix::fs::symlink(bin, &path) {
+            Ok(()) => return Ok(path),
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+                if fs::read_link(&path).ok().as_deref() == Some(bin) {
+                    return Ok(path);
+                }
+            }
+            Err(e) => return Err(e.into()),
+        }
+    }
+    Err(format!("CLI command names already in use. Run {}", bin.display()).into())
 }
 fn launcher(name: &str, bin: &Path) -> Result<()> {
     let dir = root().parent().unwrap().join("applications");
@@ -199,8 +219,15 @@ fn timer(enable: bool) -> Result<()> {
 fn auto() -> bool {
     fs::read_to_string(root().join("auto")).as_deref().ok() == Some("on")
 }
+fn managed_bin(app: &str) -> PathBuf {
+    if app == "CLI" {
+        root().join("helion")
+    } else {
+        root().join(format!("{app}.AppImage"))
+    }
+}
 fn installed(app: &str) -> bool {
-    root().join(format!("{app}.AppImage")).is_file()
+    managed_bin(app).is_file()
 }
 fn locked() -> Result<File> {
     let dir = root();
@@ -219,7 +246,7 @@ fn catalog() -> Result<Catalog> {
     } else {
         58
     };
-    let c = signed_catalog(&dir, &fs::read(channel)?, floor)?;
+    let c = signed_catalog(&dir, &fs::read(channel)?, floor.max(60))?;
     write_atomic(&counter, c.serial.to_string())?;
     Ok(c)
 }
@@ -267,7 +294,7 @@ fn execute(
             }
             policy::local_bin(app)
         } else {
-            dir.join(format!("{app}.AppImage"))
+            managed_bin(app)
         };
         if !valid(&bin, p)? {
             let tmp = bin.with_extension("download.part");
@@ -312,7 +339,13 @@ fn execute(
                 }
             }
         }
-        launcher(app, &bin)?;
+        if app == "CLI" {
+            let dir = PathBuf::from(env::var_os("HOME").ok_or("HOME")?).join(".local/bin");
+            let path = link_cli(&dir, &bin)?;
+            report(format!("CLI · {}", path.display()));
+        } else {
+            launcher(app, &bin)?;
+        }
         write_atomic(&dir.join(format!("{app}.version")), &p.version)?;
     }
     if automatic.is_some() {
@@ -398,7 +431,7 @@ fn main() -> Result<()> {
         }
         _ => {
             println!(
-                "helion-installer [--install (--all | docs sheets slides notes) [--auto] | --update | --check APP | --auto-status APP | --set-auto APP managed|off | --no-auto]"
+                "helion-installer [--install (--all | docs sheets slides notes cli) [--auto] | --update | --check APP | --auto-status APP | --set-auto APP managed|off | --no-auto]"
             );
             Ok(())
         }
@@ -408,6 +441,21 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn cli_link_preserves_existing_commands() {
+        let dir = env::temp_dir().join(format!("helion-path-test-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let bin = dir.join("managed");
+        fs::write(&bin, "CLI").unwrap();
+        let link = dir.join("helion");
+        assert_eq!(link_cli(&dir, &bin).unwrap(), link);
+        assert_eq!(link_cli(&dir, &bin).unwrap(), link);
+        fs::remove_file(&link).unwrap();
+        fs::write(&link, "existing").unwrap();
+        assert_eq!(link_cli(&dir, &bin).unwrap(), dir.join("helion-suite-cli"));
+        assert_eq!(fs::read_to_string(&link).unwrap(), "existing");
+        fs::remove_dir_all(dir).unwrap();
+    }
     #[test]
     fn accepts_signed_release_and_rejects_tampering_and_rollback() {
         let dir = env::temp_dir().join(format!("helion-channel-test-{}", std::process::id()));

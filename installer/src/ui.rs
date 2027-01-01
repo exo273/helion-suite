@@ -66,6 +66,10 @@ pub fn show() -> Result<()> {
         tr("Spreadsheets", "Hojas de cálculo"),
         tr("Presentations", "Presentaciones"),
         tr("Notebooks", "Cuadernos"),
+        tr(
+            "Terminal and MCP · uses selected apps",
+            "Terminal y MCP · usa las apps elegidas",
+        ),
     ]) {
         let row = Row::new(Horizontal, 12);
         row.set_margin_start(12);
@@ -136,6 +140,7 @@ pub fn show() -> Result<()> {
             .iter()
             .filter_map(|(n, c)| c.is_active().then_some(*n))
             .collect::<Vec<_>>();
+        let cli_selected = apps.contains(&"CLI");
         if apps.is_empty() {
             status.set_text(tr("Select an app", "Selecciona una app"));
             return;
@@ -158,6 +163,17 @@ pub fn show() -> Result<()> {
                 let _ = tx.send(s);
             });
             let _ = tx.send(match outcome {
+                Ok(()) if cli_selected => {
+                    let bin = root().join("helion");
+                    let normal =
+                        PathBuf::from(env::var_os("HOME").unwrap()).join(".local/bin/helion");
+                    let name = if fs::read_link(normal).ok() == Some(bin) {
+                        "helion"
+                    } else {
+                        "helion-suite-cli"
+                    };
+                    format!("CLI · ~/.local/bin/{name} --help")
+                }
                 Ok(()) => tr(
                     "Ready. Open your apps from the application menu.",
                     "Listo. Abre las apps desde el menú de aplicaciones.",

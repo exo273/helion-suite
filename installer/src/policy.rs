@@ -38,7 +38,7 @@ pub fn set(app: &str, mode: &str) -> Result<()> {
         "managed" if installed(app) => {
             policy.insert(app.into(), mode.into());
         }
-        version if local_bin(app).is_file() && !installed(app) => {
+        version if app != "CLI" && local_bin(app).is_file() && !installed(app) => {
             semver::Version::parse(version)?;
             policy.insert(app.into(), version.into());
         }
