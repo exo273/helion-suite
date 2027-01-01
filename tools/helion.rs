@@ -7,13 +7,16 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 0.7.0
+const HELP: &str = r#"Helion CLI 0.8.0
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
 helion info FILE | text FILE | --cat FILE
-helion docs|slides create OUTPUT PLAN.json|- [--json] [--dry-run]
-helion docs|slides batch INPUT PLAN.json|- [-o COPY] [--json] [--dry-run]
+helion docs|slides render TEMPLATE VARS.json|- [-o COPY] [--json] [--dry-run]
+helion docs|slides replace FILE QUERY TEXT [-o COPY] [--dry-run] [--json]
+helion docs|slides schema | inspect FILE | find FILE QUERY
+helion docs|slides create OUTPUT PLAN.json|- [--vars FILE] [--json] [--dry-run]
+helion docs|slides batch INPUT PLAN.json|- [--vars FILE] [-o COPY] [--json] [--dry-run]
 helion sheets create OUTPUT.xlsx [PLAN.json|-]
 helion sheets tabs FILE [--json]
 helion sheets add FILE NAME | delete FILE NAME
@@ -131,7 +134,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
     if let Some(app @ ("docs" | "slides")) = args.first().and_then(|v| v.to_str())
         && matches!(
             args.get(1).and_then(|v| v.to_str()),
-            Some("create" | "batch")
+            Some("replace" | "render" | "create" | "batch" | "schema" | "inspect" | "find")
         )
     {
         let err = command(app).args(&args[1..]).exec();
@@ -204,7 +207,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 0.7.0");
+            println!("Helion CLI 0.8.0");
             return Ok(0);
         }
         "printers" | "--list-printers" if args.len() == 1 => {
