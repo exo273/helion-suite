@@ -1,4 +1,4 @@
-# Helion CLI 0.5
+# Helion CLI 0.6
 
 Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
 
@@ -33,7 +33,7 @@ Batch mode creates the destination directory if needed and defaults to the worki
 
 ## Sheets cells and formulas
 
-Use the 0.5 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
+Use the 0.6 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
 
 ```sh
 helion sheets get budget.xlsx A1:C8 --index 1
@@ -57,6 +57,45 @@ Select a worksheet with `--sheet NAME`, a one-based `--index N` or a sheet-quali
 All six commands accept `--json`. Exit codes are 0 for success, 1 for file, selection or processing failures, 2 for invalid command syntax and 3 for failed validation. Validation fails on errors and, with `--strict`, on warnings too.
 
 Writes always create a new XLSX or ODS file and refuse existing paths. Without `-o`, the copy gets an `.edited` or `.recalculated` suffix beside the input. ODS inputs default to ODS and other inputs to XLSX. Use `--dry-run` instead of `-o` to evaluate without saving. XLSM macros are neither executed nor preserved in copies. For custom CSV encodings and delimiters, run `helion convert` first.
+
+## Creating and editing workbooks in batches
+
+With CLI 0.6 and a matching Sheets binary, start from a blank workbook or apply an ordered JSON array to an existing file. A new workbook starts with one sheet called `Hoja1`. Run these examples from the suite directory with fresh output names.
+
+```sh
+helion sheets create blank.ods
+helion sheets create sales.xlsx docs/sales-plan.json --json
+helion sheets tabs sales.xlsx --json
+helion sheets add sales.xlsx Budget -o budget.xlsx
+helion sheets duplicate budget.xlsx Budget Forecast -o forecast.xlsx
+helion sheets rename forecast.xlsx Forecast Projection -o projection.xlsx
+helion sheets delete projection.xlsx Projection -o trimmed.xlsx
+helion sheets style trimmed.xlsx Sales!A1:C1 bold=true fill=#234560 color=#FFFFFF -o report.xlsx
+```
+
+Sheet commands use names. The last visible sheet cannot be deleted. Styles accept `bold`, `italic`, `underline`, `strike` and `wrap` (true or false), `size` (1–409), `color` and `fill` (#RRGGBB), `align` (e.g. left, center, right) and `format` (e.g. `'format=#,##0.00'`).
+
+### JSON plans for agents
+
+Use a file as in [the sales example](sales-plan.json), or pass `-` to read UTF-8 JSON from standard input. Here is a preview that reads a recalculated value without writing a file.
+
+```sh
+helion sheets batch sales.xlsx - --dry-run --json <<'JSON'
+[
+  {"op":"write","at":"Sales!A4","rows":[["0014",6,1.5],["0015",5,2]]},
+  {"op":"fill","range":"Sales!D2:D5","value":true},
+  {"op":"clear","range":"Sales!C4"},
+  {"op":"style","range":"Sales!C2:C5","properties":{"format":"0.00","italic":true}},
+  {"op":"write","at":"Summary!A1","rows":[[{"formula":"=SUM(Sales!B2:B5)"}]]},
+  {"op":"get","range":"Summary!A1"}
+]
+JSON
+```
+
+* `write` takes a starting cell and rectangular rows. Strings are literal, including leading zeros and equals signs. Numbers and booleans are typed. Use null to clear a cell and an explicit formula object for English formulas. `fill` repeats the same input throughout a range without shifting formula references.
+* Sheet operations use `{"op":"add","name":"Budget"}`, `{"op":"duplicate","name":"Budget","to":"Copy"}`, `{"op":"rename","name":"Copy","to":"Scenario"}` and `{"op":"delete","name":"Scenario"}`. Qualify addresses with the current sheet name. An unqualified address uses the first sheet.
+* Results in `reads` capture each `get` at its position in the plan. The final JSON also includes `sheets`, `issues` and `output`. Check the process exit status before consuming results. A failed operation or blocked validation leaves no partial copy. Use `--strict` to reject existing errors and warnings too.
+* Plans are limited to 32 MiB and individual ranges to 250,000 cells. Use a single matrix for large imports to avoid recalculating after each cell. Replace `--dry-run` with `-o result.xlsx` to save the batch.
 
 ## Printing
 

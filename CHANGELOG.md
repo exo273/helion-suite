@@ -1,5 +1,11 @@
 # Changelog
 
+## Helion CLI 0.6.0 · local builds
+
+* Create XLSX and ODS workbooks, list worksheets, add, rename, duplicate and delete sheets.
+* Format ranges and apply typed rectangular data, fills, formulas and clears in ordered JSON plans.
+* Read recalculated cells during a plan, preview changes and publish a single validated copy.
+
 ## Helion CLI 0.5.0 · local builds
 
 * Read cells, list formulas and validate workbooks or selected ranges with optional JSON output.

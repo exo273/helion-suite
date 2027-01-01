@@ -1,0 +1,9 @@
+[
+ {"op":"rename","name":"Hoja1","to":"Sales"},
+ {"op":"write","at":"Sales!A1","rows":[["Code","Units","Price"],["0012",3,2.5],["=text",4,1]]},
+ {"op":"style","range":"A1:C1","properties":{"bold":true,"color":"#FFFFFF","fill":"#204060","align":"center"}},
+ {"op":"add","name":"Summary"},
+ {"op":"fill","range":"Summary!B2:B4","value":true},
+ {"op":"write","at":"Summary!A1","rows":[[{"formula":"=SUM(Sales!B2:B3)"}]]},
+ {"op":"get","range":"Summary!A1"}
+]
