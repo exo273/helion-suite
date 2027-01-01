@@ -1,4 +1,10 @@
-# OpenDocument validation · RC57
+# OpenDocument validation · RC58
+
+[RC58 report](RC58.es.md) · [Per-file audit](rc58-audit.csv)
+
+Ordinary exports matched 183/199 pages directly and 190/199 with time, path and review controls. All 118 files passed validation by part type. Applying only the ODF schema to all XML parts gave 116/118 ordinary and 118/118 hybrid. Two presentations now package MathML as separate formula parts.
+
+## RC57 archive
 
 [RC57 report](RC57.es.md) · [Per-file audit](rc57-audit.csv)
 

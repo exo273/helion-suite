@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.58
+
+[RC58 validation](docs/RC58.es.md) · The ordinary print comparison matched 183/199 pages directly and 190/199 with controls for time, path and review profile. Standalone equations require separate MathML validation. Hybrid XML passed the ODF checks on all 118 files.
+
 ## 1.0.0-rc.57
 
 [RC57 validation](docs/RC57.es.md) · Slides keeps equations editable in print copies. The ordinary and hybrid XML checks passed on 118 files over two saves. A fresh ordinary export comparison matched 181 of 199 pages pixel for pixel.
