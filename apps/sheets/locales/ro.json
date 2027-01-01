@@ -468,5 +468,11 @@
   "Comentarios": "Comentarii",
   "Celdas combinadas": "Celule îmbinate",
   "Rangos con nombre": "Intervale denumite",
-  "Gráficos": "Diagrame"
+  "Gráficos": "Diagrame",
+  "Mover a": "Mută la",
+  "No se puede mover fuera de la hoja": "Nu se poate muta în afara foii",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Afișați rândurile și coloanele ascunse înainte de a le muta",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Nu se pot muta rânduri sau coloane dintr-un tabel pivot",
+  "No se puede mover porque dividiría una celda combinada": "Nu se poate muta deoarece s-ar diviza o celulă îmbinată",
+  "No se puede mover porque dividiría una fórmula matricial": "Nu se poate muta deoarece s-ar diviza o formulă matrice"
 }

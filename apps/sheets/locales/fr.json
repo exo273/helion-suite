@@ -468,5 +468,11 @@
   "Comentarios": "Commentaires",
   "Celdas combinadas": "Cellules fusionnées",
   "Rangos con nombre": "Plages nommées",
-  "Gráficos": "Graphiques"
+  "Gráficos": "Graphiques",
+  "Mover a": "Déplacer vers",
+  "No se puede mover fuera de la hoja": "Impossible de déplacer hors de la feuille",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Affichez les lignes et colonnes masquées avant de les déplacer",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Impossible de déplacer des lignes ou colonnes d’un tableau croisé dynamique",
+  "No se puede mover porque dividiría una celda combinada": "Impossible de déplacer : une cellule fusionnée serait scindée",
+  "No se puede mover porque dividiría una fórmula matricial": "Impossible de déplacer : une formule matricielle serait scindée"
 }

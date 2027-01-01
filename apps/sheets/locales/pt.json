@@ -468,5 +468,11 @@
   "Comentarios": "Comentários",
   "Celdas combinadas": "Células unidas",
   "Rangos con nombre": "Intervalos com nome",
-  "Gráficos": "Gráficos"
+  "Gráficos": "Gráficos",
+  "Mover a": "Mover para",
+  "No se puede mover fuera de la hoja": "Não é possível mover para fora da folha",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Mostre as linhas e colunas ocultas antes de as mover",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Não é possível mover linhas ou colunas de uma tabela dinâmica",
+  "No se puede mover porque dividiría una celda combinada": "Não é possível mover porque dividiria uma célula unida",
+  "No se puede mover porque dividiría una fórmula matricial": "Não é possível mover porque dividiria uma fórmula matricial"
 }

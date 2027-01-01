@@ -468,5 +468,11 @@
   "Comentarios": "Komentáře",
   "Celdas combinadas": "Sloučené buňky",
   "Rangos con nombre": "Pojmenované oblasti",
-  "Gráficos": "Grafy"
+  "Gráficos": "Grafy",
+  "Mover a": "Přesunout na",
+  "No se puede mover fuera de la hoja": "Nelze přesunout mimo list",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Před přesunem zobrazte skryté řádky a sloupce",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Řádky ani sloupce kontingenční tabulky nelze přesunout",
+  "No se puede mover porque dividiría una celda combinada": "Nelze přesunout, protože by se rozdělila sloučená buňka",
+  "No se puede mover porque dividiría una fórmula matricial": "Nelze přesunout, protože by se rozdělil maticový vzorec"
 }

@@ -103,6 +103,30 @@ pub struct Spec {
     pub width: i32,
 }
 impl Spec {
+    /// True if rows or columns `lo..=hi` of sheet `id` overlap the source data
+    /// or, when `output` is true, the report itself.
+    pub(crate) fn overlaps(&self, id: u32, output: bool, rows: bool, lo: i32, hi: i32) -> bool {
+        let (top, bottom, left, right) = (
+            self.offset.0 + 1,
+            self.offset.0 + self.height,
+            self.offset.1 + 1,
+            self.offset.1 + self.width,
+        );
+        let hit = |a: i32, b: i32| a <= hi && b >= lo;
+        let source = self.source == id
+            && if rows {
+                hit(self.data.top, self.data.bottom)
+            } else {
+                hit(self.data.left, self.data.right)
+            };
+        let report = output
+            && if rows {
+                hit(top, bottom)
+            } else {
+                hit(left, right)
+            };
+        source || report
+    }
     pub(crate) fn panel_count(&self) -> usize {
         self.floating.len()
     }

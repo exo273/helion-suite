@@ -468,5 +468,11 @@
   "Comentarios": "Kommentare",
   "Celdas combinadas": "Verbundene Zellen",
   "Rangos con nombre": "Benannte Bereiche",
-  "Gráficos": "Diagramme"
+  "Gráficos": "Diagramme",
+  "Mover a": "Verschieben nach",
+  "No se puede mover fuera de la hoja": "Verschieben außerhalb des Blatts nicht möglich",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Blenden Sie ausgeblendete Zeilen und Spalten ein, bevor Sie sie verschieben",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Zeilen oder Spalten einer Pivot-Tabelle können nicht verschoben werden",
+  "No se puede mover porque dividiría una celda combinada": "Verschieben nicht möglich, da eine verbundene Zelle geteilt würde",
+  "No se puede mover porque dividiría una fórmula matricial": "Verschieben nicht möglich, da eine Matrixformel geteilt würde"
 }

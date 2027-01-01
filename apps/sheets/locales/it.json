@@ -468,5 +468,11 @@
   "Comentarios": "Commenti",
   "Celdas combinadas": "Celle unite",
   "Rangos con nombre": "Intervalli denominati",
-  "Gráficos": "Grafici"
+  "Gráficos": "Grafici",
+  "Mover a": "Sposta in",
+  "No se puede mover fuera de la hoja": "Impossibile spostare fuori dal foglio",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Mostra le righe e le colonne nascoste prima di spostarle",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Impossibile spostare righe o colonne di una tabella pivot",
+  "No se puede mover porque dividiría una celda combinada": "Impossibile spostare: una cella unita verrebbe divisa",
+  "No se puede mover porque dividiría una fórmula matricial": "Impossibile spostare: una formula matriciale verrebbe divisa"
 }
