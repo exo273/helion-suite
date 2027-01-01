@@ -6,7 +6,7 @@
   <p><a href="#start">Instalare</a> · <a href="#excel">Compatibilitate cu Excel</a> · <a href="#bench">Performanță</a> · <a href="MANUAL.md">Manual (ES)</a></p>
 </div>
 
-**[Descarcă · 1.0.0-rc.58](https://github.com/exo273/helion-sheets/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Noutăți](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
+**[Descarcă · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Noutăți](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
 
 Versiune candidată. Lucrează pe copii ale fișierelor.
 
@@ -92,9 +92,9 @@ Alege una dintre cele 14 limbi din **Vizualizare → Limbă** și repornește Sh
 Descarcă pachetul și fișierul .sigstore.json aferent în același dosar. Înainte de deschidere, rulează Cosign 3 cu numele exact al pachetului. Continuă doar dacă apare `Verified OK`.
 
 ```sh
-file='Helion-Sheets-1.0.0-rc.58-x86_64.AppImage'
+file='Helion-Sheets-1.0.0-rc.59-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
-  --certificate-identity 'https://github.com/exo273/helion-sheets/.github/workflows/sign.yml@refs/heads/main' \
+  --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 

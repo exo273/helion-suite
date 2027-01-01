@@ -6,9 +6,9 @@
 [Instalador para Linux](https://gethelion.app/downloads/#installer) · Elige las aplicaciones y activa las actualizaciones diarias si lo deseas.
 
 
-**[Descargar · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novedades](docs/WHATS_NEW.es.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Descargar · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novedades](docs/WHATS_NEW.es.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
-**RC58** · Cinta GTK y comandos sin interfaz. El lanzador independiente CLI 1.0 RC1 se compila desde el código fuente. · [Resultados de pruebas](docs/VALIDATION.md)
+**RC59** · Busca actualizaciones desde cada aplicación y programa las descargas diarias con el [instalador 0.2](installer/README.md).
 
 Escribe un informe, revisa las cifras y presenta los resultados desde tu escritorio Linux. Helion reúne cuatro aplicaciones nativas hechas con **Rust, GTK 4 y libadwaita**. Puedes instalar cada una por separado, trabajar sin conexión y guardar tus archivos sin crear una cuenta.
 
@@ -24,10 +24,10 @@ Elige una aplicación para ver su código o descarga un ejemplo desde la última
 
 | Aplicación | Qué puedes hacer | Versión | Ejemplo |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs) | Maquetar documentos y exportar PDF | 1.0.0-rc.58 | [DOCX](examples/es/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets) | Analizar datos y estimar tendencias | 1.0.0-rc.58 | [XLSX](examples/es/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides) | Diseñar diapositivas y ensayar | 1.0.0-rc.58 | [MSLIDE](examples/es/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes) | Organizar apuntes y estudiar | 1.0.0-rc.58 | [MD](examples/es/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs) | Maquetar documentos y exportar PDF | 1.0.0-rc.59 | [DOCX](examples/es/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets) | Analizar datos y estimar tendencias | 1.0.0-rc.59 | [XLSX](examples/es/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides) | Diseñar diapositivas y ensayar | 1.0.0-rc.59 | [MSLIDE](examples/es/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes) | Organizar apuntes y estudiar | 1.0.0-rc.59 | [MD](examples/es/notes.md) |
 
 ### Docs · Del borrador al PDF
 
@@ -78,7 +78,7 @@ Versión candidata. Trabaja con copias de tus archivos.
 **Si ya recibiste un paquete**, comprueba su SHA-256 con las sumas de esa misma entrega. Para AppImage, activa el permiso de ejecución en las propiedades del archivo. Para Flatpak, abre el archivo con el gestor de software o usa este ejemplo para Docs.
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.58-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.59-x86_64.flatpak
 ```
 
 Flatpak puede requerir la plataforma GNOME 51 y limitar el acceso a agentes locales o carpetas compartidas.
@@ -112,7 +112,7 @@ Se midieron binarios nativos sin empaquetar. [35 mediciones de arranque y apertu
 Descarga el paquete y su archivo .sigstore.json en la misma carpeta. Antes de abrirlo, usa Cosign 3 con el nombre exacto del paquete. Continúa solo si aparece `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.58-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.59-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

@@ -1,10 +1,10 @@
 <div align="center">
   <img src="helion-slides.svg" width="80" alt="">
   <h1>Helion Slides</h1>
-  <p><strong>Παρουσιάσεις · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.58 · Rust · GTK 4 · libadwaita</p>
+  <p><strong>Παρουσιάσεις · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.59 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Λήψη · 1.0.0-rc.58](https://github.com/exo273/helion-slides/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Τι νέο υπάρχει](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · MSLIDE · PPTX · ODP
+**[Λήψη · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Τι νέο υπάρχει](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · MSLIDE · PPTX · ODP
 
 <p align="center"><a href="README.es.md">Español</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <strong>Ελληνικά</strong> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
@@ -55,7 +55,7 @@
 **Flatpak** · Helion Slides · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Slides-1.0.0-rc.58-x86_64.flatpak
+flatpak install --user ./Helion-Slides-1.0.0-rc.59-x86_64.flatpak
 ```
 
 Το GNOME 51 εγκαθίσταται χωριστά αν απαιτείται. Η απομόνωση μπορεί να περιορίσει τους τοπικούς βοηθούς και τους κοινόχρηστους φακέλους. Αν λάβατε αρχείο TAR, αποσυμπιέστε το πρώτα.
@@ -90,9 +90,9 @@ cargo test --locked
 Αποθηκεύστε το πακέτο και το αντίστοιχο αρχείο .sigstore.json στον ίδιο φάκελο. Πριν το ανοίξετε, εκτελέστε το Cosign 3 με το ακριβές όνομα του πακέτου. Συνεχίστε μόνο αν εμφανιστεί `Verified OK`.
 
 ```sh
-file='Helion-Slides-1.0.0-rc.58-x86_64.AppImage'
+file='Helion-Slides-1.0.0-rc.59-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
-  --certificate-identity 'https://github.com/exo273/helion-slides/.github/workflows/sign.yml@refs/heads/main' \
+  --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 

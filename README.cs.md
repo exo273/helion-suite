@@ -4,7 +4,7 @@
 
 # Helion Suite
 
-**[Stáhnout · 1.0.0-rc.58](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novinky](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Stáhnout · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novinky](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 Pište dokumenty, analyzujte data, vytvářejte prezentace a dělejte si poznámky. Čtyři domorodé aplikace, které fungují offline.
 
@@ -16,10 +16,10 @@ Pište dokumenty, analyzujte data, vytvářejte prezentace a dělejte si poznám
 
 | Helion | Kompatibilita | RC | Upravitelný příklad |
 | --- | --- | --- | --- |
-| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs/README.cs.md) | DOCX · PDF | 1.0.0-rc.58 | [DOCX](examples/cs/report.docx) |
-| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets/README.cs.md) | XLSX · CSV | 1.0.0-rc.58 | [XLSX](examples/cs/sales.xlsx) |
-| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides/README.cs.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.58 | [MSLIDE](examples/cs/deck.mslide) |
-| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes/README.cs.md) | Markdown · PDF | 1.0.0-rc.58 | [MD](examples/cs/notes.md) |
+| <img src="assets/icons/docs.svg" width="22" alt=""> [Helion Docs](apps/docs/README.cs.md) | DOCX · PDF | 1.0.0-rc.59 | [DOCX](examples/cs/report.docx) |
+| <img src="assets/icons/sheets.svg" width="22" alt=""> [Helion Sheets](apps/sheets/README.cs.md) | XLSX · CSV | 1.0.0-rc.59 | [XLSX](examples/cs/sales.xlsx) |
+| <img src="assets/icons/slides.svg" width="22" alt=""> [Helion Slides](apps/slides/README.cs.md) | MSLIDE · PPTX · ODP | 1.0.0-rc.59 | [MSLIDE](examples/cs/deck.mslide) |
+| <img src="assets/icons/notes.svg" width="22" alt=""> [Helion Notes](apps/notes/README.cs.md) | Markdown · PDF | 1.0.0-rc.59 | [MD](examples/cs/notes.md) |
 
 ### Docs · Dokumenty
 
@@ -79,7 +79,7 @@ Kandidát na vydání. Pracujte s kopiemi souborů.
 **Flatpak** · Helion Docs · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.58-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.59-x86_64.flatpak
 ```
 
 GNOME 51 se v případě potřeby nainstaluje samostatně. Izolace může omezit místní agenty a sdílené složky. Pokud máte archiv TAR, nejprve jej rozbalte.
@@ -123,7 +123,7 @@ Jak Helion pracuje s vašimi soubory? Začněte ukázkami. Při nesrovnalostech 
 Stáhněte balíček a jeho soubor .sigstore.json do stejné složky. Před otevřením spusťte Cosign 3 s přesným názvem balíčku. Pokračujte pouze po zobrazení zprávy `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.58-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.59-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

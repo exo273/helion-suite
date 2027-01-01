@@ -1,10 +1,10 @@
 <div align="center">
   <img src="helion-slides.svg" width="80" alt="">
   <h1>Helion Slides</h1>
-  <p><strong>Presentazioni · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.58 · Rust · GTK 4 · libadwaita</p>
+  <p><strong>Presentazioni · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.59 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Scarica · 1.0.0-rc.58](https://github.com/exo273/helion-slides/releases/tag/v1.0.0-rc.58)** · [Changelog](CHANGELOG.md) · [Novità](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · MSLIDE · PPTX · ODP
+**[Scarica · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Novità](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · MSLIDE · PPTX · ODP
 
 <p align="center"><a href="README.es.md">Español</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <strong>Italiano</strong> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
@@ -55,7 +55,7 @@ Versione candidata. Lavora su copie dei tuoi file.
 **Flatpak** · Helion Slides · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Slides-1.0.0-rc.58-x86_64.flatpak
+flatpak install --user ./Helion-Slides-1.0.0-rc.59-x86_64.flatpak
 ```
 
 GNOME 51 viene installato a parte se necessario. L’isolamento può limitare agenti locali e cartelle condivise. Se hai ricevuto un archivio TAR, estrailo prima di procedere.
@@ -90,9 +90,9 @@ Come si comporta Helion con i tuoi file? Inizia dagli esempi. Se noti differenze
 Scarica il pacchetto e il relativo file .sigstore.json nella stessa cartella. Prima di aprirlo, usa Cosign 3 con il nome esatto del pacchetto. Procedi solo se compare `Verified OK`.
 
 ```sh
-file='Helion-Slides-1.0.0-rc.58-x86_64.AppImage'
+file='Helion-Slides-1.0.0-rc.59-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
-  --certificate-identity 'https://github.com/exo273/helion-slides/.github/workflows/sign.yml@refs/heads/main' \
+  --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
 ```
 
