@@ -1,6 +1,6 @@
 # AppImage y Flatpak de Helion
 
-Los cuatro productos se empaquetan por separado. Se esperan repositorios hermanos llamados HelionDocs, HelionNotes, HelionSheets y HelionSlides. Para usar otra ubicación, asigna HELION_SRC a la raíz de la aplicación.
+Los cuatro productos se empaquetan por separado. Los proyectos están en `apps/{docs,notes,sheets,slides}` y comparten `core/` y el archivo `Cargo.lock` de la raíz. Ejecuta los comandos desde la raíz de helion-suite. Para usar otra ubicación, asigna HELION_SRC a la raíz de la aplicación.
 
 ## Compilación nativa recomendada
 

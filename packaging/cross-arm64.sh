@@ -7,7 +7,7 @@ source "$(dirname "$0")/zsync.sh"
 command -v zsyncmake >/dev/null
 info=$(helion_update_info "$app" aarch64)
 name=helion-${app,,}
-src=$(realpath "${HELION_SRC:-$(dirname "$0")/../../Helion$app}")
+src=$(realpath "${HELION_SRC:-$(dirname "$0")/../apps/${app,,}}")
 binary=$(realpath "${BIN_DIR:?Set BIN_DIR}/$name")
 out=$(realpath -m "${OUTPATH:-$PWD/dist}")
 mkdir -p "$out"

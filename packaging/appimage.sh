@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Native build: run on each target CPU, from a checkout with sibling app repos.
+# Native build: run on each target CPU, from the suite checkout.
 set -euo pipefail
 app=${1:?Expected Docs, Slides, Sheets or Notes}
 case "$app" in Docs|Slides|Sheets|Notes) ;; *) exit 2;; esac
 arch=$(uname -m)
 case "$arch" in x86_64|aarch64) ;; *) exit 2;; esac
-src=$(realpath "${HELION_SRC:-$(dirname "$0")/../../Helion$app}")
+src=$(realpath "${HELION_SRC:-$(dirname "$0")/../apps/${app,,}}")
 name=helion-${app,,}
 id=io.github.exo273.Helion$app
 dest=$(realpath -m "${OUTPATH:-$PWD/dist}")
 if [[ -z ${BIN_DIR:-} ]]; then
   (cd "$src" && cargo build --release --locked)
-  BIN_DIR=${CARGO_TARGET_DIR:-$src/target}/release
+  BIN_DIR=$(cd "$src" && cargo metadata --format-version 1 --locked --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')/release
 fi
 binary=$(realpath "$BIN_DIR/$name")
 version=$("$binary" --version | awk '{print $3}')

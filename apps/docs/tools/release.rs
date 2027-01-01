@@ -94,7 +94,7 @@ fn main() {
     );
     let target = env::var_os("CARGO_TARGET_DIR")
         .map(PathBuf::from)
-        .unwrap_or_else(|| "target".into());
+        .unwrap_or_else(|| "../../target".into());
     let native = root.join("HelionDocs");
     fs::create_dir(&native).unwrap();
     fs::copy(

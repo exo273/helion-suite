@@ -15,13 +15,13 @@ if [[ $arch != "$host" ]]; then
   mounts=("--bind-mount=/app/qemu-aarch64=$qemu")
   runner=(/app/qemu-aarch64)
 fi
-src=$(realpath "${HELION_SRC:-$(dirname "$0")/../../Helion$app}")
+src=$(realpath "${HELION_SRC:-$(dirname "$0")/../apps/${app,,}}")
 name=helion-${app,,}
 id=io.github.exo273.Helion$app
 dest=$(realpath -m "${OUTPATH:-$PWD/dist}")
 if [[ -z ${BIN_DIR:-} ]]; then
   (cd "$src" && cargo build --release --locked)
-  BIN_DIR=${CARGO_TARGET_DIR:-$src/target}/release
+  BIN_DIR=$(cd "$src" && cargo metadata --format-version 1 --locked --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')/release
 fi
 binary=$(realpath "$BIN_DIR/$name")
 
