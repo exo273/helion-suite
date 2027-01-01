@@ -1,5 +1,10 @@
 # Changelog
 
+## Helion CLI 0.8.0 · local builds
+
+* Inspect existing Docs and Slides files, locate text and replace matches. Edit paragraph ranges, table cells, slide order, speaker notes and objects.
+* Fill placeholders from JSON in plans or existing files. Export draft 2020-12 schemas directly from Rust types. See the [agent examples](docs/CLI.md#variables-and-schemas-for-agents).
+
 ## Helion CLI 0.7.0 · local builds
 
 * Create or extend Docs and Slides files with JSON plans from a file or stdin. Preview exports in memory and receive structured summaries.

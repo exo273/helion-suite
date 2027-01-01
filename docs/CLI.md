@@ -1,4 +1,4 @@
-# Helion CLI 0.7
+# Helion CLI 0.8
 
 Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
 
@@ -33,7 +33,7 @@ Batch mode creates the destination directory if needed and defaults to the worki
 
 ## JSON authoring for Docs and Slides
 
-Run these examples from the suite directory with the 0.7 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
+Run these examples from the suite directory with the 0.8 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
 
 ```sh
 helion docs create report.docx docs/report-plan.json --json
@@ -74,9 +74,64 @@ Slides exports PPTX, ODP, MSLIDE and PDF. Use MSLIDE to retain Helion-specific m
 * `shape` takes a preset `kind` such as rect, roundRect, ellipse, triangle or arrow, a `fill` and optional `border` and `angle`. `table` takes `rows` and optional `size`. For `chart`, specify `kind` (column, bar, plot or pie) and `rows` containing a category followed by numeric series, without a header. Pie charts take one series. Both grids support up to 80 rows and 32 columns.
 * Shapes and charts accept a `surface` object with `material` (Flat, Matte, Glass, Frosted, Metal, Pearl or Gloss), `depth`, `light`, `roughness`, `transparency`, `rounding` (0–100), `angle`, `shade` and `ring` for doughnut charts.
 
+### Editing existing files and using templates
+
+Use `inspect` to obtain the current one-based paragraph, slide and object numbers. `find` and `inspect` return JSON without saving. Matches use zero-based Unicode character offsets with an exclusive end. An emoji can contain several Unicode characters. `replace` replaces all literal matches, ignoring case by default. Preview with `--dry-run` and inspect `summary.results` before saving. A zero match count is a successful search.
+
+```sh
+helion docs inspect report.docx
+helion docs find report.docx March
+helion docs replace report.docx March April -o april.docx --json
+helion docs batch report.docx - -o revised.docx --json <<'JSON'
+[
+  {"op":"edit","paragraph":1,"start":0,"end":9,"text":"Monthly","style":{"bold":true}},
+  {"op":"set-cell","paragraph":4,"column":2,"text":"12500"},
+  {"op":"replace","paragraph":2,"query":"sales","with":"Revenue","whole_word":true},
+  {"op":"insert-paragraph","before":2,"text":"For internal review"},
+  {"op":"inspect"}
+]
+JSON
+helion slides batch results.pptx - -o updated.pptx --json <<'JSON'
+[
+  {"op":"duplicate-slide","index":2},
+  {"op":"move-slide","index":3,"to":1},
+  {"op":"edit-object","index":1,"text":"Forecast"},
+  {"op":"edit-object","index":2,"rows":[["Apr",18000],["May",19200]]},
+  {"op":"update-slide","index":1,"notes":"Discuss the assumptions."},
+  {"op":"find","query":"Forecast","notes":false}
+]
+JSON
+```
+
+Operations run in order. Positions reflect all earlier changes. Use `case_sensitive` on `find` or `replace` for exact case. Both commands accept a single-line query. Read-only operations inside a batch still follow normal copy rules unless you use `--dry-run`.
+
+* Docs searches body paragraphs and table cells. Optional `paragraph` and `whole_word` narrow matches. Each table row counts as one paragraph. Use `set-cell` for individual columns. `edit` without offsets targets a full paragraph. Supply only `style` to keep the text or use equal offsets to insert text. Replacement inherits the first character's formatting. Text edits cannot cross fields, image anchors or cell separators. Use `delete-paragraph` with `paragraph` for ordinary paragraphs.
+* Slides searches editable text, shapes, tables and notes. Restrict by `slide` or exclude notes with `notes:false`. A null object number identifies notes. Insert a slide with `slide` and optional `at`. Duplicate, move and update select the affected slide. `delete-slide` selects the following slide or the last remaining one. Use `select` before `edit-object` or `delete-object`. Objects support new bounds, text, fill, color, size or replacement rows for tables and charts. Locked objects and deletion of the last slide are protected.
+
+### Variables and schemas for agents
+
+```sh
+printf '%s\n' '{"customer":"Ana & José","size":22}' > values.json
+helion docs create letter.docx - --vars values.json <<'JSON'
+[{"op":"heading","text":"Hello {{customer}}","style":{"size":"{{size}}"}}]
+JSON
+helion slides create template.pptx - <<'JSON'
+[{"op":"slide","title":"Hello {{customer}}","notes":"Welcome {{customer}}"}]
+JSON
+helion slides render template.pptx values.json -o personalized.pptx --json
+helion docs schema > docs.schema.json
+helion slides schema > slides.schema.json
+```
+
+Use `--vars` with `create` or `batch` for JSON plans. A standalone placeholder keeps its JSON type, including arrays of rows. Inside a longer string use text, numbers or booleans. Keys and operation names are fixed. Either the plan or variables may come from stdin. Without `--vars`, markers stay literal.
+
+Use `render` for existing files or `{"op":"render","variables":{"customer":"Ana"}}` inside a batch. Native markers support single-line scalar values in Docs body text and table cells, and Slides text, shapes, tables and speaker notes. Headers, footers and chart data are outside this scope. Expansion runs once. Missing variables in supported text fail before publishing.
+
+The generated [Docs schema](docs.schema.json) and [Slides schema](slides.schema.json) describe expanded plans using JSON Schema draft 2020-12. Validate structure first, then use `--dry-run` against the target file to check real indexes, ranges, layout and export constraints.
+
 ## Sheets cells and formulas
 
-Use the 0.7 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
+Use the 0.8 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
 
 ```sh
 helion sheets get budget.xlsx A1:C8 --index 1
