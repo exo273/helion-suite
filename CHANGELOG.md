@@ -1,5 +1,11 @@
 # Changelog
 
+## Helion CLI 0.7.0 · local builds
+
+* Create or extend Docs and Slides files with JSON plans from a file or stdin. Preview exports in memory and receive structured summaries.
+* Build paginated reports with styled text, lists, tables, charts, images and headers.
+* Compose slides with notes, shapes, editable chart data, tables and material effects. See the [CLI guide](docs/CLI.md) for runnable examples.
+
 ## Helion CLI 0.6.0 · local builds
 
 * Create XLSX and ODS workbooks, list worksheets, add, rename, duplicate and delete sheets.

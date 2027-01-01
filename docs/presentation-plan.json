@@ -1,0 +1,10 @@
+[
+  {"op":"deck","size":[1280,720],"footer":"NORTH  /  FINANCE","numbers":true},
+  {"op":"slide","background":"#123858","notes":"Introduce the quarterly review."},
+  {"op":"shape","kind":"roundRect","bounds":[80,195,96,12],"fill":"#6CE3BE"},
+  {"op":"text","bounds":[80,240,1120,120],"text":"Quarterly results","bold":true,"size":76,"color":"#FFFFFF"},
+  {"op":"text","bounds":[80,380,1040,96],"text":"January to March   /   Revenue up 25%","color":"#BEE8EE","size":36},
+  {"op":"slide","title":"Monthly revenue","background":"#F7F9FD","notes":"Compare March with January.","transition":1},
+  {"op":"chart","kind":"column","bounds":[64,180,620,390],"rows":[["Jan",12000],["Feb",13500],["Mar",15000]],"surface":{"material":"Frosted","depth":42,"shade":true}},
+  {"op":"table","bounds":[720,200,480,300],"rows":[["Month","Revenue"],["January",12000],["February",13500],["March",15000]]}
+]

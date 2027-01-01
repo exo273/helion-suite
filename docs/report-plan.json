@@ -1,0 +1,10 @@
+[
+  {"op":"page","paper":"A4","margins_mm":[22,22,22,22],"header":"NORTH  /  FINANCE","footer":"Quarterly review","numbers":true},
+  {"op":"heading","text":"Quarterly results","style":{"color":"#16436C","size":28}},
+  {"op":"paragraph","text":"Sales grew by ","runs":[{"text":"25%","style":{"bold":true,"color":"#087965"}},{"text":" from January to March."}]},
+  {"op":"table","header":true,"fill":"#DCECFB","rows":[["Month","Revenue"],["January",12000],["February",13500],["March",15000]]},
+  {"op":"chart","kind":"column","values":[12000,13500,15000],"material":"Frosted","depth":45,"width_mm":110,"alt":"Monthly revenue from January to March"},
+  {"op":"page-break"},
+  {"op":"heading","level":2,"text":"Next steps"},
+  {"op":"list","numbered":true,"items":["Check the April forecast.","Review staffing with operations."]}
+]

@@ -1,4 +1,4 @@
-# Helion CLI 0.6
+# Helion CLI 0.7
 
 Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
 
@@ -31,9 +31,52 @@ helion --cat report.docx
 
 Batch mode creates the destination directory if needed and defaults to the working directory. It prints generated paths to stdout. Input files are processed sequentially. Duplicate destination names are rejected before conversion. If an individual file fails, the others are still attempted. Successfully written files remain on disk and the batch returns a nonzero exit code.
 
+## JSON authoring for Docs and Slides
+
+Run these examples from the suite directory with the 0.7 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
+
+```sh
+helion docs create report.docx docs/report-plan.json --json
+helion docs create report.pdf docs/report-plan.json
+helion slides create results.pptx docs/presentation-plan.json --json
+helion slides create results.mslide docs/presentation-plan.json
+helion docs batch report.docx - -o review.odt <<'JSON'
+[{"op":"heading","text":"Review"},{"op":"paragraph","text":"Ready for approval."}]
+JSON
+helion slides batch results.pptx - --dry-run --json <<'JSON'
+[
+  {"op":"select","index":2},
+  {"op":"text","text":"Reviewed","bounds":[90,610,380,48],"size":24},
+  {"op":"slide","title":"Questions","notes":"Open the discussion."}
+]
+JSON
+```
+
+Plans are nonempty UTF-8 JSON arrays of operations, up to 32 MiB including images. Pass a file or `-` for stdin. `create` starts empty. `batch` reads an existing editable document and writes a new copy with an `.edited` suffix or a destination supplied with `-o`. Existing files are protected. Use `--dry-run` without `-o` to build the complete output in memory. Use `--json` for status, output path, byte count and content summary. Exit codes are 0 for success, 1 for plan, file or export errors and 2 for invalid CLI syntax.
+
+### Docs operations
+
+Docs appends content in order. Output formats are DOCX, ODT, PDF and plain TXT. Tables use rectangular arrays with up to 10,000 rows and 32 columns. Each text block occupies one paragraph. Use separate blocks for separate lines.
+
+* `page` configures the initial section. Set `paper` (A4, A3, A5, B5, Carta, Letter, Legal, Oficio, Tabloide or Ejecutivo), `landscape`, `margins_mm` (left, top, right, bottom), `header`, `footer` and `numbers`.
+* `heading` takes `text` and an optional `level` from 1 to 3. `paragraph` accepts `text` followed by optional `runs` with their own text and style. Both support `align` (left, center, right, justify).
+* `list` takes an array of strings in `items`. Set `numbered` for ordered lists. `table` takes `rows`, optional repeating `header` and a first-row `fill`. Put `page-break` between blocks to start another page.
+* Text styles use a nested `style` object with optional `font`, `size` in points, `color`, `highlight`, `bold`, `italic`, `strike`, `underline` and HTTP(S) `link`. Use #RRGGBB colors throughout.
+* `image` takes raw `base64` image data, optional `alt` and a maximum `width_mm`. `chart` takes `kind` (column, bar, plot, pie or ring), 2–30 nonnegative numbers in `values` with positive sum, and optional `width_mm`, `alt`, `color`, `material` and `depth` (0–100). Docs renders charts as embedded illustrations for portability.
+
+### Slides operations
+
+Slides exports PPTX, ODP, MSLIDE and PDF. Use MSLIDE to retain Helion-specific materials. Other editors may render styles and 3D effects differently.
+
+* `deck` sets `size` ([width, height], default 1280 × 720), `palette` (paper, ink, accent, gold), `font`, `footer` and `numbers`.
+* `slide` appends a slide and selects it. Options include `background`, `title`, `subtitle`, `notes`, `transition` (0–3) and `duration` (0–60 seconds). Use `select` with a one-based `index` to add objects to an existing slide.
+* All objects require `bounds` in slide coordinates [x, y, width, height]. Objects stack in plan order. `text` takes `text` and optional `font`, `size`, `color`, `align` (left, center, right), `bold`, `italic`, `underline` and `bullets`. `image` takes `base64` and optional `alt`.
+* `shape` takes a preset `kind` such as rect, roundRect, ellipse, triangle or arrow, a `fill` and optional `border` and `angle`. `table` takes `rows` and optional `size`. For `chart`, specify `kind` (column, bar, plot or pie) and `rows` containing a category followed by numeric series, without a header. Pie charts take one series. Both grids support up to 80 rows and 32 columns.
+* Shapes and charts accept a `surface` object with `material` (Flat, Matte, Glass, Frosted, Metal, Pearl or Gloss), `depth`, `light`, `roughness`, `transparency`, `rounding` (0–100), `angle`, `shade` and `ring` for doughnut charts.
+
 ## Sheets cells and formulas
 
-Use the 0.6 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
+Use the 0.7 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
 
 ```sh
 helion sheets get budget.xlsx A1:C8 --index 1
