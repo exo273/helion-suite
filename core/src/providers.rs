@@ -70,7 +70,7 @@ impl Provider {
     }
     pub fn hint(self) -> &'static str {
         match self {
-            Self::Gemini => "Gemini CLI usa su sesión local y sus propias herramientas.",
+            Self::Gemini => tr("Gemini CLI usa su sesión local y sus propias herramientas."),
             Self::Codex => {
                 tr("Codex usa su sesión local. El historial de Helion se borra al cerrar.")
             }
@@ -183,7 +183,7 @@ impl Api {
                 402 | 429 => return Err(tr("Revisa el saldo y los límites de la API.").into()),
                 n => {
                     return Err(format!(
-                        "HTTP {n}. Revisa la URL, el modelo y el soporte de herramientas."
+                        "HTTP {n}. {}", tr("Revisa la URL, el modelo y el soporte de herramientas.")
                     ));
                 }
             }
@@ -281,7 +281,7 @@ pub fn command(
     launcher.set_cwd(dir);
     if provider == Provider::Gemini {
         let bin = glib::find_program_in_path("gemini")
-            .ok_or("Instala Gemini CLI y configura su sesión.")?;
+            .ok_or(tr("Instala Gemini CLI y configura su sesión."))?;
         return launcher
             .spawn(&[
                 bin.as_os_str(),

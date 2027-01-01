@@ -48,7 +48,7 @@ fn column() -> Column {
 }
 fn label(s: &str) -> Label {
     Label::builder()
-        .label(s)
+        .label(tr(s))
         .wrap(true)
         .xalign(0.)
         .max_width_chars(30)
@@ -78,7 +78,7 @@ fn text(view: &TextView) -> String {
     b.text(&b.start_iter(), &b.end_iter(), true).to_string()
 }
 fn action(row: &Column, s: &str, p: &Rc<Panel>, f: impl Fn(&Rc<Panel>) + 'static) {
-    let button = Button::with_label(s);
+    let button = Button::with_label(tr(s));
     let weak = Rc::downgrade(p);
     button.connect_clicked(move |_| {
         if let Some(p) = weak.upgrade() {
@@ -151,9 +151,9 @@ impl Panel {
         self.key.set_visible(p.api());
         self.model.set_visible(p.api());
         self.send.set_label(if p.desktop().is_some() {
-            "Copiar y abrir"
+            tr("Copiar y abrir")
         } else {
-            "Enviar"
+            tr("Enviar")
         });
         self.info.set_text(p.hint());
     }
@@ -184,12 +184,12 @@ impl Panel {
         );
         if let Some(id) = provider.desktop() {
             let app =
-                gio::DesktopAppInfo::new(id).ok_or("Aplicación de escritorio no instalada")?;
+                gio::DesktopAppInfo::new(id).ok_or(tr("Aplicación de escritorio no instalada"))?;
             self.question.clipboard().set_text(&prompt);
             app.launch(&[], gio::AppLaunchContext::NONE)
                 .map_err(|e| e.to_string())?;
             self.info
-                .set_text("Mensaje copiado. Pégalo en la aplicación con Ctrl+V.");
+                .set_text(tr("Mensaje copiado. Pégalo en la aplicación con Ctrl+V."));
             return Ok(());
         }
         let api = if provider.api() {
@@ -208,7 +208,7 @@ impl Panel {
         self.agent.set_sensitive(false);
         self.address.set_sensitive(false);
         self.model.set_sensitive(false);
-        self.info.set_text("Consultando…");
+        self.info.set_text(tr("Consultando…"));
         glib::spawn_future_local(async move {
             let result = if let Some(api) = api {
                 let session = soup::Session::new();
@@ -221,7 +221,7 @@ impl Panel {
                         Ok((Some(v), _)) if proc.is_successful() && !v.trim().is_empty() => {
                             Ok(v.to_string())
                         }
-                        _ => Err("No hubo respuesta. Comprueba la sesión del agente.".into()),
+                        _ => Err(tr("No hubo respuesta. Comprueba la sesión del agente.").into()),
                     },
                 }
             };
@@ -235,7 +235,7 @@ impl Panel {
                 return;
             }
             match result {
-                Err(e) => p.info.set_text(&e),
+                Err(e) => p.info.set_text(tr(&e)),
                 Ok(answer) => {
                     p.info.set_text(provider.hint());
                     if p.question.text() == q {
@@ -244,7 +244,7 @@ impl Panel {
                     let log = p.log.buffer();
                     log.insert(
                         &mut log.end_iter(),
-                        &format!("Tú\n{q}\n\n{}\n{answer}\n\n", provider.name()),
+                        &format!("{}\n{q}\n\n{}\n{answer}\n\n", tr("Tú"), provider.name()),
                     );
                     p.log.scroll_to_iter(&mut log.end_iter(), 0., false, 0., 1.);
                 }
@@ -259,13 +259,13 @@ impl Panel {
         }
         let Some(path) = (self.doc.path)() else {
             self.status
-                .set_text("Guarda el archivo en formato nativo primero.");
+                .set_text(tr("Guarda el archivo en formato nativo primero."));
             return;
         };
         let location = self.location.text().trim().to_owned();
         if cloud::folder(&location).is_err() {
             self.status
-                .set_text("Elige una carpeta local o introduce una dirección WebDAV HTTPS.");
+                .set_text(tr("Elige una carpeta local o introduce una dirección WebDAV HTTPS."));
             return;
         }
         let review = if force { self.incoming.take() } else { None };
@@ -276,7 +276,7 @@ impl Panel {
         self.busy.set(true);
         self.automatic.set_sensitive(false);
         self.location.set_sensitive(false);
-        self.status.set_text("Sincronizando…");
+        self.status.set_text(tr("Sincronizando…"));
         self.actions.set_visible(false);
         let weak = Rc::downgrade(self);
         let generation = self.generation.get();
@@ -303,13 +303,13 @@ impl Panel {
                 Ok(cloud::Outcome::Done(msg)) => {
                     p.incoming.take();
                     if manual && let Err(e) = cloud::prefer(&location) {
-                        p.status.set_text(&e)
+                        p.status.set_text(tr(&e))
                     } else {
-                        p.status.set_text(msg)
+                        p.status.set_text(tr(msg))
                     }
                 }
                 Ok(cloud::Outcome::Review(remote)) => {
-                    p.status.set_text("Hay otra versión en Nextcloud. Guardamos una copia para comparar. El archivo abierto sigue intacto.");
+                    p.status.set_text(tr("Hay otra versión en Nextcloud. Guardamos una copia para comparar. El archivo abierto sigue intacto."));
                     p.incoming.replace(Some(remote));
                     p.actions.set_visible(true);
                     if let Some(win) = p.window.upgrade()
@@ -318,7 +318,7 @@ impl Panel {
                         logo.add_css_class("suggested-action");
                     }
                 }
-                Err(e) => p.status.set_text(&e),
+                Err(e) => p.status.set_text(tr(&e)),
             }
         });
     }
@@ -329,7 +329,7 @@ impl Panel {
     }
     fn handle(&self, m: &str, args: &serde_json::Value) -> Res<serde_json::Value> {
         if !self.allowed() {
-            return Err("Documento no compartido".into());
+            return Err(tr("Documento no compartido").into());
         }
         match m {
             "title" => Ok(json!(
@@ -352,16 +352,16 @@ impl Panel {
                     .filter(|v| {
                         !v.trim().is_empty() && v.chars().count() <= 16000 && !v.contains('\0')
                     })
-                    .ok_or("Texto no válido")?;
+                    .ok_or(tr("Texto no válido"))?;
                 if self.proposal.buffer().char_count() > 0 {
-                    return Err("Ya hay una propuesta pendiente".into());
+                    return Err(tr("Ya hay una propuesta pendiente").into());
                 }
                 self.proposal.buffer().set_text(s);
 
                 self.toggle.set_active(true);
                 Ok(json!({"pending":true}))
             }
-            _ => Err("Operación no permitida".into()),
+            _ => Err(tr("Operación no permitida").into()),
         }
     }
 }
@@ -495,29 +495,29 @@ pub fn attach(
         sync_page: column(),
         access_page: column(),
         preferred: Default::default(),
-        shared: CheckButton::with_label("Compartir texto por MCP"),
-        suggestions: CheckButton::with_label("Permitir propuestas"),
-        include: CheckButton::with_label("Incluir texto del archivo"),
+        shared: CheckButton::with_label(tr("Compartir texto por MCP")),
+        suggestions: CheckButton::with_label(tr("Permitir propuestas")),
+        include: CheckButton::with_label(tr("Incluir texto del archivo")),
         proposal: editor(true),
         log: editor(false),
         question: Entry::builder()
-            .placeholder_text("Escribe una pregunta…")
+            .placeholder_text(tr("Escribe una pregunta…"))
             .build(),
         agent: gtk::DropDown::from_strings(&providers::NAMES),
         address: Entry::builder()
-            .placeholder_text("URL del servidor")
+            .placeholder_text(tr("URL del servidor"))
             .build(),
         key: gtk::PasswordEntry::builder()
-            .placeholder_text("Clave para esta sesión")
+            .placeholder_text(tr("Clave para esta sesión"))
             .show_peek_icon(true)
             .build(),
-        model: Entry::builder().placeholder_text("Modelo").build(),
-        send: Button::with_label("Enviar"),
+        model: Entry::builder().placeholder_text(tr("Modelo")).build(),
+        send: Button::with_label(tr("Enviar")),
         info: label(""),
         location: Entry::builder()
-            .placeholder_text("Carpeta o WebDAV HTTPS")
+            .placeholder_text(tr("Carpeta o WebDAV HTTPS"))
             .build(),
-        automatic: CheckButton::with_label("Sincronización automática"),
+        automatic: CheckButton::with_label(tr("Sincronización automática")),
         status: label(""),
         actions: column(),
         incoming: Default::default(),
@@ -561,7 +561,7 @@ pub fn attach(
         p.info.set_text(
             &save()
                 .err()
-                .unwrap_or_else(|| "Preferencia guardada sin claves.".into()),
+                .unwrap_or_else(|| tr("Preferencia guardada sin claves.").into()),
         );
     });
     chat.append(&p.info);
@@ -572,7 +572,7 @@ pub fn attach(
     privacy.add_css_class("caption");
     chat.append(&privacy);
     p.include.set_tooltip_text(Some(
-        "Hasta 32 000 caracteres. El historial del chat se incluye en las siguientes consultas.",
+        tr("Hasta 32 000 caracteres. El historial del chat se incluye en las siguientes consultas."),
     ));
     chat.append(&p.question);
     chat.append(&p.send);
@@ -603,7 +603,7 @@ pub fn attach(
         if let Some(p) = w.upgrade()
             && let Err(e) = p.send()
         {
-            p.info.set_text(&e)
+            p.info.set_text(tr(&e))
         }
     });
     let w = Rc::downgrade(&p);
@@ -644,7 +644,7 @@ pub fn attach(
             && cloud::settings(&path).1
             && let Err(e) = cloud::pause(&path)
         {
-            p.status.set_text(&e)
+            p.status.set_text(tr(&e))
         }
     });
     let w = Rc::downgrade(&p);
@@ -670,7 +670,7 @@ pub fn attach(
             if path.exists() {
                 open(p, &path)
             } else {
-                p.status.set_text("Aún no hay versiones anteriores.")
+                p.status.set_text(tr("Aún no hay versiones anteriores."))
             }
         }
     });
@@ -716,7 +716,7 @@ pub fn attach(
         win,
         Box::new(move |m, args| {
             w.upgrade()
-                .ok_or("Ventana cerrada".to_owned())?
+                .ok_or(tr("Ventana cerrada").to_owned())?
                 .handle(m, args)
         }),
     ) {

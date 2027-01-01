@@ -23,8 +23,8 @@ fn dispatch(method: &str, args: &Value) -> Res<Value> {
                     .collect(),
             ));
         }
-        let id = args["id"].as_str().ok_or("Falta el identificador")?;
-        all.get(id).ok_or("Documento cerrado o sin permiso")?(method, args)
+        let id = args["id"].as_str().ok_or(tr("Falta el identificador"))?;
+        all.get(id).ok_or(tr("Documento cerrado o sin permiso"))?(method, args)
     })
 }
 pub(crate) fn register(win: &gtk::ApplicationWindow, handler: Handler) -> Res<()> {
@@ -32,7 +32,7 @@ pub(crate) fn register(win: &gtk::ApplicationWindow, handler: Handler) -> Res<()
         let connection = win
             .application()
             .and_then(|a| a.dbus_connection())
-            .ok_or("D-Bus no disponible")?;
+            .ok_or(tr("D-Bus no disponible"))?;
         let node=gio::DBusNodeInfo::for_xml(r#"<node><interface name="io.github.exo273.HelionCore"><method name="Call"><arg type="s" direction="in"/><arg type="s" direction="in"/><arg type="s" direction="out"/></method></interface></node>"#).map_err(|e|e.to_string())?;
         connection
             .register_object(OBJECT, &node.lookup_interface(INTERFACE).unwrap())
@@ -40,7 +40,7 @@ pub(crate) fn register(win: &gtk::ApplicationWindow, handler: Handler) -> Res<()
                 let res = params
                     .get::<(String, String)>()
                     .and_then(|(m, a)| serde_json::from_str(&a).ok().map(|v| dispatch(&m, &v)))
-                    .unwrap_or_else(|| Err("Solicitud inválida".into()));
+                    .unwrap_or_else(|| Err(tr("Solicitud inválida").into()));
                 inv.return_value(Some(&(serde_json::to_string(&res).unwrap(),).to_variant()))
             })
             .build()
@@ -80,7 +80,7 @@ fn definitions(app: &str) -> Value {
             properties["text"] = json!({"type":"string","maxLength":16000});
             required.push("text");
         }
-        tools.push(json!({"name":format!("helion_{app}_{verb}"),"description":description,"inputSchema":{"type":"object","properties":properties,"required":required,"additionalProperties":false},"annotations":{"readOnlyHint":verb!="suggest"}}));
+        tools.push(json!({"name":format!("helion_{app}_{verb}"),"description":tr(description),"inputSchema":{"type":"object","properties":properties,"required":required,"additionalProperties":false},"annotations":{"readOnlyHint":verb!="suggest"}}));
     }
     json!({"tools": tools})
 }
@@ -91,7 +91,7 @@ pub fn desktop(app: &str, bus: &str, version: &str) {
             let verb = tool
                 .strip_prefix(&format!("helion_{app}_"))
                 .filter(|s| matches!(*s, "list" | "read" | "suggest"))
-                .ok_or("Herramienta desconocida")?;
+                .ok_or(tr("Herramienta desconocida"))?;
             let conn = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE)
                 .map_err(|e| e.to_string())?;
             let v = conn
@@ -107,9 +107,9 @@ pub fn desktop(app: &str, bus: &str, version: &str) {
                     gio::Cancellable::NONE,
                 )
                 .map_err(|_| {
-                    format!("Abre Helion {app} y habilita MCP en Inicio → Configuración → MCP.")
+                    format!("{} Helion {app} {}", tr("Abre"), tr("y habilita MCP en Inicio → Configuración → MCP."))
                 })?;
-            let (data,) = v.get::<(String,)>().ok_or("Respuesta no válida")?;
+            let (data,) = v.get::<(String,)>().ok_or(tr("Respuesta no válida"))?;
             serde_json::from_str::<Res<Value>>(&data).map_err(|e| e.to_string())?
         })
     })

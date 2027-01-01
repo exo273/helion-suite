@@ -327,20 +327,20 @@ fn settings(win: &gtk::ApplicationWindow) -> Row {
         let result = prefs.apply(&before.borrow());
         if let Err(e) = result {
             status.set_css_classes(&["error"]);
-            status.set_text(&e);
+            status.set_text(tr(&e));
             return;
         }
         before.replace(prefs);
         if let Err(e) = styles.apply() {
             status.set_css_classes(&["error"]);
-            status.set_text(&e);
+            status.set_text(tr(&e));
             return;
         }
         if let Some(picker) = &icon
             && let Err(e) = picker.apply()
         {
             status.set_css_classes(&["error"]);
-            status.set_text(&e);
+            status.set_text(tr(&e));
             return;
         }
         if let Some((spec, choice, last)) = &language
@@ -348,7 +348,7 @@ fn settings(win: &gtk::ApplicationWindow) -> Row {
         {
             if let Err(e) = (spec.write)(spec.choices[choice.selected() as usize].0) {
                 status.set_css_classes(&["error"]);
-                status.set_text(&e);
+                status.set_text(tr(&e));
                 return;
             }
             last.set(choice.selected());
