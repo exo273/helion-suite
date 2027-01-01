@@ -149,7 +149,7 @@ impl Ui {
         let refresh = Rc::new({
             let find = find.clone();
             let info = info.clone();
-            move || info.set_text(&format!("{} coincidencias", find().len()))
+            move || info.set_text(&format!("{} {}", find().len(), tr("coincidencias")))
         });
         q.connect_changed({
             let r = refresh.clone();
@@ -171,7 +171,7 @@ impl Ui {
             let action = button(self, name, "", move |u| {
                 let hits = find();
                 if hits.is_empty() {
-                    info.set_text("Sin resultados");
+                    info.set_text(tr("Sin resultados"));
                     return;
                 }
                 let selection = u.e.borrow().now.selection();
@@ -184,7 +184,7 @@ impl Ui {
                         .unwrap_or(0);
                     u.go(hits[i].start, false);
                     u.go(hits[i].end, true);
-                    info.set_text(&format!("{} de {}", i + 1, hits.len()));
+                    info.set_text(&format!("{} {} {}", i + 1, tr("de"), hits.len()));
                     return;
                 }
                 let hits = if name == "Reemplazar" {
@@ -194,7 +194,7 @@ impl Ui {
                 };
                 let value = v.text().replace(['\n', '\r'], " ");
                 if hits.len().saturating_mul(value.len()) > 4_000_000 {
-                    info.set_text("El reemplazo es demasiado grande");
+                    info.set_text(tr("El reemplazo es demasiado grande"));
                     return;
                 }
                 u.change(false, |s| replace_hits(s, &hits, &value));
@@ -207,9 +207,9 @@ impl Ui {
                 }
                 refresh();
                 info.set_text(&format!(
-                    "{} reemplazos · {} coincidencias restantes",
-                    hits.len(),
-                    find().len()
+                    "{} {} · {} {}",
+                    hits.len(), tr("reemplazos"),
+                    find().len(), tr("coincidencias restantes")
                 ));
             });
             if name == "Buscar siguiente" {

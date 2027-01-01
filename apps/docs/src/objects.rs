@@ -534,7 +534,7 @@ impl Ui {
             "Derecha · texto a la izquierda",
             "Centrado · arriba y abajo",
         ];
-        let flow = gtk::DropDown::from_strings(&names);
+        let flow = gtk::DropDown::from_strings(&names.map(tr));
         flow.set_selected(old.flow as u32);
         right.append(&Label::new(Some(tr("Anclaje y ajuste al párrafo"))));
         right.append(&picker::diagram(&flow, &names, |i, c| {
@@ -579,11 +579,11 @@ impl Ui {
         let mut cuts: Vec<gtk::SpinButton> = vec![];
         if let Some(src) = &old.source {
             if shapes::lookup(&src.kind).is_none() {
-                right.append(&Label::new(Some(if src.kind == "text" {
+                right.append(&Label::new(Some(tr(if src.kind == "text" {
                     "Texto"
                 } else {
                     "Valores separados por espacios"
-                })));
+                }))));
                 content.set_text(&src.text);
                 right.append(&content);
             }
@@ -713,7 +713,7 @@ impl Ui {
                     draw_image(c, &pic, im.crop, im.w * k, im.h * k);
                 }
             }
-            Err(e) => error.set_text(&e),
+            Err(e) => error.set_text(tr(&e)),
         });
         self.apply(&w, &body, move |u| match edits() {
             Ok(im) => {
@@ -727,7 +727,7 @@ impl Ui {
                 true
             }
             Err(e) => {
-                feedback.set_text(&e);
+                feedback.set_text(tr(&e));
                 false
             }
         })

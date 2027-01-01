@@ -52,7 +52,7 @@ impl Ui {
                     false
                 }
                 "Papel" => {
-                    b.set_label(&format!("{}  ▾", e.now.section().paper.name()));
+                    b.set_label(&format!("{}  ▾", tr(e.now.section().paper.name())));
                     false
                 }
                 "Número de página" => e.now.section().normal.number,
@@ -1018,7 +1018,7 @@ impl Ui {
                 match x.replace(',', ".").parse::<f64>() {
                     Ok(v) if v > 0. && pt(v) < 2000. => stops.push(pt(v)),
                     _ => {
-                        error.set_text("Introduce distancias válidas en milímetros.");
+                        error.set_text(tr("Introduce distancias válidas en milímetros."));
                         return false;
                     }
                 }

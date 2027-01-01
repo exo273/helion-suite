@@ -256,7 +256,7 @@ fn field(b: &Row, name: &str, control: &impl IsA<gtk::Widget>) {
 fn name_entry(value: &str, hint: &str) -> gtk::Entry {
     gtk::Entry::builder()
         .text(value)
-        .placeholder_text(hint)
+        .placeholder_text(tr(hint))
         .max_length(100)
         .build()
 }
@@ -480,7 +480,7 @@ impl Ui {
         let name = name_entry(&def.name, "Nombre del estilo");
         field(&b, "Nombre", &name);
         let mut ids = vec![String::new()];
-        let mut names = vec!["Sin base"];
+        let mut names = vec![tr("Sin base")];
         for (key, s) in &map {
             if s.character == character && valid_parent(&map, &id, key.clone()) {
                 ids.push(key.clone());
@@ -531,7 +531,7 @@ impl Ui {
             ("Subrayado", def.underline),
         ]
         .map(|(title, v)| {
-            let pick = gtk::DropDown::from_strings(&["Heredar", "Sí", "No"]);
+            let pick = gtk::DropDown::from_strings(&["Heredar", "Sí", "No"].map(tr));
             pick.set_selected(match v {
                 None => 0,
                 Some(true) => 1,
@@ -575,7 +575,7 @@ impl Ui {
                     *k != id && v.character == character && v.name.eq_ignore_ascii_case(&title)
                 })
             {
-                status.set_text("Usa un nombre único.");
+                status.set_text(tr("Usa un nombre único."));
                 return false;
             }
             let value = |e: &gtk::Entry, min: f64, max: f64| -> Option<Option<f64>> {
@@ -589,7 +589,7 @@ impl Ui {
             };
             let (Some(size), Some(after)) = (value(&size, 4., 180.), value(&after, 0., 200.))
             else {
-                status.set_text("Tamaño de 4 a 180 pt y espacio de 0 a 200 pt.");
+                status.set_text(tr("Tamaño de 4 a 180 pt y espacio de 0 a 200 pt."));
                 return false;
             };
             let c = ink.text();
@@ -601,7 +601,7 @@ impl Ui {
             {
                 Some(v)
             } else {
-                status.set_text("Elige un color o escribe #RRGGBB.");
+                status.set_text(tr("Elige un color o escribe #RRGGBB."));
                 return false;
             };
             let flag = |pick: &gtk::DropDown| match pick.selected() {

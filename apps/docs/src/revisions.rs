@@ -409,16 +409,16 @@ impl Ui {
                 .trim()
                 .to_string();
             if text.is_empty() {
-                error.set_text("Escribe un texto.");
+                error.set_text(tr("Escribe un texto."));
                 return false;
             }
             if identity {
                 if text.contains('\n') || text.chars().count() > 100 {
-                    error.set_text("Usa una línea de hasta 100 caracteres.");
+                    error.set_text(tr("Usa una línea de hasta 100 caracteres."));
                     return false;
                 }
                 if let Err(e) = files::atomic(&data().join("reviewer"), text.as_bytes()) {
-                    error.set_text(&e);
+                    error.set_text(tr(&e));
                     return false;
                 }
             } else {
@@ -459,7 +459,7 @@ impl Ui {
         let list = list_panel(&b);
         if d.review.comments.is_empty() {
             list.append(&line(
-                "Selecciona texto o coloca el cursor donde quieras comentar.",
+                tr("Selecciona texto o coloca el cursor donde quieras comentar."),
             ))
         }
         for (i, t) in d.review.comments.iter().enumerate() {
@@ -473,7 +473,7 @@ impl Ui {
             let header = close_action(
                 self,
                 &w,
-                &format!("{title}   ·   {}", quote.replace('\n', " ")),
+                &format!("{}   ·   {}", tr(title), quote.replace('\n', " ")),
                 move |u| {
                     u.go(range.start, false);
                     u.go(range.end, true)
@@ -538,7 +538,7 @@ impl Ui {
         b.append(&all);
         let list = list_panel(&b);
         if d.review.changes.is_empty() {
-            list.append(&line("Sin cambios pendientes. Activa Control de cambios para registrar las próximas ediciones."))
+            list.append(&line(tr("Sin cambios pendientes. Activa Control de cambios para registrar las próximas ediciones.")))
         }
         for (i, c) in d.review.changes.iter().enumerate() {
             let r = c.range.clone();
@@ -547,7 +547,7 @@ impl Ui {
             } else {
                 ("Eliminación", c.removed.as_str())
             };
-            let title = line(&format!("{kind}   ·   {}   ·   {}", c.by.author, c.by.date));
+            let title = line(&format!("{}   ·   {}   ·   {}", tr(kind), c.by.author, c.by.date));
             title.add_css_class("heading");
             list.append(&title);
             list.append(&line(text));
@@ -579,7 +579,7 @@ impl Ui {
             "Original",
             "Marcas · inserciones en verde, eliminaciones en rojo",
             "Final",
-        ]);
+        ].map(tr));
         modes.set_selected(1);
         b.append(&picker::diagram(
             &modes,
@@ -643,7 +643,7 @@ impl Ui {
             return;
         };
         let (w, b) = self.dialog("Versiones locales");
-        b.append(&line("Las versiones se abren como copias independientes. Usa Guardar como para conservar la copia."));
+        b.append(&line(tr("Las versiones se abren como copias independientes. Usa Guardar como para conservar la copia.")));
         b.append(&close_action(
             self,
             &w,
@@ -674,7 +674,7 @@ impl Ui {
             .collect();
         versions.sort_by_key(|p| p.metadata().and_then(|v| v.modified()).ok());
         if versions.is_empty() {
-            list.append(&line("Todavía no hay versiones anteriores."))
+            list.append(&line(tr("Todavía no hay versiones anteriores.")))
         }
         for p in versions.into_iter().rev() {
             let time = p
@@ -687,14 +687,14 @@ impl Ui {
             let item = close_action(
                 self,
                 &w,
-                &format!("{time}     ·     Abrir copia"),
+                &format!("{time}     ·     {}", tr("Abrir copia")),
                 move |u| match word::open(&p) {
                     Ok(doc) => {
                         let copy = build(&u.app(), doc, None);
                         copy.recovered.set(true);
                         copy.sync(true);
                         copy.hint
-                            .set_text("Copia restaurada · Guarda con otro nombre.");
+                            .set_text(tr("Copia restaurada · Guarda con otro nombre."));
                     }
                     Err(e) => u.error(&e),
                 },

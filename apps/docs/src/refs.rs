@@ -501,7 +501,7 @@ impl Ui {
                         u.change(false, |s| moved = s.move_heading(i, down));
                         if !moved {
                             u.hint
-                                .set_text("No hay otro apartado del mismo nivel en esa dirección.")
+                                .set_text(tr("No hay otro apartado del mismo nivel en esa dirección."))
                         }
                     }))
                 }
@@ -517,7 +517,7 @@ impl Ui {
             }
             "Actualizar · F9" => {
                 self.change(false, State::refresh_fields);
-                self.hint.set_text("Índice y referencias actualizados.");
+                self.hint.set_text(tr("Índice y referencias actualizados."));
                 return;
             }
             "Índice" => {
@@ -549,7 +549,7 @@ impl Ui {
                 .collect();
             let list =
                 gtk::DropDown::from_strings(&names.iter().map(String::as_str).collect::<Vec<_>>());
-            let mode = gtk::DropDown::from_strings(&["Texto del destino", "Número de página"]);
+            let mode = gtk::DropDown::from_strings(&["Texto del destino", "Número de página"].map(tr));
             b.append(&list);
             b.append(&picker::diagram(
                 &mode,
@@ -572,7 +572,7 @@ impl Ui {
             return;
         }
         let entry = gtk::Entry::builder().max_length(1000).hexpand(true).build();
-        let mode = gtk::DropDown::from_strings(&["Figura", "Tabla"]);
+        let mode = gtk::DropDown::from_strings(&["Figura", "Tabla"].map(tr));
         if key == "Numerar pie" {
             b.append(&picker::diagram(&mode, &["Figura", "Tabla"], |i, c| {
                 if i == 0 {
@@ -623,12 +623,12 @@ impl Ui {
                 return;
             }
         }
-        entry.set_placeholder_text(Some(match key {
+        entry.set_placeholder_text(Some(tr(match key {
             "Marcador" => "Nombre único sin espacios",
             "Numerar pie" => "Descripción",
             "Cita" => "Autor, título, editorial y año",
             _ => "Contenido de la nota",
-        }));
+        })));
         b.append(&entry);
         let error = Label::new(None);
         error.add_css_class("error");
@@ -637,7 +637,7 @@ impl Ui {
         self.apply(&win, &b, move |u| {
             let text = entry.text().trim().to_owned();
             if text.is_empty() {
-                error.set_text("Escribe un valor.");
+                error.set_text(tr("Escribe un valor."));
                 return false;
             }
             if key == "Marcador" {
@@ -648,7 +648,7 @@ impl Ui {
                     || !text.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
                     || d.paras.iter().any(|p| p.bookmark == text)
                 {
-                    error.set_text("Usa un nombre único como Capitulo_1.");
+                    error.set_text(tr("Usa un nombre único como Capitulo_1."));
                     return false;
                 }
             }

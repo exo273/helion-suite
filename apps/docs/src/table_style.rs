@@ -140,7 +140,7 @@ fn sample(look: Rc<Cell<Look>>, large: bool, labels: Vec<Vec<String>>) -> Drawin
                         .get(i)
                         .and_then(|v| v.get(j))
                         .filter(|t| !t.is_empty())
-                        .map_or(fallback[i][j], String::as_str);
+                        .map_or(tr(fallback[i][j]), String::as_str);
                     let _ = c.save();
                     c.rectangle(x + 4., y, dx - 8., dy);
                     c.clip();
@@ -374,7 +374,7 @@ impl Ui {
         for (i, (name, v)) in THEMES
             .iter()
             .enumerate()
-            .map(|(i, t)| (t.0, Look::preset(i)))
+            .map(|(i, t)| (tr(t.0), Look::preset(i)))
             .chain(library.iter().map(|(n, v)| (n.as_str(), *v)))
             .enumerate()
         {
