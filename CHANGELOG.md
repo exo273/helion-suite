@@ -1,5 +1,16 @@
 # Changelog
 
+## Helion CLI 0.3.0 · local builds
+
+* Export selected pages as PDF, PNG, JPEG or SVG and generate thumbnails. Set PDF title, watermark and version.
+* Print Sheets workbooks without a display. Keep internal PDF destinations in Docs and select slides in any order. Render Notes as paginated text.
+* Test mixed batches, invalid ranges and existing destinations with `bash tools/test-cli.sh`.
+
+## Helion CLI 0.2.0 · local builds
+
+* Detect document types automatically. Convert batches using `--headless --convert-to` and `--outdir`. Keep the original single-file commands.
+* See the [CLI guide](docs/CLI.md) for examples and limitations.
+
 ## 1.0.0-rc.58
 
 [RC58 validation](docs/RC58.es.md) · The ordinary print comparison matched 183/199 pages directly and 190/199 with controls for time, path and review profile. Standalone equations require separate MathML validation. Hybrid XML passed the ODF checks on all 118 files.
