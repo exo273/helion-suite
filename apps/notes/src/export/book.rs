@@ -144,7 +144,7 @@ fn assemble(
 ) -> lopdf::Result<Vec<u8>> {
     let index: Vec<_> = doc.page_iter().collect();
     if index.len() != chapters.len().div_ceil(ROWS) {
-        return Err(std::io::Error::other("Número de páginas inesperado").into());
+        return Err(std::io::Error::other(tr("Número de páginas inesperado")).into());
     }
     // Preserve each original page tree, including inherited resources.
     let root = doc.new_object_id();
@@ -159,7 +159,7 @@ fn assemble(
         kids.push(tree.into());
         let ids: Vec<_> = part.page_iter().collect();
         if ids.is_empty() {
-            return Err(std::io::Error::other("Número de páginas inesperado").into());
+            return Err(std::io::Error::other(tr("Número de páginas inesperado")).into());
         }
         pages.push(ids);
         doc.max_id = part.max_id;
@@ -236,7 +236,7 @@ pub(super) async fn render(chapters: &[Chapter]) -> Result<Vec<u8>, String> {
     }
     let bytes = print_html(&contents(chapters, &starts), &name).await?;
     let doc = Document::load_mem(&bytes).map_err(|e| e.to_string())?;
-    assemble(doc, parts, chapters).map_err(|e| format!("No se pudo crear el índice. {e}"))
+    assemble(doc, parts, chapters).map_err(|e| format!("{} {e}", tr("No se pudo crear el índice.")))
 }
 
 #[cfg(test)]

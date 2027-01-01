@@ -700,7 +700,7 @@ pub fn dialog(u: &Rc<Ui>) {
         saved.automatic = check.is_active();
         if let Err(e) = write_binding(&path, &saved) {
             check.set_active(!saved.automatic);
-            status.set_text(&e);
+            status.set_text(tr(&e));
             return;
         }
         app.cloud.polled.borrow_mut().remove(&id);

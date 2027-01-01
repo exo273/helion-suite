@@ -384,7 +384,7 @@ pub fn dialog(u: &Rc<Ui>) {
                         show(u, &w, &body)
                     }
                 }
-                Err(e) => status.set_text(&e),
+                Err(e) => status.set_text(tr(&e)),
             }
         });
     } else {

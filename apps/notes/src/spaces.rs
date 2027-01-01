@@ -420,7 +420,7 @@ pub fn dialog(u: &Rc<Ui>, id: usize) {
                 }
             }
             Err(e) => {
-                warning.set_text(&e);
+                warning.set_text(tr(&e));
                 warning.set_visible(true);
                 entry.grab_focus();
             }
@@ -440,7 +440,7 @@ pub fn dialog(u: &Rc<Ui>, id: usize) {
                 match apply(&u, id, None) {
                     Ok(()) => w.close(),
                     Err(e) => {
-                        error.set_text(&e);
+                        error.set_text(tr(&e));
                         error.set_visible(true);
                     }
                 }

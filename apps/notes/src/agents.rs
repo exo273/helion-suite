@@ -264,7 +264,7 @@ fn open(u: &Rc<Ui>, studying: bool) {
             match Api::new(provider, &url.text(), &key.text(), &model.text()) {
                 Ok(api) => Some(api),
                 Err(e) => {
-                    state.set_text(&e);
+                    state.set_text(tr(&e));
                     return;
                 }
             }
@@ -279,7 +279,7 @@ fn open(u: &Rc<Ui>, studying: bool) {
             match providers::command(provider, scope, examples()) {
                 Ok(proc) => Job::Cli(proc),
                 Err(e) => {
-                    state.set_text(&e);
+                    state.set_text(tr(&e));
                     return;
                 }
             }
@@ -331,7 +331,7 @@ fn open(u: &Rc<Ui>, studying: bool) {
                             state.set_text(tr("Respuesta recibida. Puedes continuar la conversación."))
                         }
                     }
-                    Err(e) => state.set_text(&e),
+                    Err(e) => state.set_text(tr(&e)),
                 }
             }
             if let Some(button) = button.upgrade() {
@@ -431,7 +431,7 @@ pub fn preferences(u: &Rc<Ui>, layout: &Row) {
         };
         match saved.and_then(|_| providers::prefer(agent.selected())) {
             Ok(()) => result.set_text(tr("Guardado")),
-            Err(e) => result.set_text(&e),
+            Err(e) => result.set_text(tr(&e)),
         }
     });
 }

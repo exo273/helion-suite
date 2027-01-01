@@ -236,7 +236,7 @@ pub fn setup(
                         w.close()
                     }
                 }
-                Err(e) => s.set_text(&e),
+                Err(e) => s.set_text(tr(&e)),
             }
         })
     }

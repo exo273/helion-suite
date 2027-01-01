@@ -8,9 +8,9 @@ pub fn content(p: &Page) -> String {
         if let Some((_, b)) = blocks.next_if(|(j, _)| *j == i as i32) {
             match b {
                 blocks::Block::Media(m) if matches!(m.kind.as_str(), "Imagen" | "Pizarrón") => {
-                    text.push_str(&format!("[{}]", m.kind))
+                    text.push_str(&format!("[{}]", tr(&m.kind)))
                 }
-                blocks::Block::Link(..) => text.push_str("[Subpágina]"),
+                blocks::Block::Link(..) => text.push_str(&format!("[{}]", tr("Subpágina"))),
                 _ => text.push_str(&b.plain()),
             }
         } else {
@@ -42,20 +42,20 @@ pub fn call(l: &Library, name: &str, args: &Value, scope: Option<usize>) -> Resu
                 .as_u64()
                 .and_then(|i| l.pages.get(i as usize))
                 .filter(|p| allowed(p))
-                .ok_or("Página no compartida o inexistente")?;
+                .ok_or(tr("Página no compartida o inexistente"))?;
             let text = content(p);
             let at = args["offset"].as_u64().unwrap_or(0) as usize;
             Ok(
                 json!({"title":p.name(),"text":text.chars().skip(at).take(16000).collect::<String>(),"length":text.chars().count()}),
             )
         }
-        _ => Err("Herramienta desconocida".into()),
+        _ => Err(tr("Herramienta desconocida").into()),
     }
 }
 pub fn definitions() -> Value {
     json!({"tools":[
- {"name":"helion_search","description":"Lista y busca páginas de Helion compartidas. Hasta 50 por consulta. offset cuenta resultados.","inputSchema":{"type":"object","properties":{"query":{"type":"string"},"offset":{"type":"integer","minimum":0}}},"annotations":{"readOnlyHint":true}},
- {"name":"helion_read","description":"Lee hasta 16000 caracteres de una página compartida. offset cuenta caracteres.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":0},"offset":{"type":"integer","minimum":0}},"required":["id"]},"annotations":{"readOnlyHint":true}}]})
+ {"name":"helion_search","description":tr("Lista y busca páginas de Helion compartidas. Hasta 50 por consulta. offset cuenta resultados."),"inputSchema":{"type":"object","properties":{"query":{"type":"string"},"offset":{"type":"integer","minimum":0}}},"annotations":{"readOnlyHint":true}},
+ {"name":"helion_read","description":tr("Lee hasta 16000 caracteres de una página compartida. offset cuenta caracteres."),"inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":0},"offset":{"type":"integer","minimum":0}},"required":["id"]},"annotations":{"readOnlyHint":true}}]})
 }
 fn reply(req: &Value, path: &std::path::Path, scope: Option<usize>) -> Option<Value> {
     helion_core::mcp::reply(
@@ -64,7 +64,7 @@ fn reply(req: &Value, path: &std::path::Path, scope: Option<usize>) -> Option<Va
         env!("CARGO_PKG_VERSION"),
         definitions(),
         |name, args| {
-            let l = Library::load(path).map_err(|_| "Biblioteca no disponible".to_owned())?;
+            let l = Library::load(path).map_err(|_| tr("Biblioteca no disponible").to_owned())?;
             call(&l, name, args, scope)
         },
     )
