@@ -1,10 +1,10 @@
-# Helion CLI 0.8
+# Helion CLI 0.9
 
 Build the four applications from source with headless support. Build the launcher from the suite directory and install it beside the application binaries or put the binaries on PATH.
 
 ```sh
 mkdir -p ~/.local/bin
-rustc --edition 2024 -O tools/helion.rs -o ~/.local/bin/helion
+cargo install --locked --path . --root "$HOME/.local" --force
 helion --help
 helion sheets --help
 ```
@@ -31,9 +31,63 @@ helion --cat report.docx
 
 Batch mode creates the destination directory if needed and defaults to the working directory. It prints generated paths to stdout. Input files are processed sequentially. Duplicate destination names are rejected before conversion. If an individual file fails, the others are still attempted. Successfully written files remain on disk and the batch returns a nonzero exit code.
 
+## Mail merge and bulk generation
+
+Use the [sample contacts](recipients.csv), [letter](letter-plan.json) and [slide deck](roster-plan.json) from the suite directory. Install the matching Sheets binary alongside Docs and Slides or on PATH, including for CSV input.
+
+```sh
+helion sheets records contacts.xlsx --sheet Members
+helion docs merge docs/letter-plan.json docs/recipients.csv --outdir letters --name 'member-{{id}}' --format pdf --json
+helion docs merge invitation.docx contacts.xlsx --index 1 --outdir invitations --dry-run
+helion slides merge docs/roster-plan.json docs/recipients.csv --combined roster.pptx
+```
+
+Use a header row with unique nonempty names. Match the trimmed names exactly in placeholders. Blank records are skipped. UTF-8 CSV supports comma, semicolon, tab and pipe separators. CSV fields remain literal, including leading zeros. Workbook records use displayed strings from the selected sheet (one-based index, first by default). Check the records command before merging dates and amounts. The reader limits input to 250,000 cells and merge accepts up to 32 MiB of record JSON.
+
+With `--outdir`, each row supplies the variables for one file. Use a JSON plan or put `{{customer}}` directly into an existing document or presentation. The default names start at record-0001 with DOCX or PPTX output. Supply a filename stem without directories to `--name`. Use `--format` for the extension. Merge creates files locally and does not send email.
+
+With `--combined`, one JSON plan receives `rows` and `count`. The output extension selects the format. Use a loop to create a slide or paragraph per record.
+
+### Conditional operations and loops
+
+Use these operations inside JSON plans for merge or with `--vars` on create and batch. Native templates support placeholder replacement only.
+
+```json
+[
+  {"op":"each","var":"rows","as":"member","do":[
+    {"op":"paragraph","text":"Hello {{member.customer}}"},
+    {"op":"if","var":"member.plan","equals":"Pro",
+     "then":[{"op":"paragraph","text":"Priority support included"}],
+     "else":[{"op":"paragraph","text":"Visit the help center"}]}
+  ]}
+]
+```
+
+The default loop alias is `item`. Literal keys take precedence over dotted paths. Equality uses exact JSON values. Without `equals`, null, false, zero, empty collections and trimmed strings matching empty, 0, false, no or falso (case insensitive) are false. Only the selected branch expands. Missing variables fail the job. Keep plans within 32 nesting levels, 100,000 steps and 32 MiB of expanded JSON.
+
+Use `--dry-run` to check expansion and destinations without exporting. Duplicate names and existing files are rejected. Merge stages all renders before publishing with hard links, which requires filesystem support. A render failure publishes nothing. A failure during final linking can leave the reported number of completed files.
+
+## Unified MCP server
+
+Run `helion mcp` over standard input and output. Example client configuration follows.
+
+```json
+{"mcpServers":{"helion":{"command":"/absolute/path/to/helion","args":["mcp"]}}}
+```
+
+Use trusted clients only. The server operates with your filesystem permissions and can modify files. Prefer absolute paths and explicit output copies. Physical printing requires starting the server with `mcp --allow-print`. Otherwise print requests require `--dry-run`.
+
+Call `helion_cli` for suite actions or `helion_docs`, `helion_slides`, `helion_sheets` and `helion_notes` for individual apps. Start with `{"action":"--help"}`. Each argument is one string without shell quoting. For example, send these tool arguments to `helion_docs`.
+
+```json
+{"action":"create","args":["welcome.docx","-","--json"],"stdin":[{"op":"heading","text":"Welcome"}]}
+```
+
+Use `schema` to discover Docs and Slides operations. Pass a JSON object or array in `stdin` for the `-` input. Check the MCP result's `isError` flag before continuing a workflow.
+
 ## JSON authoring for Docs and Slides
 
-Run these examples from the suite directory with the 0.8 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
+Run these examples from the suite directory with the 0.9 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
 
 ```sh
 helion docs create report.docx docs/report-plan.json --json
@@ -131,7 +185,7 @@ The generated [Docs schema](docs.schema.json) and [Slides schema](slides.schema.
 
 ## Sheets cells and formulas
 
-Use the 0.8 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
+Use the 0.9 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
 
 ```sh
 helion sheets get budget.xlsx A1:C8 --index 1

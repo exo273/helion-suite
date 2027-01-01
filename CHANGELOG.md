@@ -1,5 +1,12 @@
 # Changelog
 
+## Helion CLI 0.9.0 · local builds
+
+* Generate individual documents and presentations from CSV and XLSX, or combine records in one file. Preview destinations with `--dry-run`.
+* Expand nested conditions and loops in JSON plans. Inspect source rows with `helion sheets records`.
+* Connect agents to all four applications through [one MCP server](docs/CLI.md#unified-mcp-server). Physical printing is opt-in.
+* Build the launcher with Cargo and install matching Docs, Slides and Sheets binaries. See the [mail merge examples](docs/CLI.md#mail-merge-and-bulk-generation).
+
 ## Helion CLI 0.8.0 · local builds
 
 * Inspect existing Docs and Slides files, locate text and replace matches. Edit paragraph ranges, table cells, slide order, speaker notes and objects.
