@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Depozite de cod
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ro.md) · [Helion Docs](apps/docs/README.ro.md) · [Helion Sheets](apps/sheets/README.ro.md) · [Helion Slides](apps/slides/README.ro.md) · [Helion Notes](apps/notes/README.ro.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.ro.md) · [Helion Docs](apps/docs/README.ro.md) · [Helion Sheets](apps/sheets/README.ro.md) · [Helion Slides](apps/slides/README.ro.md) · [Helion Notes](apps/notes/README.ro.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Cum să contribui (EN)](CONTRIBUTING.md)
 
 Cum se descurcă Helion cu fișierele tale? Începe cu exemplele. Dacă observi diferențe, indică versiunea, distribuția și pașii de reproducere cu date fictive.
 

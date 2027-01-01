@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Repozitáře
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.cs.md) · [Helion Docs](apps/docs/README.cs.md) · [Helion Sheets](apps/sheets/README.cs.md) · [Helion Slides](apps/slides/README.cs.md) · [Helion Notes](apps/notes/README.cs.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.cs.md) · [Helion Docs](apps/docs/README.cs.md) · [Helion Sheets](apps/sheets/README.cs.md) · [Helion Slides](apps/slides/README.cs.md) · [Helion Notes](apps/notes/README.cs.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Jak přispět (EN)](CONTRIBUTING.md)
 
 Jak Helion pracuje s vašimi soubory? Začněte ukázkami. Při nesrovnalostech uveďte verzi, distribuci a postup, jak problém zopakovat se smyšlenými daty.
 

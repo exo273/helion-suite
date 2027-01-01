@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Repozytoria
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.pl.md) · [Helion Docs](apps/docs/README.pl.md) · [Helion Sheets](apps/sheets/README.pl.md) · [Helion Slides](apps/slides/README.pl.md) · [Helion Notes](apps/notes/README.pl.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.pl.md) · [Helion Docs](apps/docs/README.pl.md) · [Helion Sheets](apps/sheets/README.pl.md) · [Helion Slides](apps/slides/README.pl.md) · [Helion Notes](apps/notes/README.pl.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Jak pomóc (EN)](CONTRIBUTING.md)
 
 Jak Helion radzi sobie z Twoimi plikami? Zacznij od przykładów. Jeśli zauważysz różnice, podaj wersję, dystrybucję i sposób odtworzenia problemu na fikcyjnych danych.
 

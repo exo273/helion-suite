@@ -1,8 +1,14 @@
-# GitHub Issues
+# Contributing to Helion Slides
 
-[Report a bug or request a feature](https://github.com/exo273/helion-suite/issues). Include the version, Linux distribution, package format, steps, expected outcome and actual result. Use fictional data. Pull requests are disabled.
+[English guide](../../CONTRIBUTING.md) · [Guía en español](../../CONTRIBUTING.es.md)
 
-[Informa de un error o propón una mejora](https://github.com/exo273/helion-suite/issues). Indica la versión, distribución Linux, formato del paquete, pasos, resultado esperado y resultado observado. Usa datos ficticios. Las solicitudes de incorporación de cambios están desactivadas.
+Open [issues](https://github.com/exo273/helion-suite/issues) and [pull requests](https://github.com/exo273/helion-suite/pulls) in Helion Suite. Target `main`. Run this quick check from the repository root.
+
+Abre incidencias y pull requests en Helion Suite. Usa la rama de destino `main`. Ejecuta esta prueba rápida desde la raíz del repositorio.
+
+```sh
+cargo test --locked -p helion-slides
+```
 
 # Commit conventions · Convenciones de commits
 

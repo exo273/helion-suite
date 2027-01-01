@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Αποθετήρια
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.el.md) · [Helion Docs](apps/docs/README.el.md) · [Helion Sheets](apps/sheets/README.el.md) · [Helion Slides](apps/slides/README.el.md) · [Helion Notes](apps/notes/README.el.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.el.md) · [Helion Docs](apps/docs/README.el.md) · [Helion Sheets](apps/sheets/README.el.md) · [Helion Slides](apps/slides/README.el.md) · [Helion Notes](apps/notes/README.el.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Συνεισφορά (EN)](CONTRIBUTING.md)
 
 Πώς χειρίζεται το Helion τα αρχεία σας; Δοκιμάστε πρώτα τα παραδείγματα. Αν δείτε διαφορές, αναφέρετε την έκδοση, τη διανομή και τα βήματα αναπαραγωγής με πλασματικά δεδομένα.
 

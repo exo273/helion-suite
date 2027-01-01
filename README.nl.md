@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Source code
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.nl.md) · [Helion Docs](apps/docs/README.nl.md) · [Helion Sheets](apps/sheets/README.nl.md) · [Helion Slides](apps/slides/README.nl.md) · [Helion Notes](apps/notes/README.nl.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.nl.md) · [Helion Docs](apps/docs/README.nl.md) · [Helion Sheets](apps/sheets/README.nl.md) · [Helion Slides](apps/slides/README.nl.md) · [Helion Notes](apps/notes/README.nl.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Bijdragen (EN)](CONTRIBUTING.md)
 
 Hoe gaat Helion met je bestanden om? Probeer eerst de voorbeelden. Vermeld bij verschillen de versie, je distributie en de stappen om het probleem met fictieve gegevens te reproduceren.
 

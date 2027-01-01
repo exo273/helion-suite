@@ -114,7 +114,7 @@ Linux x86_64 · Xeon E5-2650 v2 · GTK Cairo
 
 ## Kodförråd
 
-[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.sv.md) · [Helion Docs](apps/docs/README.sv.md) · [Helion Sheets](apps/sheets/README.sv.md) · [Helion Slides](apps/slides/README.sv.md) · [Helion Notes](apps/notes/README.sv.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app)
+[Helion Suite](https://github.com/exo273/helion-suite/blob/main/README.sv.md) · [Helion Docs](apps/docs/README.sv.md) · [Helion Sheets](apps/sheets/README.sv.md) · [Helion Slides](apps/slides/README.sv.md) · [Helion Notes](apps/notes/README.sv.md) · [Helion Core](core) · [gethelion.app](https://gethelion.app) · [Bidra (EN)](CONTRIBUTING.md)
 
 Hur fungerar Helion med dina filer? Börja med exemplen. Ange version, distribution och stegen för att återskapa eventuella skillnader med påhittade data.
 
