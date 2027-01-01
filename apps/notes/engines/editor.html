@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'nonce-HelionLocal'; style-src 'unsafe-inline' file:; font-src file: data: blob:; img-src data: blob:; worker-src blob:; connect-src file:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#252331;background:white}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#f3f2f7}
+button,select{border:0;border-radius:8px;padding:9px 15px;font:inherit;background:#e6e4ed}button{cursor:pointer}button:disabled{opacity:.5}#apply{background:#7250cc;color:white}#msg{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+main{display:grid;grid-template-columns:36% 1fr;height:calc(100vh - 60px)}
+textarea{border:none;background:#262433;color:#f7f5ff;padding:24px;resize:none;outline:none;line-height:1.6;font-size:15px}
+#preview{overflow:auto;display:grid;align-items:center;text-align:center}
+#result mjx-assistive-mml{display:none!important}#result mjx-container{font-size:190%}#result{padding:20px;overflow-wrap:anywhere}#result svg{max-width:100%}
+#board{height:calc(100vh - 60px)}
+body.capture header,body.capture textarea{display:none}body.capture main,body.capture #preview{display:block;height:auto;overflow:visible}
+</style>
+<header><strong id="title"></strong><select id="samples"></select><span id="msg">Cargando…</span><button id="apply" disabled>Guardar bloque</button></header>
+<main><textarea spellcheck="false" aria-label="Código fuente"></textarea><div id="preview"><div id="result"></div></div></main><div id="board" hidden></div>
+<script nonce="HelionLocal">
+const {kind,source,trial,labels,lang}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('HELIONDATA'),c=>c.charCodeAt(0))));
+const $=s=>document.querySelector(s),area=$('textarea'),out=$('#result'),apply=$('#apply'),samples=$('#samples'),msg=$('#msg');
+document.documentElement.lang=lang;
+msg.textContent=labels[0];apply.textContent=labels[1];area.setAttribute('aria-label',labels[2]);
+const send=data=>window.webkit.messageHandlers.helion.postMessage(JSON.stringify(data));
+function fail(e){msg.textContent=String(e.message||e);msg.title=msg.textContent;apply.disabled=true;if(trial)send({error:msg.textContent})}
+window.onerror=(_,a,b,c,e)=>fail(e||_);
+window.onunhandledrejection=e=>fail(e.reason);
+function ready(){msg.textContent='';apply.disabled=false;if(trial)setTimeout(()=>apply.click(),500)}
+function load(src,done){let s=document.createElement('script');s.src=src;s.onload=done;s.onerror=()=>fail(labels[3]+' '+src);document.head.append(s)}
+window.EXCALIDRAW_ASSET_PATH='./';
+$('#title').textContent=kind==='Pizarrón'?labels[6]:kind;
+const flow=kind==='Mermaid',board=kind==='Pizarrón';
+let revision=0,timer;
+async function render(){
+ const id=++revision;apply.disabled=true;
+ try{
+ if(!area.value.trim())throw Error(labels[4]);
+ let node;
+ if(flow){const r=await mermaid.render('diagram'+id,area.value);node=document.createElement('div');node.innerHTML=r.svg}
+ else {node=await MathJax.tex2svgPromise(area.value,{display:true});if(node.querySelector('[data-mjx-error]'))throw Error(node.querySelector('[data-mjx-error]').getAttribute('data-mjx-error'))}
+ if(id!==revision)return;
+ out.replaceChildren(node);ready()
+ }catch(e){if(id===revision)fail(e)}
+}
+apply.onclick=async()=>{
+ apply.disabled=true;
+ try{if(board){await drawSave();return}
+ document.body.className='capture';
+ await document.fonts.ready;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>send({source:area.value,height:Math.ceil(out.getBoundingClientRect().height)})));
+ }catch(e){fail(e);apply.disabled=false}
+};
+if(board){
+ samples.hidden=true;$('main').style.display='none';$('#board').hidden=false;
+ let css=document.createElement('link');css.rel='stylesheet';css.href='board.css';document.head.append(css);load('board.js',()=>{});
+}else{
+ const presets=flow?{'Flujo':'flowchart LR\n  A[Idea] --> B{Revisión}\n  B -->|Sí| C[Publicar]\n  B -->|No| A','Secuencia':'sequenceDiagram\n  Ana->>Luis: Propuesta\n  Luis-->>Ana: Aprobada','Estado':'stateDiagram-v2\n  [*] --> Idea\n  Idea --> Diseño\n  Diseño --> [*]','Circular':'pie title Horas\n  "Diseño" : 3\n  "Edición" : 2'}:{'Suma':String.raw`\sum_{i=1}^{n} i = \frac{n(n+1)}{2}`,'Raíces':String.raw`x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`,'Integral':String.raw`\int_0^1 x^2\,dx=\frac13`};
+ samples.add(new Option(labels[5],''));Object.keys(presets).forEach((name,i)=>samples.add(new Option(labels[(flow?8:12)+i],name)));
+ area.value=source||Object.values(presets)[0];samples.onchange=()=>{if(samples.value){area.setRangeText(presets[samples.value],0,area.value.length);samples.value='';render()}};
+ area.oninput=()=>{revision++;apply.disabled=true;clearTimeout(timer);timer=setTimeout(render,300)};
+ if(flow)load('flow.js',()=>{mermaid.initialize({startOnLoad:false,securityLevel:'strict',suppressErrorRendering:true});render()});
+ else{window.MathJax={startup:{typeset:false},svg:{fontCache:'local'},options:{enableMenu:false}};load('math.js',()=>MathJax.startup.promise.then(render))}
+}
+</script></html>

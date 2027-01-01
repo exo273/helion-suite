@@ -1,0 +1,15 @@
+/target/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.tar.gz
+*.log
+documentos.json
+antes-nextcloud-*.json
+nextcloud-*.json
+respaldo-*/
+*.bak
+*.tmp
+/helion-notes

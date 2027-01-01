@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<title>Helion Notes</title>
+<defs><linearGradient id="base" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#cc8bff"/><stop offset="0.500" stop-color="#9562fc"/><stop offset="1.000" stop-color="#593aca"/></linearGradient><linearGradient id="paper" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff5ff"/><stop offset="0.500" stop-color="#e9d6ff"/><stop offset="1.000" stop-color="#b8a1ff"/></linearGradient><linearGradient id="fold" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff5ff"/><stop offset="0.500" stop-color="#e9d6ff"/><stop offset="1.000" stop-color="#b8a1ff"/></linearGradient><linearGradient id="rail" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#cc8bff"/><stop offset="0.500" stop-color="#9562fc"/><stop offset="1.000" stop-color="#593aca"/></linearGradient><linearGradient id="ribbon" x1=".18" y1="0" x2=".78" y2="1"><stop offset="0.000" stop-color="#fff598"/><stop offset="0.500" stop-color="#ffbe40"/><stop offset="1.000" stop-color="#ff783e"/></linearGradient><path id="glyph" d="M35 12H98Q110 12 110 24V104Q110 116 98 116H35Q17 116 17 98V30Q17 12 35 12Z"/></defs>
+
+<g transform="translate(0 0)">
+<use xlink:href="#glyph" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<use xlink:href="#glyph" fill="url(#base)"/>
+
+<path d="M35 12V116Q17 116 17 98V30Q17 12 35 12Z" fill="#4325a5" opacity=".38"/>
+<path d="M36 13V115" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+<path d="M70 13V58L82 49L94 58V13" fill="#59258d" opacity=".23"/>
+<path d="M70 12V53L82 44L94 53V12" fill="url(#ribbon)"/>
+<path d="M50 73H92M50 89H78" stroke="#fff" stroke-linecap="round" stroke-width="7"/>
+
+<use xlink:href="#glyph" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="1.6" stroke-linejoin="round"/>
+</g></svg>

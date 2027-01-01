@@ -1,0 +1,132 @@
+window.helion-notes { background: @view_bg_color; }
+.rail { background: @sidebar_bg_color; padding: 16px 13px; border-right: 1px solid alpha(currentColor,.085); }
+.inspector { background: @window_bg_color; padding: 18px 17px; border-left: 1px solid alpha(currentColor,.085); }
+.rail button, .inspector button { border-radius: 9px; }
+.rail button { padding: 8px 10px; }
+.rail .chosen { background: alpha(#9670f5,.18); color: #9868ef; }
+.rail .create {background: #8052df; color:white; font-weight:700; padding:10px;}
+.rail .create:hover {background:#9569f3;}
+.rail entry, .inspector entry { border-radius: 10px; padding: 4px 9px; }
+.section { opacity:.63; font-size: .88em; font-weight: 700; margin-top: 7px; margin-bottom: 3px; }
+.inspector .tool {background: alpha(currentColor,.065); padding:7px; font-weight:600;}
+.inspector .tool:hover {background:alpha(#9773ee,.28);}
+.inspector .insert {font-weight:normal; padding:4px 9px;}
+.entrytitle {font-size: 26pt; font-weight:800; padding: 0; background:transparent; box-shadow:none; border:none; min-height:46px; }
+.editor, .editor text {font-size:12pt; background:transparent;}
+.paper {padding:32px 40px 72px;}
+.cover {border-radius:16px;}
+.subdued {opacity:.6; font-size: .9em;}
+.brand {font-size: 16pt; font-weight: 800; letter-spacing:-.5px;}
+.crumb {font-weight:600;}
+.swatch {min-height:24px;min-width:24px; padding:0; border-radius:99px;}
+.swatch:hover {box-shadow:0 0 0 3px alpha(currentColor,.25);}
+.rail button { padding:5px 9px; font-weight:normal; border-radius:8px; }
+.rail .space button {font-weight:700;}
+.rail .chosen {color:@accent_color;}
+.home {padding:32px 36px; background:@window_bg_color;}
+.home flowboxchild {padding:3px; border-radius:16px;}
+button.book {background:@view_bg_color; padding:0; border:1px solid alpha(currentColor,.10); border-radius:16px;box-shadow:0 2px 3px rgba(0,0,0,.09); font-weight:normal;}
+button.book:hover {border-color:#9f81f5;box-shadow:0 2px 5px rgba(95,69,192,.2);}
+.description {padding:16px;}
+.snippet {font-size:.94em;opacity:.78;}
+.inspector {padding:16px 14px;}
+.inspector .tabs button {padding:4px 6px; font-size:.91em; font-weight:500;}
+.inspector .tabs .selected-tab {color:@accent_color; background:alpha(@accent_color,.1);font-weight:700;}
+.inspector .tool {padding:6px 3px;font-size:.93em;font-weight:normal;border-radius:8px;}
+.inspector .art {padding:0;border-radius:8px;}
+.inspector .insert {padding:7px 8px; border:1px solid alpha(currentColor,.09);}
+.cream, .cream .entrytitle, .cream .editor text {background:#f8efd9;color:#413527;}
+.ink, .ink .entrytitle, .ink .editor text {background:#20243b;color:#f2f2ff;}
+.sage, .sage .entrytitle, .sage .editor text {background:#dbeae0;color:#193d34;}
+.serif .editor, .serif .editor text, .serif .entrytitle {font-family:serif;}
+.mono .editor, .mono .editor text, .mono .entrytitle {font-family:monospace;}
+.canvas .paper {margin:20px; border-radius:16px; padding:28px 32px 64px; box-shadow:0 6px 16px rgba(0,0,0,.12);}
+.canvas .entrytitle {padding-bottom:6px;border-radius:0;}
+.childlink {padding:0; border-radius:12px; font-weight:normal;}
+.synopsis {padding:12px;}
+.excerpt {opacity:.72; font-size:.93em;}
+.inspector button.paint {padding:0; min-height:24px;min-width:44px;border-radius:8px;border:1px solid alpha(currentColor,.3);}
+.inspector button.preset {padding:8px 4px;border-radius:10px;font-weight:600;}
+.inspector button.preset:hover {opacity:.78;}
+.inspector button.nested {background:alpha(@accent_color,.14);color:@accent_color;}
+window.helion-notes, .inspector, .home, button.book, .rail { color: @window_fg_color; }
+.rail entry, .inspector entry, .rail text, .inspector entry text { color: @window_fg_color; }
+.inspector button.nested, .inspector .tabs .selected-tab, .rail .chosen {color:@window_fg_color; font-weight:600;}
+.embedded {background:@view_bg_color;color:@view_fg_color; border:1px solid alpha(@view_fg_color,.14); border-radius:12px;padding:8px 12px 12px;margin:5px 0;}
+.embedded button {padding:3px 7px;min-height:24px;min-width:18px;font-size: .9rem; border-radius:7px;}
+.embedded .heading {font-size:.93rem;margin-right:8px;}
+.embedded .subdued {font-size:.82rem;min-width:32px;}
+.sheet {background:alpha(@view_fg_color,.12);border:1px solid alpha(@view_fg_color,.11);border-radius:6px;}
+.sheet entry.cell {color:@view_fg_color;background:@view_bg_color; border:0; border-radius:0;box-shadow:none;min-height:32px; padding:2px 10px;font-size:.98rem;}
+.sheet entry.column-title {font-weight:700;background:mix(@view_bg_color,#8f76ea,.17);}
+.sheet entry:focus-within {outline:2px solid @accent_color;outline-offset:-2px;}
+.graph-dialog {padding:16px;}
+.graph-dialog textview {border-radius:10px;}
+.plot {border:1px solid alpha(currentColor,.12);border-radius:12px;padding:10px;}
+.inspector button.swatch { min-width:26px; min-height:26px; padding:0; border-radius:99px; border:1px solid alpha(currentColor,.15); }
+.inspector button.paint-mode { padding:5px; font-size:.93em; background:alpha(currentColor,.05); }
+.inspector button.paint-mode:checked { background:alpha(@accent_color,.17); box-shadow: inset 0 0 0 1px alpha(@accent_color,.6); }
+.inspector expander title { padding:8px 2px; font-weight:600; }
+.inspector separator { margin:5px 0; }
+.media {background:white;border-radius:8px;}
+.record,.lane {border-radius:10px;padding:6px;background:alpha(@view_fg_color,.05);}
+.lane.todo {background:alpha(#fa956c,.13);}
+.lane.doing {background:alpha(#f6c947,.13);}
+.lane.done {background:alpha(#43cb9a,.14);}
+.lane .record {background:@view_bg_color;box-shadow:0 1px 3px rgba(0,0,0,.13);}
+.lane:drop(active) {outline:2px solid @accent_color;}
+.record entry {padding:2px 4px;}
+.floating {background:@popover_bg_color;color:@popover_fg_color;padding:3px;border:1px solid alpha(currentColor,.15);border-radius:11px;box-shadow:0 3px 9px rgba(0,0,0,.2);}
+.floating button {padding:2px 5px;min-height:26px;min-width:21px;border-radius:7px;}
+popover .chosen {background:alpha(@accent_color,.2);}
+.commands {padding:10px;border:1px solid alpha(currentColor,.16);border-radius:14px;background:@popover_bg_color;color:@popover_fg_color;box-shadow:0 6px 20px rgba(0,0,0,.2);}
+.commands .chosen {background:alpha(@accent_color,.25);}
+
+/* Keep text clear of the glyph clip at small sizes and fractional scaling. */
+.inspector label, .rail label, .embedded button label, .floating button label, .commands button label {
+  line-height: 1.25;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+.inspector .tabs button, .inspector .tool, .inspector button.paint-mode {
+  font-size: 1rem;
+  min-height: 1.5em;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.inspector .section, .rail .section {font-size:.95rem;}
+.connections { padding: 20px; }
+.connections .brand {font-size:1.3rem;}
+.transcript {background:@view_bg_color;border:1px solid alpha(currentColor,.12);border-radius:12px;}
+.spaces-menu button {padding:8px 10px;}
+.inspector button.decoration {padding:4px 5px; min-height:26px; min-width:23px; font-weight:500;}
+.inspector button.selected-deco {background:alpha(@accent_color,.2);box-shadow:inset 0 0 0 1px alpha(@accent_color,.65);}
+.inspector button.paint-mode {padding:4px 2px; font-size:.92rem;}
+.inspector button.swatch.current-deco {box-shadow: 0 0 0 2px @window_bg_color, 0 0 0 4px @accent_color;}
+.block-area {margin-left:-26px;}
+.block-grip > button {min-width:22px;min-height:22px;padding:0;border-radius:6px;color:alpha(currentColor,.68);}
+.block-grip > button:hover {background:alpha(@accent_color,.13);color:@accent_color;}
+.block-drop {background:@accent_color;border-radius:2px;}
+.tab-strip {padding:4px 10px;background:alpha(@view_fg_color,.035);border-bottom:1px solid alpha(@view_fg_color,.09);}
+.note-tab {border-radius:9px;padding:1px 3px;}
+.note-tab button {min-height:25px;min-width:22px;padding:2px 5px;border-radius:7px;}
+.note-tab.selected-tab {background:alpha(@accent_color,.15);color:@accent_color;}
+.finder {padding:18px;}
+.finder-result {padding:8px 12px;}
+.gallery-content {padding:18px;}
+button.gallery-tile, .inspector button.open-themes {padding:3px;border:2px solid transparent;background:transparent;box-shadow:none;border-radius:16px;}
+button.gallery-tile {padding-bottom:9px;}
+button.gallery-tile:hover, .inspector button.open-themes:hover {background:alpha(@accent_color,.09);border-color:alpha(@accent_color,.38);}
+button.gallery-tile.active-theme {border-color:@accent_color;background:alpha(@accent_color,.09);}
+.gallery-tile .heading {font-weight:600;}
+.mini-field {border-radius:11px;padding:17px 8px;}
+.mini-paper {padding:12px 14px 14px;border-radius:8px;box-shadow:0 3px 9px rgba(0,0,0,.17);}
+.mini-mark,.mini-line {border-radius:3px;}
+.mini-title {font-size:1.02rem; font-weight:750;}
+.mini-description {font-size:.81rem;font-weight:400;opacity:.8;margin-bottom:3px;}
+.style-fold > title {padding:8px 3px;font-weight:600;}
+.style-fold > title:hover {color:@accent_color;}
+.version-date {padding:12px 10px;font-weight:600;}
+.version-body {padding:18px;background:@view_bg_color;color:@view_fg_color;border-radius:12px;}
+button.space-choice {min-height:38px;min-width:40px;padding:0;border-radius:9px;}
+button.space-choice:checked {background-color:@accent_bg_color;color:@accent_fg_color;}
