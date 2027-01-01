@@ -236,8 +236,8 @@ impl Ui {
         });
         if !m.hidden.is_empty() {
             self.error(&format!(
-                "Filtro activo  ·  {} filas ocultas",
-                m.hidden.len()
+                "{}  ·  {} {}",
+                tr("Filtro activo"), m.hidden.len(), tr("filas ocultas")
             ))
         }
         let text = commands::describe(&m, &a, self.end.get());

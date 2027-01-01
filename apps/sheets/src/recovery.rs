@@ -135,7 +135,7 @@ impl Ui {
             }
             match prepared.and_then(|_| d.publish().map_err(|e| e.to_string())) {
                 Ok(()) => state.saved.set(version),
-                Err(e) => u.error(&format!("No se pudo crear la copia de recuperación · {e}")),
+                Err(e) => u.error(&format!("{} · {e}", tr("No se pudo crear la copia de recuperación"))),
             }
         });
     }

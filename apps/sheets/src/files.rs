@@ -161,8 +161,8 @@ pub fn start(
                         "Guarda una copia"
                     };
                     u.error(&format!(
-                        "Importado en {:.2} s   ·   {note}",
-                        now.elapsed().as_secs_f64()
+                        "{} {:.2} s   ·   {}",
+                        tr("Importado en"), now.elapsed().as_secs_f64(), tr(note)
                     ));
                     drop(book);
                     let warning = u.book.borrow_mut().number_warning.take();
@@ -213,7 +213,7 @@ impl Ui {
                 detail.push_str(&format!(
                     "\n\n{}\n• {}",
                     tr("Puede perderse al guardar"),
-                    book.compatibility[1..].join("\n• ")
+                    book.compatibility[1..].iter().map(|s| tr(s)).collect::<Vec<_>>().join("\n• ")
                 ));
             }
             return detail;
@@ -311,7 +311,7 @@ impl Ui {
                 .or(self.original.as_ref())
                 .as_deref()
                 .and_then(|p| p.file_stem()?.to_str())
-                .map(|v| format!("{v} - copia"))
+                .map(|v| format!("{v} - {}", tr("Copia")))
                 .unwrap_or_else(|| "Libro".into());
             let dialog = gtk::FileDialog::builder()
                 .title(tr(if csv {

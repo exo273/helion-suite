@@ -345,7 +345,7 @@ impl Plan {
         for n in 0..self.count() {
             if let Some(w) = window {
                 w.set_title(Some(&format!(
-                    "Exportando PDF   ·   {} / {}",
+                    "{}   ·   {} / {}", tr("Exportando PDF"),
                     n + 1,
                     self.count()
                 )));
@@ -490,7 +490,7 @@ async fn export(u: Rc<Ui>, window: gtk::Window, plan: Rc<Plan>, format: Output) 
         .replace_contents_future(bytes, None, false, gio::FileCreateFlags::PRIVATE)
         .await
         .map_err(|(_, e)| e.to_string())?;
-    u.error(&format!("PDF exportado   ·   {} pág.", plan.count()));
+    u.error(&format!("{}   ·   {} {}", tr("PDF exportado"), plan.count(), tr("pág.")));
     window.close();
     Ok(())
 }
@@ -512,7 +512,7 @@ impl Ui {
         if clear {
             self.error("Área de impresión eliminada")
         } else {
-            self.error(&format!("Área de impresión   ·   {}", range(&a)))
+            self.error(&format!("{}   ·   {}", tr("Área de impresión"), range(&a)))
         }
     }
     pub fn print_preview(self: &Rc<Self>, pdf: bool) {
@@ -699,7 +699,7 @@ impl Ui {
                         p.h / MM,
                         p.k / 0.0075
                     ),
-                    Err(e) => e.clone(),
+                    Err(e) => tr(e).to_owned(),
                 };
                 info.set_text(&msg);
                 info.set_tooltip_text(Some(&msg));
@@ -762,7 +762,7 @@ impl Ui {
                         if let Err(e) = export(u, w.clone(), p, format).await {
                             gtk::AlertDialog::builder()
                                 .message(tr("No se pudo exportar"))
-                                .detail(e)
+                                .detail(tr(&e))
                                 .build()
                                 .show(Some(&w))
                         }
