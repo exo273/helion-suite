@@ -985,6 +985,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "helion-installer"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "helion-notes"
 version = "1.0.0-rc.58"
 dependencies = [

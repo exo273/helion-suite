@@ -16,7 +16,7 @@ serde_json = "1"
 strip = true
 
 [workspace]
-members = ["core", "apps/docs", "apps/sheets", "apps/slides", "apps/notes"]
+members = ["installer", "core", "apps/docs", "apps/sheets", "apps/slides", "apps/notes"]
 exclude = ["apps/sheets/vendor/ironcalc", "apps/sheets/vendor/ironcalc_base"]
 resolver = "3"
 
