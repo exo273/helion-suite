@@ -7,11 +7,17 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 0.5.0
+const HELP: &str = r#"Helion CLI 0.6.0
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
 helion info FILE | text FILE | --cat FILE
+helion sheets create OUTPUT.xlsx [PLAN.json|-]
+helion sheets tabs FILE [--json]
+helion sheets add FILE NAME | delete FILE NAME
+helion sheets rename FILE NAME NEW | duplicate FILE NAME NEW
+helion sheets style FILE RANGE bold=true fill=#235690 color=#FFFFFF [-o COPY]
+helion sheets batch FILE PLAN.json|- [-o COPY] [--dry-run] [--json]
 helion sheets get FILE A1:B5 [--sheet NAME] [--raw | --formula]
 helion sheets set FILE A1 VALUE [B2 VALUE ...] [-o COPY] [--english | --literal]
 helion sheets clear FILE A1:B5 [-o COPY]
@@ -123,7 +129,22 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
     if args.first().is_some_and(|s| s == "sheets")
         && matches!(
             args.get(1).and_then(|s| s.to_str()),
-            Some("get" | "set" | "clear" | "recalc" | "formulas" | "validate")
+            Some(
+                "tabs"
+                    | "add"
+                    | "duplicate"
+                    | "delete"
+                    | "rename"
+                    | "style"
+                    | "batch"
+                    | "create"
+                    | "get"
+                    | "set"
+                    | "clear"
+                    | "recalc"
+                    | "formulas"
+                    | "validate"
+            )
         )
     {
         let err = command("sheets").args(&args[1..]).exec();
@@ -172,7 +193,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 0.5.0");
+            println!("Helion CLI 0.6.0");
             return Ok(0);
         }
         "printers" | "--list-printers" if args.len() == 1 => {
