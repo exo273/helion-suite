@@ -7,11 +7,17 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 0.4.0
+const HELP: &str = r#"Helion CLI 0.5.0
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
 helion info FILE | text FILE | --cat FILE
+helion sheets get FILE A1:B5 [--sheet NAME] [--raw | --formula]
+helion sheets set FILE A1 VALUE [B2 VALUE ...] [-o COPY] [--english | --literal]
+helion sheets clear FILE A1:B5 [-o COPY]
+helion sheets recalc FILE [-o COPY]
+helion sheets formulas FILE [--range A1:C10] [--json]
+helion sheets validate FILE [--strict] [--json]
 helion printers | --list-printers
 helion print FILE... [--printer NAME] [--copies N] [--pages 1,3-5] [--dry-run]
   [--duplex off|long|short] [--color color|monochrome] [--paper A4]
@@ -113,6 +119,17 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
     if args.first().is_some_and(|s| s == "--headless") {
         args.remove(0);
     }
+    // Pass edit values verbatim, including literal strings resembling options.
+    if args.first().is_some_and(|s| s == "sheets")
+        && matches!(
+            args.get(1).and_then(|s| s.to_str()),
+            Some("get" | "set" | "clear" | "recalc" | "formulas" | "validate")
+        )
+    {
+        let err = command("sheets").args(&args[1..]).exec();
+        eprintln!("sheets: {err}");
+        return Ok(127);
+    }
     if args.first().is_some_and(|s| s == "--pt") {
         let Some(printer) = args.get(1) else {
             return Err("Expected printer name and files".into());
@@ -155,7 +172,7 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 0.4.0");
+            println!("Helion CLI 0.5.0");
             return Ok(0);
         }
         "printers" | "--list-printers" if args.len() == 1 => {
