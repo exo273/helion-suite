@@ -1,4 +1,19 @@
-# Helion CLI 1.0 RC1
+# Helion CLI 1.0 RC2
+
+## Install on Linux
+
+[Download Installer 0.3](https://gethelion.app/en/downloads/) and select CLI with the apps you need. Or run the following from the installer download folder.
+
+```sh
+chmod +x ./helion-installer-$(uname -m)
+./helion-installer-$(uname -m) --install --all
+export PATH="$HOME/.local/bin:$PATH"
+helion --version
+```
+
+A pre-existing command is preserved. In that case use the alternate path printed by the installer, including in your MCP configuration. [Standalone binaries and signatures](https://github.com/exo273/helion-suite/releases/tag/cli-v1.0.0-rc.2) are available for x86_64 and ARM64. The launcher needs a matching application engine for each file type. It looks for sibling executables when named `helion`, then managed AppImages, then native commands on PATH. Flatpak alone does not supply these engines to the launcher.
+
+## Build from source
 
 From the [workspace root](WORKSPACE.md), build the launcher and all four applications together. Keep their binaries in the same directory or on PATH.
 
@@ -122,7 +137,7 @@ Use `schema` to discover Docs and Slides operations. Pass a JSON object or array
 
 ## JSON authoring for Docs and Slides
 
-Run these examples from the suite directory with the 1.0 RC1 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
+Run these examples from the suite directory with the 1.0 RC2 launcher and matching application binaries. Open the [report plan](report-plan.json) or [presentation plan](presentation-plan.json) to customize them.
 
 ```sh
 helion docs create report.docx docs/report-plan.json --json
@@ -220,7 +235,7 @@ The generated [Docs schema](docs.schema.json) and [Slides schema](slides.schema.
 
 ## Sheets cells and formulas
 
-Use the 1.0 RC1 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
+Use the 1.0 RC2 launcher with a matching build of Helion Sheets. The commands use the same calculation engine as the desktop application.
 
 ```sh
 helion sheets get budget.xlsx A1:C8 --index 1

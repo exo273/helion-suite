@@ -1,4 +1,4 @@
-# Helion Suite Installer 0.2.0
+# Helion Suite Installer 0.3.0
 
 [Download](https://gethelion.app/en/downloads/#installer) the Linux installer for x86_64 or aarch64. It uses GTK 4, SVG icon support, curl and OpenSSL 3. Automatic updates require a systemd user session. The graphical installer follows the system language for Spanish and otherwise uses English. Run as your normal user.
 
@@ -17,12 +17,12 @@ chmod +x "$name"
 ./"$name"
 ```
 
-Select any combination of Docs, Sheets, Slides and Notes. Leaving a previously managed app unchecked skips installation without uninstalling it. Flatpaks and standalone AppImages remain separate, so a second launcher can appear if you already use another distribution. RC59 is the first release with per-app controls. Check the release notes before using preview builds in production.
+Select any combination of Docs, Sheets, Slides, Notes and CLI. Leaving a previously managed app unchecked skips installation without uninstalling it. Flatpaks and standalone AppImages remain separate, so a second launcher can appear if you already use another distribution. RC59 is the first release with per-app controls. Check the release notes before using preview builds in production.
 
 ## Command line
 
 ```sh
-./helion-installer-$(uname -m) --install docs sheets --auto
+./helion-installer-$(uname -m) --install docs sheets cli --auto
 # Alternatively install the full suite
 ./helion-installer-$(uname -m) --install --all
 manager="$HOME/.local/share/helion-suite-installer/helion-installer"
@@ -42,6 +42,10 @@ For local builds in `~/.local/bin/helion-<app>` with the helper installed at the
 The client verifies the Ed25519 signature of the channel from gethelion.app and remembers the highest accepted serial. It compares local SHA-256 digests before downloading whole changed AppImages from the same host. Each package is staged and verified before an atomic rename. If an update fails, earlier successful installs remain. A user-level lock prevents concurrent installs.
 
 To remove a managed app, remove its AppImage under `~/.local/share/helion-suite-installer/` and its corresponding `helion-managed-<app>.desktop` entry in `~/.local/share/applications/`. To remove the full installer, disable automatic updates first, remove the managed files and the two helion-update units in `~/.config/systemd/user/`, then run `systemctl --user daemon-reload`. Keep personal files and profiles.
+
+## Terminal and MCP
+
+Run the new installer once to add CLI support to an existing installation. Select CLI plus the applications you need. The launcher uses their AppImages for document operations. It is linked as `~/.local/bin/helion`, or `~/.local/bin/helion-suite-cli` if the first name is occupied. Existing commands are never overwritten. Use the printed path if your shell cannot find the command. `--check cli`, `--auto-status cli` and `--set-auto cli managed` work like the other components. See the [CLI guide](../docs/CLI.md).
 
 ## Build and test
 

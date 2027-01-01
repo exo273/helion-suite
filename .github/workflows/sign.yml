@@ -30,12 +30,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+(-rc[.][0-9.]+)?$ ]]
+          [[ "$TAG" =~ ^(cli-)?v[0-9]+[.][0-9]+[.][0-9]+(-rc[.][0-9.]+)?$ ]]
           [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p SHA256SUMS
           echo "$EXPECTED  SHA256SUMS" | sha256sum -c -
           while read -r hash file; do
-            [[ "$hash" =~ ^[0-9a-f]{64}$ && ( "$file" =~ ^Helion-[a-zA-Z0-9._-]+[.](AppImage([.]zsync)?|flatpak|tar)$ || "$file" =~ ^Helion-Installer-[0-9.]+-(x86_64|aarch64)[.]bin([.]sig)?$ ) ]]
+            [[ "$hash" =~ ^[0-9a-f]{64}$ && ( "$file" =~ ^Helion-[a-zA-Z0-9._-]+[.](AppImage([.]zsync)?|flatpak|tar)$ || "$file" =~ ^Helion-(Installer|CLI)-[0-9.]+(-rc[.][0-9]+)?-(x86_64|aarch64)[.]bin([.]sig)?$ ) ]]
             gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$file"
           done < SHA256SUMS
           sha256sum --strict --check SHA256SUMS

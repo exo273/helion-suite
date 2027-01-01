@@ -8,7 +8,7 @@
 
 **[Download · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
-**RC59** · Check for updates from each app and manage daily updates with [Installer 0.2](installer/README.md).
+**RC59** · Check for updates from each app and manage daily updates with [Installer 0.3](installer/README.md). [Download CLI 1.0 RC2](https://gethelion.app/en/downloads/#cli) for Linux x86_64 and ARM64.
 
 Write a report, check the numbers and present the results on your Linux desktop. Helion brings together four native apps built with **Rust, GTK 4 and libadwaita**. Install them independently, work offline and save files without creating an account.
 

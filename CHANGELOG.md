@@ -1,5 +1,10 @@
 # Changelog
 
+## Helion CLI 1.0 RC2 · Installer 0.3.0
+
+* [Signed Linux binaries](https://gethelion.app/en/downloads/) for x86_64 and ARM64. Use [CLI and MCP](docs/CLI.md) with managed RC59 AppImages without compiling Rust.
+* Install and update the launcher separately or alongside the apps. Existing shell commands are preserved. The four desktop builds remain RC59.
+
 ## 1.0.0-rc.59 · Per-app updates and Installer 0.2.0
 
 * Docs, Sheets, Slides and Notes now expose manual update checks and per-app automatic update preferences in Settings → General. Installer 0.2 schedules only opted-in applications.
