@@ -1,4 +1,5 @@
 use super::*;
+use crate::i18n::tr;
 use gtk::{
     Box as Row,
     Orientation::{Horizontal, Vertical},
@@ -6,18 +7,6 @@ use gtk::{
     prelude::*,
 };
 use std::sync::mpsc;
-fn tr(en: &'static str, es: &'static str) -> &'static str {
-    if ["LC_ALL", "LC_MESSAGES", "LANG"]
-        .iter()
-        .filter_map(|s| env::var(s).ok())
-        .find(|s| !s.is_empty())
-        .is_some_and(|s| s.starts_with("es"))
-    {
-        es
-    } else {
-        en
-    }
-}
 fn logo(name: &str, size: i32) -> gtk::Image {
     let bytes = glib::Bytes::from_static(icon(name));
     let input = gtk::gio::MemoryInputStream::from_bytes(&bytes);
@@ -52,7 +41,7 @@ pub fn show() -> Result<()> {
     title.set_hexpand(true);
     title.set_xalign(0.);
     head.append(&title);
-    let all = gtk::Button::with_label(tr("Select all", "Elegir todas"));
+    let all = gtk::Button::with_label(tr("Select all"));
     all.add_css_class("flat");
     head.append(&all);
     body.append(&head);
@@ -62,14 +51,11 @@ pub fn show() -> Result<()> {
     let mut choices = vec![];
     let fresh = !APPS.iter().any(|a| installed(a));
     for (name, desc) in APPS.into_iter().zip([
-        tr("Documents", "Documentos"),
-        tr("Spreadsheets", "Hojas de cálculo"),
-        tr("Presentations", "Presentaciones"),
-        tr("Notebooks", "Cuadernos"),
-        tr(
-            "Terminal and MCP · uses selected apps",
-            "Terminal y MCP · usa las apps elegidas",
-        ),
+        tr("Documents"),
+        tr("Spreadsheets"),
+        tr("Presentations"),
+        tr("Notebooks"),
+        tr("Terminal and MCP · uses selected apps"),
     ]) {
         let row = Row::new(Horizontal, 12);
         row.set_margin_start(12);
@@ -106,10 +92,7 @@ pub fn show() -> Result<()> {
             c.set_active(true)
         }
     });
-    let daily = gtk::CheckButton::with_label(tr(
-        "Update selected apps automatically each day",
-        "Actualizar automáticamente las apps seleccionadas cada día",
-    ));
+    let daily = gtk::CheckButton::with_label(tr("Update selected apps automatically each day"));
     let preferences = policy::read()?;
     let count = choices
         .iter()
@@ -121,15 +104,12 @@ pub fn show() -> Result<()> {
     );
     daily.connect_toggled(|b| b.set_inconsistent(false));
     body.append(&daily);
-    let status = gtk::Label::new(Some(tr(
-        "Unchecked apps will not be removed.",
-        "Las apps desmarcadas no se desinstalan.",
-    )));
+    let status = gtk::Label::new(Some(tr("Unchecked apps will not be removed.")));
     status.set_wrap(true);
     status.set_max_width_chars(48);
     status.add_css_class("dim-label");
     body.append(&status);
-    let action = gtk::Button::with_label(tr("Install or update", "Instalar o actualizar"));
+    let action = gtk::Button::with_label(tr("Install or update"));
     action.add_css_class("suggested-action");
     action.set_height_request(40);
     body.append(&action);
@@ -142,7 +122,7 @@ pub fn show() -> Result<()> {
             .collect::<Vec<_>>();
         let cli_selected = apps.contains(&"CLI");
         if apps.is_empty() {
-            status.set_text(tr("Select an app", "Selecciona una app"));
+            status.set_text(tr("Select an app"));
             return;
         }
         let enabled = if daily.is_inconsistent() {
@@ -156,7 +136,7 @@ pub fn show() -> Result<()> {
         daily.set_sensitive(false);
         all.set_sensitive(false);
         button.set_sensitive(false);
-        status.set_text(tr("Verifying updates…", "Verificando actualizaciones…"));
+        status.set_text(tr("Verifying updates…"));
         let (tx, rx) = mpsc::channel();
         std::thread::spawn(move || {
             let outcome = apply(apps, Some(enabled), |s| {
@@ -174,11 +154,7 @@ pub fn show() -> Result<()> {
                     };
                     format!("CLI · ~/.local/bin/{name} --help")
                 }
-                Ok(()) => tr(
-                    "Ready. Open your apps from the application menu.",
-                    "Listo. Abre las apps desde el menú de aplicaciones.",
-                )
-                .to_string(),
+                Ok(()) => tr("Ready. Open your apps from the application menu.").to_string(),
                 Err(e) => e.to_string(),
             });
         });
