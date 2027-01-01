@@ -7,11 +7,17 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-const HELP: &str = r#"Helion CLI 0.3.0
+const HELP: &str = r#"Helion CLI 0.4.0
 helion [--headless] --convert-to FORMAT [--outdir DIR] FILE...
 helion convert FILE... --to FORMAT [--outdir DIR]
 helion convert INPUT OUTPUT
 helion info FILE | text FILE | --cat FILE
+helion printers | --list-printers
+helion print FILE... [--printer NAME] [--copies N] [--pages 1,3-5] [--dry-run]
+  [--duplex off|long|short] [--color color|monochrome] [--paper A4]
+helion -p FILE... | --pt NAME FILE...
+CSV: --input-encoding NAME --output-encoding NAME --input-delimiter CHAR --output-delimiter CHAR
+     --input-quote CHAR --output-quote CHAR --skip-rows N --as-text --bom --quote-all --line-ending lf|crlf
 helion thumbnails FILE... [--width PX] [--outdir DIR]
 helion <docs|slides|sheets|notes> new OUTPUT | info INPUT | text INPUT | convert INPUT OUTPUT
 Options: --index N (sheet/note), --pages 1,3-5, --width PX or --dpi N (images),
@@ -47,9 +53,75 @@ fn app(p: &Path) -> Result<&'static str, String> {
         _ => Err(format!("Unknown input format: {}", p.display())),
     }
 }
+// The first four StarCalc tokens have direct equivalents. Never drop extra settings silently.
+fn starcalc(filter: &str, input: bool, options: &mut Vec<OsString>) -> Result<(), String> {
+    let (name, fields) = filter.split_once(':').unwrap_or((filter, ""));
+    if !name.eq_ignore_ascii_case("Text - txt - csv (StarCalc)") {
+        return Err("Unsupported CSV filter name".into());
+    }
+    let direction = if input { "input" } else { "output" };
+    let mut push = |key: &str, value: &str| {
+        options.extend([
+            OsString::from(format!("--{direction}-{key}")),
+            OsString::from(value),
+        ])
+    };
+    let fields = fields.split(',').map(str::trim).collect::<Vec<_>>();
+    if fields.iter().skip(4).any(|s| !s.is_empty()) {
+        return Err("Only the first four CSV filter fields are supported".into());
+    }
+    for (i, key) in ["delimiter", "quote"].iter().enumerate() {
+        if let Some(s) = fields.get(i).filter(|s| !s.is_empty()) {
+            let n = s
+                .parse::<u8>()
+                .ok()
+                .filter(|n| *n == 9 || n.is_ascii_graphic())
+                .ok_or("Expected a printable ASCII code or 9")?;
+            push(key, &char::from(n).to_string());
+        }
+    }
+    if let Some(label) = fields.get(2).filter(|s| !s.is_empty()) {
+        let code = label.to_ascii_lowercase();
+        push(
+            "encoding",
+            match code.as_str() {
+                "76" => "utf-8",
+                "1" | "ansi" => "windows-1252",
+                "12" => "iso-8859-1",
+                _ if code.bytes().all(|c| c.is_ascii_digit()) => {
+                    return Err("Unsupported encoding number".into());
+                }
+                _ => &code,
+            },
+        )
+    }
+    if let Some(start) = fields.get(3).filter(|s| !s.is_empty()) {
+        let row = start
+            .parse::<usize>()
+            .ok()
+            .filter(|n| *n > 0)
+            .ok_or("First record must be positive")?;
+        if input {
+            options.extend(["--skip-rows".into(), (row - 1).to_string().into()])
+        } else if row != 1 {
+            return Err("First record applies only to import".into());
+        }
+    }
+    Ok(())
+}
 fn run(mut args: Vec<OsString>) -> Result<i32, String> {
     if args.first().is_some_and(|s| s == "--headless") {
         args.remove(0);
+    }
+    if args.first().is_some_and(|s| s == "--pt") {
+        let Some(printer) = args.get(1) else {
+            return Err("Expected printer name and files".into());
+        };
+        if printer.is_empty() || printer.as_encoded_bytes().starts_with(b"-") {
+            return Err("Invalid printer name".into());
+        }
+        args[0] = "--printer".into();
+        args.insert(0, "print".into());
     }
     // Accept both common spellings for filter and destination options.
     let mut normalized = Vec::new();
@@ -59,8 +131,13 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             flags = false;
         }
         if flags
-            && let Some((key @ ("--outdir" | "--convert-to" | "--to"), value)) =
-                arg.to_str().and_then(|v| v.split_once('='))
+            && let Some((
+                key @ ("--infilter" | "--outdir" | "--convert-to" | "--to" | "--printer"
+                | "--copies" | "--paper" | "--color" | "--duplex" | "--pages"
+                | "--input-encoding" | "--output-encoding" | "--input-delimiter"
+                | "--output-delimiter" | "--encoding" | "--delimiter"),
+                value,
+            )) = arg.to_str().and_then(|v| v.split_once('='))
         {
             if value.is_empty() {
                 return Err(format!("Missing value for {key}"));
@@ -78,8 +155,13 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             return Ok(0);
         }
         "-V" | "--version" => {
-            println!("Helion CLI 0.3.0");
+            println!("Helion CLI 0.4.0");
             return Ok(0);
+        }
+        "printers" | "--list-printers" if args.len() == 1 => {
+            let err = Command::new("lpstat").args(["-p", "-d"]).exec();
+            eprintln!("CUPS lpstat unavailable: {err}");
+            return Ok(127);
         }
         "docs" | "slides" | "sheets" | "notes" => {
             let err = command(first).args(&args[1..]).exec();
@@ -91,8 +173,9 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
     let action = match first {
         "--cat" | "text" => "text",
         "info" => "info",
+        "print" | "-p" => "print",
         "thumbnails" => "thumbnails",
-        "convert" | "--convert-to" | "--outdir" => "convert",
+        "convert" | "--convert-to" | "--outdir" | "--infilter" => "convert",
         _ => return Err("Unknown command. Try helion --help".into()),
     };
     let mut iter = args
@@ -116,25 +199,69 @@ fn run(mut args: Vec<OsString>) -> Result<i32, String> {
             inputs.push(PathBuf::from(k));
             continue;
         }
+        if matches!(key, "--as-text" | "--dry-run" | "--quote-all" | "--bom") {
+            opts.push(k.clone());
+            continue;
+        }
         let val = iter
             .next()
+            .filter(|value| !value.as_encoded_bytes().starts_with(b"--"))
             .ok_or_else(|| format!("Missing value for {key}"))?;
         match key {
             "--outdir" if dest.is_none() => dest = Some(PathBuf::from(val)),
             "--to" | "--convert-to" if fmt.is_none() => {
-                fmt = Some(
-                    val.to_str()
-                        .ok_or("Expected output extension")?
-                        .to_ascii_lowercase(),
-                )
+                let text = val.to_str().ok_or("Expected output extension")?;
+                if let Some((ext, filter)) = text.split_once(':') {
+                    if !ext.eq_ignore_ascii_case("csv") {
+                        return Err("Filter syntax requires CSV".into());
+                    }
+                    starcalc(filter, false, &mut opts)?;
+                    fmt = Some("csv".into())
+                } else {
+                    fmt = Some(text.to_ascii_lowercase())
+                }
             }
-            "--pages" | "--width" | "--dpi" | "--quality" | "--index" | "--watermark"
-            | "--title" | "--pdf-version" => opts.extend([k.clone(), val.clone()]),
+            "--infilter" => starcalc(val.to_str().ok_or("Expected CSV filter")?, true, &mut opts)?,
+            "--copies" | "--duplex" | "--printer" | "--color" | "--paper" | "--input-encoding"
+            | "--output-encoding" | "--input-delimiter" | "--output-delimiter"
+            | "--input-quote" | "--output-quote" | "--encoding" | "--delimiter" | "--quote"
+            | "--skip-rows" | "--line-ending" | "--pages" | "--width" | "--dpi" | "--quality"
+            | "--index" | "--watermark" | "--title" | "--pdf-version" => {
+                opts.extend([k.clone(), val.clone()])
+            }
             _ => return Err(format!("Unknown or repeated option: {key}")),
         }
     }
     if inputs.is_empty() {
         return Err("No input files".into());
+    }
+    if action == "print" {
+        if fmt.is_some() || dest.is_some() {
+            return Err("Printing does not take an output format or directory".into());
+        }
+        let mut failed = false;
+        for p in inputs {
+            let status = app(&p).and_then(|name| {
+                command(name)
+                    .arg("print")
+                    .arg(&p)
+                    .args(&opts)
+                    .status()
+                    .map_err(|e| e.to_string())
+            });
+            match status {
+                Ok(s) if s.success() => (),
+                Ok(_) => {
+                    failed = true;
+                    eprintln!("Print failed: {}", p.display())
+                }
+                Err(e) => {
+                    failed = true;
+                    eprintln!("{}: {e}", p.display())
+                }
+            }
+        }
+        return Ok(i32::from(failed));
     }
     if action == "thumbnails" {
         if fmt.is_some() {
