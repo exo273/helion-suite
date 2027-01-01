@@ -1,4 +1,4 @@
-# Helion Suite Installer 0.1
+# Helion Suite Installer 0.2 (source)
 
 [Download](https://gethelion.app/en/downloads/#installer) the Linux installer for x86_64 or aarch64. It uses GTK 4, SVG icon support, curl and OpenSSL 3. Automatic updates require a systemd user session. The graphical installer follows the system language for Spanish and otherwise uses English. Run as your normal user.
 
@@ -32,7 +32,12 @@ journalctl --user -u helion-update.service
 "$manager" --no-auto
 ```
 
-The optional persistent daily timer runs with up to 30 minutes of jitter. It checks **all managed apps**, including previously installed ones. The updater itself is upgraded by downloading a new installer. Apps already running use the new version after relaunch.
+In builds with the update panel, open **Settings → General** in each app. **Check for updates** reports the latest version without installing it or changing your preference. Automatic updates require Installer 0.2 or newer. The published 0.1 installer cannot manage separate app preferences.
+
+The persistent daily timer runs with up to 30 minutes of jitter. It checks only apps opted in to automatic updates. Turning off the last app disables the timer. The previous global setting is inherited by managed apps until the first preference change. Manual `--update` still includes every managed app. Use `--check Docs` to read a version, `--auto-status Docs` to inspect a preference, `--set-auto Docs managed` to enable a managed app and `--set-auto Docs off` to disable it.
+
+For local builds in `~/.local/bin/helion-<app>` with the helper installed at the manager path above, opting in replaces that executable with a signed AppImage only when a newer semantic version is published. The first replacement keeps the original beside it with the suffix `.before-helion-update`. Standalone downloads elsewhere and Flatpak installations can check the catalog. Their package manager handles upgrades.
+ The updater itself is upgraded by downloading a new installer. Apps already running use the new version after relaunch.
 
 The client verifies the Ed25519 signature of the channel from gethelion.app and remembers the highest accepted serial. It compares local SHA-256 digests before downloading whole changed AppImages from the same host. Each package is staged and verified before an atomic rename. If an update fails, earlier successful installs remain. A user-level lock prevents concurrent installs.
 
