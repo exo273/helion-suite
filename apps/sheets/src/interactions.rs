@@ -1,0 +1,428 @@
+use super::*;
+
+#[derive(Default)]
+pub(crate) enum Gesture {
+    #[default]
+    Idle,
+    Select,
+    Move {
+        index: usize,
+        x: f64,
+        y: f64,
+        dx: f64,
+        dy: f64,
+    },
+    Reference {
+        start: Pos,
+        end: Pos,
+        before: String,
+        after: String,
+    },
+    Fill(Option<Pos>),
+    Resize {
+        column: i32,
+        left: f64,
+        width: f64,
+        initial: f64,
+    },
+}
+
+fn bounds(a: &Area) -> (Pos, Pos) {
+    (
+        (a.row, a.column),
+        (a.row + a.height - 1, a.column + a.width - 1),
+    )
+}
+fn order(a: Pos, b: Pos) -> (Pos, Pos) {
+    ((a.0.min(b.0), a.1.min(b.1)), (a.0.max(b.0), a.1.max(b.1)))
+}
+fn span(a: Pos, b: Pos) -> String {
+    let ((r, c), (y, x)) = order(a, b);
+    if a == b {
+        addr(r, c)
+    } else {
+        format!("{}:{}", addr(r, c), addr(y, x))
+    }
+}
+fn edge(axis: &Axis, n: i32) -> Option<(f64, f64)> {
+    axis.iter().find(|v| v.0 == n).map(|v| (v.1, v.1 + v.2))
+}
+fn formula_parts(e: &Entry) -> Option<(String, String)> {
+    let t = e.text();
+    if !t.starts_with('=') {
+        return None;
+    }
+    let (a, b) = e.selection_bounds().unwrap_or((e.position(), e.position()));
+    let left: String = t.chars().take(a.min(b) as usize).collect();
+    let right: String = t.chars().skip(a.max(b) as usize).collect();
+    let prev = left.trim_end().chars().last()?;
+    if left.matches('"').count() % 2 != 0 || (a == b && !"=+-*/^(;:&<>".contains(prev)) {
+        return None;
+    }
+    Some((left, right))
+}
+impl Ui {
+    fn editor(&self) -> &Entry {
+        if gtk::prelude::WidgetExt::is_visible(&self.inline)
+            && !gtk::prelude::GtkWindowExt::focus(&self.win)
+                .is_some_and(|w| w.is_ancestor(&self.fx))
+        {
+            &self.inline
+        } else {
+            &self.fx
+        }
+    }
+    pub(crate) fn place_editor(&self) {
+        if !gtk::prelude::WidgetExt::is_visible(&self.inline) {
+            return;
+        }
+        let (cols, rows) = self.axes();
+        let (r, c) = self.anchor.get();
+        let (Some((x, right)), Some((y, bottom))) = (edge(&cols, c), edge(&rows, r)) else {
+            self.fx.grab_focus_without_selecting();
+            self.fx.set_position(self.inline.position());
+            self.inline.set_visible(false);
+            return;
+        };
+        self.inline.set_margin_start(x as i32);
+        self.inline.set_margin_top(y as i32);
+        let w = (right - x)
+            .max(24.)
+            .min((self.grid.width() as f64 - x).max(24.));
+        self.inline.set_size_request(w as i32, (bottom - y) as i32);
+    }
+    fn corner(&self, cols: &Axis, rows: &Axis) -> Option<(f64, f64)> {
+        if self.editing.get() {
+            return None;
+        }
+        let (r, c) = bounds(&self.area()).1;
+        if self
+            .book
+            .borrow()
+            .get_merged_cells(self.sheet.get())
+            .ok()?
+            .iter()
+            .any(|g| r >= g.row && r <= g.last_row() && c >= g.column && c <= g.last_column())
+        {
+            return None;
+        }
+        Some((edge(cols, c)?.1, edge(rows, r)?.1))
+    }
+    pub(super) fn guides(&self, cr: &Context, cols: &Axis, rows: &Axis, accent: &str) {
+        let gesture = self.gesture.borrow();
+        if let Gesture::Resize { left, width, .. } = *gesture {
+            color(cr, accent);
+            rect(cr, left + width - 1., 0., 2., self.grid.height() as f64);
+            return;
+        }
+        if let Some((x, y)) = self.corner(cols, rows) {
+            color(cr, "#ffffff");
+            rect(cr, x - 5., y - 5., 10., 10.);
+            color(cr, accent);
+            rect(cr, x - 4., y - 4., 8., 8.);
+        }
+        let ((r, c), (y, x)) = match *gesture {
+            Gesture::Reference { start, end, .. } => order(start, end),
+            Gesture::Idle if self.editing.get() => match self.reference.get() {
+                Some(pair) => pair,
+                None => return,
+            },
+            Gesture::Fill(Some(p)) => {
+                let (lo, hi) = bounds(&self.area());
+                (order(lo, p).0, order(hi, p).1)
+            }
+            _ => return,
+        };
+        if let (Some((l, _)), Some((_, right)), Some((t, _)), Some((_, bottom))) =
+            (edge(cols, c), edge(cols, x), edge(rows, r), edge(rows, y))
+        {
+            cr.set_source_rgba(0.19, 0.54, 1., 0.14);
+            rect(cr, l, t, right - l, bottom - t);
+            color(cr, "#459afa");
+            cr.set_dash(&[5., 3.], 0.);
+            cr.rectangle(l + 1., t + 1., right - l - 2., bottom - t - 2.);
+            let _ = cr.stroke();
+        }
+    }
+    fn grip(&self, x: f64, y: f64) -> Gesture {
+        let (cols, rows) = self.axes();
+        if y < Y {
+            if let Some(&(column, left, width)) =
+                cols.iter().find(|(_, l, w)| (x - l - w).abs() <= 5.)
+            {
+                return Gesture::Resize {
+                    column,
+                    left,
+                    width,
+                    initial: width,
+                };
+            }
+        } else if self
+            .corner(&cols, &rows)
+            .is_some_and(|(a, b)| (x - a).abs() <= 6. && (y - b).abs() <= 6.)
+        {
+            return Gesture::Fill(None);
+        }
+        Gesture::Idle
+    }
+    pub(crate) fn press(self: &Rc<Self>, x: f64, y: f64, n: i32, extend: bool) {
+        self.gesture.take();
+        if let Some((index, left, top)) = self.chart_at(x, y) {
+            if !self.commit() {
+                return;
+            }
+            self.grid.grab_focus();
+            if n == 2 {
+                self.chart_dialog(Some(index))
+            } else {
+                self.gesture.replace(Gesture::Move {
+                    index,
+                    x: left,
+                    y: top,
+                    dx: 0.,
+                    dy: 0.,
+                });
+                self.error("Doble clic para editar · Arrastra para mover");
+            }
+            return;
+        }
+        if self.menu_hit(x, y) {
+            return;
+        }
+        let grip = self.grip(x, y);
+        if !matches!(grip, Gesture::Idle) {
+            if self.commit() {
+                self.gesture.replace(grip);
+            }
+            return;
+        }
+        let (mut r, mut c) = self.hit(x, y);
+        if r == 0 || c == 0 {
+            let (rows, cols) = dim(&self.book.borrow(), self.sheet.get());
+            self.select((r.max(1), c.max(1)), false);
+            self.select(
+                (if r == 0 { rows } else { r }, if c == 0 { cols } else { c }),
+                true,
+            );
+            return;
+        }
+        if let Some(g) = self
+            .book
+            .borrow()
+            .get_merged_cells(self.sheet.get())
+            .unwrap_or_default()
+            .iter()
+            .find(|g| r >= g.row && r <= g.last_row() && c >= g.column && c <= g.last_column())
+        {
+            (r, c) = (g.row, g.column)
+        }
+        if self.editing.get()
+            && let Some((before, after)) = formula_parts(self.editor())
+        {
+            self.gesture.replace(Gesture::Reference {
+                start: (r, c),
+                end: (r, c),
+                before,
+                after,
+            });
+            self.motion(x, y, 0., 0.);
+            return;
+        }
+        self.select((r, c), extend);
+        if n == 2 {
+            self.edit(None)
+        } else {
+            self.gesture.replace(Gesture::Select);
+        }
+    }
+    pub(crate) fn motion(&self, x: f64, y: f64, dx: f64, dy: f64) {
+        let p = self.hit(x, y);
+        let mut g = self.gesture.borrow_mut();
+        match &mut *g {
+            Gesture::Move { dx: a, dy: b, .. } => {
+                *a = dx;
+                *b = dy;
+            }
+            Gesture::Resize { initial, width, .. } => {
+                let z = self.zoom.get();
+                *width = ((*initial + dx) / z).round().clamp(16., 1000.) * z;
+                self.error(&format!("Ancho   {:.0} px", *width / z))
+            }
+            _ if p.0 == 0 || p.1 == 0 => return,
+            Gesture::Reference {
+                start,
+                end,
+                before,
+                after,
+            } => {
+                *end = p;
+                let range = span(*start, p);
+                let editor = self.editor();
+                editor.set_text(&format!("{before}{range}{after}"));
+                editor.set_position((before.chars().count() + range.len()) as i32);
+                self.reference.set(Some(order(*start, p)));
+                self.error(&format!("Referencia   {range}"))
+            }
+            Gesture::Fill(target) => {
+                let (lo, hi) = bounds(&self.area());
+                let vertical = p.0 < lo.0 || p.0 > hi.0;
+                let horizontal = p.1 < lo.1 || p.1 > hi.1;
+                *target = if dx.abs().max(dy.abs()) < 5. {
+                    None
+                } else if vertical && (!horizontal || dy.abs() >= dx.abs()) {
+                    Some((p.0, hi.1))
+                } else if horizontal {
+                    Some((hi.0, p.1))
+                } else {
+                    None
+                };
+                if let Some(q) = *target {
+                    self.error(&format!(
+                        "Rellenar   {}",
+                        span(order(lo, q).0, order(hi, q).1)
+                    ))
+                }
+            }
+            Gesture::Select if p != self.end.get() => {
+                self.end.set(p);
+                self.refresh()
+            }
+            _ => return,
+        }
+        self.grid.queue_draw()
+    }
+    pub(crate) fn finish(&self) {
+        match self.gesture.take() {
+            Gesture::Move {
+                index,
+                x,
+                y,
+                dx,
+                dy,
+            } if dx.abs() + dy.abs() > 4. => {
+                let pos = self.hit((x + dx).max(X + 1.), (y + dy).max(Y + 1.));
+                if pos.0 > 0 && pos.1 > 0 {
+                    self.book.borrow_mut().settings_mut(self.sheet.get()).charts[index].anchor =
+                        pos;
+                    self.changed(0)
+                }
+            }
+            Gesture::Resize {
+                column,
+                width,
+                initial,
+                ..
+            } => {
+                if (initial - width).abs() < 0.5 {
+                    self.error("Listo");
+                    self.grid.queue_draw();
+                    return;
+                }
+                let w = width / self.zoom.get();
+                self.change(|m, a| m.set_columns_width(a.sheet, column, column, w))
+            }
+            Gesture::Fill(Some(p)) => self.change(|m, a| {
+                let (lo, hi) = bounds(a);
+                let (r, c) = order(lo, p).0;
+                let (last, right) = order(hi, p).1;
+                check(&area(a.sheet, r, c, last - r + 1, right - c + 1))?;
+                if p.0 != hi.0 {
+                    m.auto_fill_rows(a, p.0)?
+                } else {
+                    m.auto_fill_columns(a, p.1)?
+                }
+                self.anchor.set((r, c));
+                self.end.set((last, right));
+                Ok(())
+            }),
+            Gesture::Reference { .. } | Gesture::Fill(None) => self.error("Listo"),
+            _ => {}
+        }
+        self.grid.queue_draw()
+    }
+    pub(super) fn pointer(self: &Rc<Self>) {
+        let click = gtk::GestureClick::new();
+        click.set_button(0);
+        let weak = Rc::downgrade(self);
+        click.connect_pressed(move |g, n, x, y| {
+            let Some(u) = weak.upgrade() else { return };
+            if g.current_button() == 3 {
+                if let Some((i, _, _)) = u.chart_at(x, y) {
+                    u.chart_dialog(Some(i));
+                    return;
+                }
+                if !u.commit() {
+                    return;
+                }
+                let (r, c) = u.hit(x, y);
+                if r == 0 || c == 0 {
+                    let (h, w) = dim(&u.book.borrow(), u.sheet.get());
+                    u.select((r.max(1), c.max(1)), false);
+                    u.select(
+                        (if r == 0 { h } else { r }, if c == 0 { w } else { c }),
+                        true,
+                    );
+                    u.context(x, y);
+                    return;
+                }
+                let a = u.area();
+                if r < a.row || r >= a.row + a.height || c < a.column || c >= a.column + a.width {
+                    u.select((r, c), false)
+                }
+                u.context(x, y)
+            } else if g.current_button() == 1 {
+                let (r, c) = u.hit(x, y);
+                if r > 0
+                    && c > 0
+                    && g.current_event_state()
+                        .contains(gdk::ModifierType::CONTROL_MASK)
+                    && u.follow(r, c)
+                {
+                    return;
+                }
+                u.press(
+                    x,
+                    y,
+                    n,
+                    g.current_event_state()
+                        .contains(gdk::ModifierType::SHIFT_MASK),
+                )
+            }
+        });
+        self.grid.add_controller(click);
+        let drag = gtk::GestureDrag::new();
+        let weak = Rc::downgrade(self);
+        drag.connect_drag_update(move |d, dx, dy| {
+            if let Some(u) = weak.upgrade()
+                && let Some((x, y)) = d.start_point()
+            {
+                u.motion(x + dx, y + dy, dx, dy)
+            }
+        });
+        let weak = Rc::downgrade(self);
+        drag.connect_drag_end(move |_, _, _| {
+            if let Some(u) = weak.upgrade() {
+                u.finish()
+            }
+        });
+        self.grid.add_controller(drag);
+        let hover = gtk::EventControllerMotion::new();
+        let weak = Rc::downgrade(self);
+        hover.connect_motion(move |_, x, y| {
+            if let Some(u) = weak.upgrade()
+                && matches!(*u.gesture.borrow(), Gesture::Idle)
+            {
+                if u.chart_at(x, y).is_some() {
+                    u.grid.set_cursor_from_name(Some("move"));
+                    return;
+                }
+                u.grid.set_cursor_from_name(match u.grip(x, y) {
+                    Gesture::Resize { .. } => Some("col-resize"),
+                    Gesture::Fill(_) => Some("crosshair"),
+                    _ => None,
+                });
+            }
+        });
+        self.grid.add_controller(hover)
+    }
+}
