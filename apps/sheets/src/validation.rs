@@ -671,6 +671,34 @@ pub fn read(m: &mut Book, bytes: &[u8], stage: &crate::book::Progress<'_>) -> Re
 }
 
 #[test]
+fn drag_keeps_validation_sources_contiguous_across_sheets() {
+    for rows in [true, false] {
+        let mut m = empty();
+        m.rename_sheet(0, "Datos").unwrap();
+        m.new_sheet().unwrap();
+        for (i, v) in (1..).zip(["Pan", "Arroz", "Leche", "Otro"]) {
+            let (r, c) = if rows { (i, 1) } else { (1, i) };
+            m.set_user_input(0, r, c, v).unwrap();
+        }
+        let range = if rows { "Datos!A1:A3" } else { "Datos!A1:C1" };
+        let rule = source(&m, 1, range).unwrap();
+        m.set_rule(&area(1, 1, 1, 1, 1), Some(rule));
+        m.loaded();
+        let check = |book: &Book| {
+            assert_eq!(book.rule(1, 1, 1).unwrap().options(book), ["Pan", "Arroz", "Leche"]);
+            assert!(book.validate(1, 1, 1, "Otro").is_err());
+        };
+        assert!(m.move_span(0, rows, 2, 1, 2).is_err());
+        check(&m);
+        m.move_span(0, rows, 1, 3, 1).unwrap();
+        m.record(1);
+        check(&m);
+        m.travel(true).unwrap();
+        check(&m);
+    }
+}
+
+#[test]
 fn range_lists_roundtrip() {
     let mut m = empty();
     m.rename_sheet(0, "L' Origen").unwrap();

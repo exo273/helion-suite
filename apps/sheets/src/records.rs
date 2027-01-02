@@ -593,6 +593,16 @@ impl Book {
         }) {
             return Err("No se pueden mover filas o columnas de una tabla dinámica".into());
         }
+        // A validation source must remain a single range. Expanding its
+        // bounding box would silently add unrelated values to the list.
+        if self.meta.values().any(|d| {
+            d.rules.iter().any(|(_, rule)| {
+                matches!(rule, Rule::Range(source, b) if *source == id
+                    && b.split_move(rows, first, count, delta).len() > 1)
+            })
+        }) {
+            return Err("El movimiento dividiría el origen de una lista desplegable".into());
+        }
         if rows {
             self.move_rows_action(s, first, count, delta)
         } else {
