@@ -63,6 +63,20 @@ fn formula_parts(e: &Entry) -> Option<(String, String)> {
     let (a, b) = e.selection_bounds().unwrap_or((e.position(), e.position()));
     reference_slot(&e.text(), a.min(b), a.max(b))
 }
+// Check both selection boundaries. Doubled quotes close and immediately
+// reopen the same quoted span, including apostrophes in sheet names.
+fn inside_quotes(prefix: &str) -> bool {
+    let mut quote = None;
+    for ch in prefix.chars() {
+        match quote {
+            Some(delimiter) if ch == delimiter => quote = None,
+            None if matches!(ch, '"' | '\'') => quote = Some(ch),
+            _ => {}
+        }
+    }
+    quote.is_some()
+}
+
 /// Splits a formula around the characters `a..b`, where a clicked reference
 /// goes. The slot must sit between operators, with or without a selection.
 /// A slot inside a reference, such as after "Hoja!" or in "$B$3", would join
@@ -75,9 +89,13 @@ fn reference_slot(t: &str, a: i32, b: i32) -> Option<(String, String)> {
     let right: String = t.chars().skip(b as usize).collect();
     let prev = left.trim_end().chars().last()?;
     let next = right.trim_start().chars().next();
-    if left.matches('"').count() % 2 != 0
-        || !"=+-*/^(;:&<>,".contains(prev)
-        || next.is_some_and(|c| !"+-*/^);:&<>=,%".contains(c))
+    // The Spanish formula engine uses semicolons for arguments and commas
+    // for decimals. Never split a number or a compound comparison.
+    if inside_quotes(&left)
+        || (a != b && inside_quotes(&t[..t.len() - right.len()]))
+        || (a == b && matches!((prev, next), ('<', Some('=' | '>')) | ('>', Some('='))))
+        || !"=+-*/^(;:&<>".contains(prev)
+        || next.is_some_and(|c| !"+-*/^);:&<>=%".contains(c))
     {
         return None;
     }
@@ -668,6 +686,25 @@ fn header_drag_selects_and_moves() {
     assert_eq!(text(2, 1), "a");
     u.allow_close.set(true);
     u.win.close();
+}
+
+#[test]
+fn clicks_respect_formula_tokens() {
+    for (formula, start, end) in [
+        ("='Plan-A-B'!$B$3", 7, 8),
+        ("='O''Neil-A-B'!B3", 10, 11),
+        ("='Plan-A-B'!B3", 1, 8),
+        ("=A1<=B1", 4, 4),
+        ("=A1>=B1", 4, 4),
+        ("=A1<>B1", 4, 4),
+        ("=1,25+3", 3, 5),
+        ("=1,25+3", 1, 2),
+    ] {
+        assert_eq!(reference_slot(formula, start, end), None, "{formula}");
+    }
+    assert!(reference_slot("=A1<=", 5, 5).is_some());
+    assert!(reference_slot("=SUMA(1,25;)", 11, 11).is_some());
+    assert!(reference_slot("='Plan-A-B'!B3", 1, 14).is_some());
 }
 
 #[test]
