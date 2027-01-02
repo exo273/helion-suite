@@ -67,7 +67,10 @@ impl Pages {
             .filter(|n| n.has_tag_name("style") && attr(*n, "family") == "text")
             .filter_map(|n| {
                 let t = n.children().find(|c| c.has_tag_name("text-properties"))?;
-                let name = attr(t, "font-name");
+                let name = match attr(t, "font-name") {
+                    "" => attr(t, "font-family"),
+                    name => name,
+                };
                 let size = attr(t, "font-size");
                 (!name.is_empty() && name.len() <= 128 && length(size))
                     .then_some((attr(n, "name"), (name.to_owned(), size.to_owned())))
@@ -297,4 +300,18 @@ fn sheets_share_print_style_for_continuous_numbering() {
     assert_eq!(output.table(1, Some(&page), &mut styles), first);
     assert_eq!(styles.matches("<style:style ").count(), 1);
     assert_eq!(output.xml().matches("<style:master-page ").count(), 1);
+}
+
+#[test]
+fn generated_band_font_survives_reopen() {
+    let doc = Document::parse(r#"<doc><style family="text" name="Band0_1"><text-properties font-family="Liberation Serif" font-size="12pt"/></style><master-page name="Print0"><footer><p><span style-name="Band0_1">Page <page-number/></span></p></footer></master-page><style family="table" name="Sheet0" master-page-name="Print0"/><table style-name="Sheet0"/></doc>"#).unwrap();
+    let mut pages = Pages::default();
+    pages.collect(&doc);
+    let page = pages
+        .page(doc.descendants().find(|n| n.has_tag_name("table")).unwrap())
+        .unwrap();
+    assert_eq!(
+        page.fonts[1],
+        Some(("Liberation Serif".into(), "12pt".into()))
+    );
 }
