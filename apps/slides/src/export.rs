@@ -66,7 +66,7 @@ impl Task {
                 return Err(tr("Ese nombre ya está en uso.").into());
             }
             if self.format >= 10 {
-                fs::hard_link(&tmp, &dest).map_err(msg)?;
+                helion_core::publish::staged_new(&tmp, &dest).map_err(msg)?;
                 let _ = fs::remove_file(&tmp);
                 Ok(())
             } else {
@@ -206,4 +206,30 @@ fn cancel_after_first_page() {
     assert_eq!(fs::read(&path).unwrap(), b"old");
     assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
     fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn new_odp_no_clobber() {
+    for format in 10..=13 {
+        let grant = std::env::var_os(format!("HELION_TEST_NEW_ODP_{format}"));
+        let path = grant.as_ref().map(PathBuf::from).unwrap_or_else(|| {
+            std::env::temp_dir().join(format!("{}.odp", glib::uuid_string_random()))
+        });
+        let task = Task {
+            d: Deck::default(),
+            path: path.clone(),
+            format,
+            ext: "odp",
+            all: false,
+            index: 0,
+        };
+        task.run(Arc::default()).unwrap();
+        let bytes = fs::read(&path).unwrap();
+        assert!(bytes.starts_with(b"PK"));
+        assert!(task.run(Arc::default()).is_err());
+        assert_eq!(fs::read(&path).unwrap(), bytes);
+        if grant.is_none() {
+            fs::remove_file(path).unwrap();
+        }
+    }
 }

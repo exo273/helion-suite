@@ -475,7 +475,7 @@ pub(crate) fn checked_write(p: &Path, b: &[u8], expected: Option<&str>) -> Resul
     if expected.is_none() {
         let tmp = p.with_file_name(format!(".helion-{}", glib::uuid_string_random()));
         atomic(&tmp, b)?;
-        let r = fs::hard_link(&tmp, p);
+        let r = helion_core::publish::staged_new(&tmp, p);
         let _ = fs::remove_file(tmp);
         r.map_err(|e| e.to_string())?;
         return Ok(stamp(p));
@@ -836,4 +836,22 @@ pub(crate) fn visual(book: &crate::layout::Book, d: &Doc) -> Result<Vec<u8>> {
         copy.page(p.w, p.h, |c| book.paint(c, d, n, 0..0, None))?;
     }
     copy.finish()
+}
+
+#[test]
+fn new_docx_no_clobber() {
+    // A portal grant can name one file rather than an entire directory.
+    let path = std::env::var_os("HELION_TEST_NEW_DOCX")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            std::env::temp_dir().join(format!("{}.docx", glib::uuid_string_random()))
+        });
+    let bytes = word::encode(&Doc::default()).unwrap();
+    checked_write(&path, &bytes, None).unwrap();
+    word::open(&path).unwrap();
+    assert!(checked_write(&path, b"replacement", None).is_err());
+    assert_eq!(fs::read(&path).unwrap(), bytes);
+    if std::env::var_os("HELION_TEST_NEW_DOCX").is_none() {
+        fs::remove_file(path).unwrap();
+    }
 }
