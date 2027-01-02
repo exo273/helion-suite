@@ -962,13 +962,38 @@ fn editor_smoke() {
     .emit_clicked();
     settle();
     assert_eq!(u.book.borrow().settings(0).unwrap().charts.len(), 1);
-    let y = if u.v.value() > 1. { 135. } else { 395. };
-    u.press(120., y, 1, false);
-    u.motion(275., y + 25., 155., 25.);
-    u.finish();
-    settle();
-    assert_eq!(u.book.borrow().settings(0).unwrap().charts[0].anchor.1, 2);
-    u.press(271., y + 26., 2, false);
+    let anchor = || u.book.borrow().settings(0).unwrap().charts[0].anchor;
+    let origin = anchor();
+    assert_eq!(origin, (10, 1));
+    let cell_point = |(row, col): Pos| {
+        let (cols, rows) = u.axes();
+        let center = |axis: grid::Axis, index| {
+            let (_, start, size) = axis.into_iter().find(|v| v.0 == index).unwrap();
+            start + size / 2.
+        };
+        (center(cols, col), center(rows, row))
+    };
+    // A is frozen. With a horizontal offset the next visible column is C.
+    for (scroll, column) in [(2., 3), (1., 2)] {
+        u.h.set_value(scroll);
+        u.reveal_chart(origin);
+        settle();
+        let (x, y) = cell_point(origin);
+        let target = (origin.0 + 1, column);
+        let (tx, ty) = cell_point(target);
+        u.press(x, y, 1, false);
+        u.motion(tx, ty, tx - x, ty - y);
+        u.finish();
+        settle();
+        assert_eq!(anchor(), target);
+        if column == 3 {
+            u.action("Deshacer");
+            settle();
+            assert_eq!(anchor(), origin);
+        }
+    }
+    let (x, y) = cell_point(anchor());
+    u.press(x, y, 2, false);
     settle();
     find_widget::<Button>(modal(&u).upcast_ref(), |b| {
         b.label().as_deref() == Some("Eliminar gráfico")
