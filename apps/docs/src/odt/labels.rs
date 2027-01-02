@@ -32,7 +32,10 @@ pub(super) fn read(rule: Node, direct: Option<Node>, p: &mut Para) -> Option<Lab
     let font = rule
         .children()
         .find(|v| v.has_tag_name("text-properties"))
-        .map(|v| attr(v, "font-name"))
+        .map(|v| match attr(v, "font-name") {
+            "" => attr(v, "font-family"),
+            name => name,
+        })
         .unwrap_or_default();
     let follow = match attr(props, "label-followed-by") {
         "space" => "space",
@@ -123,7 +126,7 @@ fn alignment_and_bullet_survive() {
         margin: 25.,
         indent: -10.,
         bullet: Some('▪'),
-        font: String::new(),
+        font: "Symbol".into(),
         tab: Some(25.),
         follow: "listtab",
     });
