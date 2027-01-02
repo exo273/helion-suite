@@ -19,3 +19,14 @@ For the optional application test use LibreOffice's Python interpreter with PyUN
 ```
 
 The client loads the target program's UNO type registries. Using an older registry can disconnect the bridge while fetching a sheet even when listing sheet names succeeds. The check changes the first formula object in `math.odp` and `fdo77027.odp` to `b = 27`. It edits Orders.D2 in `conditional.ods`, recalculates and verifies that Orders.F2 changes from 96 to 480 and remains a formula after reopening. All edits use the application model. Reimport the resulting files in Helion and validate the new strict saves separately. The edited files written by LibreOffice may use vendor extensions.
+
+## Locate visual differences
+
+Use PDFs rendered with the same fonts, office version, locale and clock. Install Poppler's pdftotext and pdftoppm, then run from this directory.
+
+```sh
+cargo test --locked --all-targets
+cargo run --locked --example compare_pages -- original.pdf strict.pdf
+```
+
+The example counts pages using text extraction and renders each pair at 640 pixels on the long side. It reports the number of differing pixels, the sum of absolute RGB channel differences and the affected rectangle in zero-based pixels with exclusive right and bottom edges. Any pixel difference, page count or size mismatch, or tool failure yields a nonzero status. Check text content and XML separately.

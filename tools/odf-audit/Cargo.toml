@@ -8,3 +8,5 @@ publish = false
 [dependencies]
 roxmltree = "0.21"
 zip = { version = "4", default-features = false, features = ["deflate"] }
+
+[workspace]
