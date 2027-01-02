@@ -2,7 +2,7 @@
 license="AGPL-3.0-only"
 name="helion-slides"
 edition="2024"
-version="1.0.0-rc.66"
+version="1.0.0-rc.67"
 
 [dependencies]
 helion-core={path="../../core"}
