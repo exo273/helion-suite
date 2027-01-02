@@ -3,7 +3,14 @@
 use super::*;
 use crate::{book::col, records::Block};
 
-fn bands(b: Block, positive: &str, negative: &str) -> Option<Vec<(String, String)>> {
+// Approximate the area-average color of a bar, including its uncovered
+// background. Preserve the old white blend for existing map signatures.
+fn bands(
+    b: Block,
+    positive: &str,
+    negative: &str,
+    base: Option<(u32, bool)>,
+) -> Option<Vec<(String, String)>> {
     if b.top >= b.bottom || b.left != b.right {
         return None;
     }
@@ -23,7 +30,17 @@ fn bands(b: Block, positive: &str, negative: &str) -> Option<Vec<(String, String
                 "is-true-formula(AND(ISNUMBER({cell});{cell}{sign}0;ABS({cell})*8>{span}*{}))",
                 n - 1
             );
-            let channel = |shift: u32| 255 - (255 - ((value >> shift) & 255)) * n / 16;
+            let channel = |shift: u32| {
+                let ink = (value >> shift) & 255;
+                if let Some((fill, gradient)) = base {
+                    let paper = (fill >> shift) & 255;
+                    let coverage = 2 * n - 1;
+                    let bar = if gradient { (ink + 255) / 2 } else { ink };
+                    (paper * (16 - coverage) + bar * coverage + 8) / 16
+                } else {
+                    255 - (255 - ink) * n / 16
+                }
+            };
             let bg = format!("#{:02X}{:02X}{:02X}", channel(16), channel(8), channel(0));
             rules.push((test, bg));
         }
@@ -63,8 +80,18 @@ pub(super) fn export(
         )
     };
     let (pos, neg) = (color(positive_color)?, color(negative_color)?);
-    let mut xml = format!("<?helion-bar {} {pos} {neg} {is_gradient}?>", b.bottom);
-    for (i, (condition, bg)) in bands(b, pos, neg)?.into_iter().enumerate() {
+    let fill = color(&style.fill.color)
+        .and_then(|s| u32::from_str_radix(s.strip_prefix('#')?, 16).ok())
+        .filter(|v| *v <= 0xffffff);
+    let suffix = fill.map(|v| format!(" {v:06X}")).unwrap_or_default();
+    let mut xml = format!(
+        "<?helion-bar {} {pos} {neg} {is_gradient}{suffix}?>",
+        b.bottom
+    );
+    for (i, (condition, bg)) in bands(b, pos, neg, fill.map(|v| (v, *is_gradient)))?
+        .into_iter()
+        .enumerate()
+    {
         let mut name = format!("Bar{key}x{i}");
         if i == 0 {
             name += &maps::named_hint(&xml);
@@ -90,6 +117,11 @@ pub(super) fn read(style: Node, formats: &HashMap<String, Style>) -> Option<Inpu
     let pos = fields.next()?;
     let neg = fields.next()?;
     let is_gradient = fields.next()?.parse().ok()?;
+    let paper = match fields.next() {
+        Some(raw) if raw.len() == 6 => Some((u32::from_str_radix(raw, 16).ok()?, is_gradient)),
+        Some(_) => return None,
+        None => None,
+    };
     if fields.next().is_some() || !(1..=crate::book::ROWS).contains(&bottom) {
         return None;
     }
@@ -108,6 +140,7 @@ pub(super) fn read(style: Node, formats: &HashMap<String, Style>) -> Option<Inpu
         },
         pos,
         neg,
+        paper,
     )? {
         let map = maps.next()?;
         if attr(map, "condition") != condition
@@ -162,4 +195,21 @@ fn hybrid_signed_data_bars() {
         assert!(bar(&book, 2).axis_position < before);
         book.set_user_input(0, 4, 1, "5").unwrap();
     }
+}
+
+#[test]
+fn bar_background_uses_coverage_and_preserves_old_maps() {
+    let range = Block {
+        left: 1,
+        right: 1,
+        top: 2,
+        bottom: 4,
+    };
+    let colors = |base| bands(range, "#00FF00", "#FF0000", base).unwrap();
+    let dark = colors(Some((0, false)));
+    assert_eq!(dark[0].1, "#00EF00");
+    assert_eq!(dark[7].1, "#001000");
+    assert_eq!(dark[8].1, "#EF0000");
+    assert_eq!(colors(None)[0].1, "#80FF80");
+    assert_ne!(colors(Some((0, true)))[0].1, dark[0].1);
 }
