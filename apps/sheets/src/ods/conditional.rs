@@ -1,6 +1,6 @@
 // Calc stores conditional formats in its extended ODF namespace.
 use super::*;
-mod bars;
+pub(super) mod bars;
 pub(super) mod maps;
 mod scale;
 use ironcalc::base::{
@@ -966,7 +966,7 @@ fn calc_profile_keeps_native_rules_together() {
     }
     let portable = super::hybrid(&book).unwrap();
     let xml = unpack(&portable, "spreadsheet").unwrap().1;
-    assert!(xml.contains("helion-scale") && xml.contains("helion-bar"));
+    assert!(xml.contains("helion-scale") && xml.contains("HelionBars"));
     assert!(!xml.contains("<calcext:"));
     let copy = read(&portable, &|_| Ok(())).unwrap();
     assert_eq!(copy.get_conditional_formatting_list(0).unwrap().len(), 2);

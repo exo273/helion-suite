@@ -213,3 +213,226 @@ fn bar_background_uses_coverage_and_preserves_old_maps() {
     assert_eq!(colors(None)[0].1, "#80FF80");
     assert_ne!(colors(Some((0, true)))[0].1, dark[0].1);
 }
+
+// One linked, transparent plot per range. A fixed axis maximum would become
+// stale after editing. Let the chart engine rescale it as the values change.
+pub(in crate::ods) struct Live {
+    b: Block,
+    range: String,
+    w: f64,
+    h: f64,
+    pos: String,
+    neg: String,
+    gradient: bool,
+}
+impl Live {
+    pub(super) fn new(book: &Book, s: u32, b: Block, rule: &Stored) -> Option<Self> {
+        let Stored::DataBar {
+            min: None,
+            max: None,
+            positive_color,
+            negative_color,
+            is_gradient,
+            show_value: true,
+            ..
+        } = rule
+        else {
+            return None;
+        };
+        if b.left != b.right || !(3..=128).contains(&(b.bottom - b.top + 1)) {
+            return None;
+        }
+        let ws = &book.get_model().workbook.worksheets[s as usize];
+        let width = ws.get_column_width(b.left).ok()? * 0.75;
+        let row_height = book.get_row_height(s, b.top).ok()? / ironcalc::base::ROW_HEIGHT_FACTOR;
+        let height = row_height * f64::from(b.bottom - b.top + 1);
+        if !(80.0..=600.).contains(&width)
+            || !(40.0..=1800.).contains(&height)
+            || book.settings(s).is_some_and(|v| {
+                v.odf_filtered
+                    .iter()
+                    .any(|r| r.top <= b.bottom && r.bottom >= b.top)
+            })
+        {
+            return None;
+        }
+        let mut positive = false;
+        for r in b.top..=b.bottom {
+            if (book.get_row_height(s, r).ok()? / ironcalc::base::ROW_HEIGHT_FACTOR - row_height)
+                .abs()
+                > 0.01
+            {
+                return None;
+            }
+            let CellValue::Number(n) = book
+                .get_model()
+                .get_cell_value_by_index(s, r, b.left)
+                .ok()?
+            else {
+                return None;
+            };
+            if !n.is_finite() || n < 0. {
+                return None;
+            }
+            positive |= n > 0.;
+        }
+        if !positive {
+            return None;
+        }
+        let rgb = |color: &Color| match color {
+            Color::Rgb(v)
+                if v.len() == 7
+                    && v.starts_with('#')
+                    && v[1..].bytes().all(|b| b.is_ascii_hexdigit()) =>
+            {
+                Some(v.clone())
+            }
+            _ => None,
+        };
+        Some(Self {
+            b,
+            range: esc(&ranges::address(book, s, b)),
+            // Offset the plot inset and leave space for right-aligned values.
+            w: width - 14.,
+            h: height,
+            pos: rgb(positive_color)?,
+            neg: rgb(negative_color)?,
+            gradient: *is_gradient,
+        })
+    }
+    pub(in crate::ods) fn write(
+        &self,
+        styles: &mut String,
+        objects: &mut Vec<(String, String)>,
+        frames: &mut std::collections::BTreeMap<Pos, String>,
+    ) {
+        let Self {
+            b,
+            range,
+            w,
+            h,
+            pos,
+            neg,
+            gradient,
+        } = self;
+        // Calc strips processing instructions on save but keeps the object path.
+        let path = format!("HelionBars{}N{}", objects.len() + 1, &neg[1..]);
+        let paint = if *gradient {
+            let xml = format!(
+                r##"<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3"><office:styles><draw:gradient draw:name="BarInk" draw:style="linear" draw:start-color="{pos}" draw:end-color="#ffffff" draw:angle="90deg"/></office:styles></office:document-styles>"##
+            );
+            objects.push((format!("{path}/styles.xml"), xml));
+            r#"draw:fill="gradient" draw:fill-gradient-name="BarInk""#
+        } else {
+            r#"draw:fill="solid""#
+        };
+        let defs = format!(
+            r#"
+<style:style style:name="blank" style:family="chart"><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
+<style:style style:name="axis" style:family="chart"><style:chart-properties chart:display-label="false" chart:reverse-direction="true" chart:gap-width="2"/><style:graphic-properties draw:stroke="none"/></style:style>
+<style:style style:name="value" style:family="chart"><style:chart-properties chart:display-label="false" chart:minimum="0" chart:gap-width="2"/><style:graphic-properties draw:stroke="none"/></style:style>
+<style:style style:name="plot" style:family="chart"><style:chart-properties chart:auto-size="false" chart:auto-position="false" chart:vertical="true" chart:gap-width="2" chart:data-label-number="none"/><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
+<style:style style:name="series" style:family="chart"><style:chart-properties chart:data-label-number="none"/><style:graphic-properties draw:opacity="85%" {paint} draw:fill-color="{pos}" draw:stroke="none"/></style:style>
+"#
+        );
+        let plot = format!(
+            r#"<chart:chart chart:style-name="blank" chart:class="chart:bar" svg:width="{w:.3}pt" svg:height="{h:.3}pt" xlink:type="simple" xlink:href=".."><chart:plot-area chart:style-name="plot" svg:x="0pt" svg:y="0pt" svg:width="{w:.3}pt" svg:height="{h:.3}pt"><chart:coordinate-region svg:x="0pt" svg:y="0pt" svg:width="{w:.3}pt" svg:height="{h:.3}pt"/><chart:axis chart:style-name="axis" chart:dimension="x"/><chart:axis chart:style-name="value" chart:dimension="y"/><chart:series chart:style-name="series" chart:values-cell-range-address="{range}" chart:class="chart:bar"/><chart:wall chart:style-name="blank"/></chart:plot-area></chart:chart>"#
+        );
+        objects.push((
+            format!("{path}/content.xml"),
+            content("chart", &defs, &plot),
+        ));
+        *styles += &format!(
+            r#"<style:style style:name="{path}" style:family="graphic"><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>"#
+        );
+        let frame_h = h + 3.4;
+        let frame = format!(
+            r#"<draw:frame draw:name="{path}" draw:style-name="{path}" svg:x="-3.4pt" svg:y="-3.4pt" svg:width="{w:.3}pt" svg:height="{frame_h:.3}pt"><draw:object draw:notify-on-update-of-ranges="{range}" xlink:href="./{path}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>"#
+        );
+        frames.entry((b.top, b.left)).or_default().push_str(&frame);
+    }
+}
+
+pub(in crate::ods) fn import_chart(
+    book: &Book,
+    s: u32,
+    anchor: Pos,
+    path: &str,
+    xml: &str,
+) -> Option<(String, Input)> {
+    let (id, hex) = path
+        .strip_prefix("HelionBars")?
+        .strip_suffix("/content.xml")?
+        .split_once('N')?;
+    if id.parse::<usize>().is_err() || hex.len() != 6 || !hex.bytes().all(|b| b.is_ascii_hexdigit())
+    {
+        return None;
+    }
+    let neg = format!("#{hex}");
+    let doc = Document::parse(xml).ok()?;
+    let chart = doc
+        .descendants()
+        .find(|n| n.has_tag_name("chart") && attr(*n, "class") == "chart:bar")?;
+    let mut series = chart.descendants().filter(|n| n.has_tag_name("series"));
+    let first = series.next()?;
+    let (sheet, b) = ranges::range(book, s, attr(first, "values-cell-range-address"))?;
+    if sheet != s
+        || anchor != (b.top, b.left)
+        || b.left != b.right
+        || !(3..=128).contains(&(b.bottom - b.top + 1))
+        || series.next().is_some()
+    {
+        return None;
+    }
+    let props = doc
+        .descendants()
+        .find(|n| n.has_tag_name("style") && attr(*n, "name") == attr(first, "style-name"))?
+        .children()
+        .find(|n| n.has_tag_name("graphic-properties"))?;
+    Some((
+        crate::styles::range(&b.range(s)),
+        Input::DataBar {
+            min: None,
+            max: None,
+            positive_color: Color::from_rgb(attr(props, "fill-color")).ok()?,
+            negative_color: Color::from_rgb(&neg).ok()?,
+            is_gradient: attr(props, "fill") == "gradient",
+            show_value: true,
+        },
+    ))
+}
+
+#[test]
+fn strict_linked_bars_recalculate_without_extra_charts() {
+    let mut b = overview().unwrap();
+    for amount in [96., 480.] {
+        let bytes = crate::ods::hybrid(&b).unwrap();
+        let (mut z, xml) = unpack(&bytes, "spreadsheet").unwrap();
+        assert!(xml.contains("HelionBars") && !xml.contains("calcext:data-bar"));
+        let key = z
+            .file_names()
+            .flatten()
+            .find(|n| n.starts_with("HelionBars") && n.ends_with("/content.xml"))
+            .unwrap()
+            .into_owned();
+        let plot = String::from_utf8(crate::odf::part(&mut z, &key).unwrap()).unwrap();
+        assert!(
+            plot.contains("chart:values-cell-range-address=") && !plot.contains("chart:maximum=")
+        );
+        let charts = b.settings(0).unwrap().charts.len();
+        b = crate::ods::read(&bytes, &|_| Ok(())).unwrap();
+        assert_eq!(b.settings(0).unwrap().charts.len(), charts);
+        assert_eq!(b.get_conditional_formatting_list(0).unwrap().len(), 2);
+        assert!(
+            matches!(b.get_model().get_cell_value_by_index(0,2,6).unwrap(),CellValue::Number(n) if n==amount)
+        );
+        if let Some(dir) = std::env::var_os("HELION_INTEROP") {
+            std::fs::write(
+                std::path::Path::new(&dir).join(format!("bars-{amount}.ods")),
+                &bytes,
+            )
+            .unwrap();
+        }
+        b.set_user_input(0, 2, 4, "15").unwrap();
+    }
+}

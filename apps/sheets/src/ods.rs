@@ -1111,15 +1111,18 @@ pub fn read(bytes: &[u8], stage: &Progress<'_>) -> Res<Book> {
             }
         }
     }
+    let mut live_bars = Vec::new();
     for (s, anchor, path) in graphs {
         if let Ok(bytes) = part(&mut zip, &path) {
             graph_budget = graph_budget
                 .checked_sub(bytes.len())
                 .ok_or("ODS · charts")?;
-            if let Ok(xml) = std::str::from_utf8(&bytes)
-                && let Some(g) = graphs::read_chart(&book, s, anchor, xml)
-            {
-                book.settings_mut(s).charts.push(g);
+            if let Ok(xml) = std::str::from_utf8(&bytes) {
+                if let Some(bar) = conditional::bars::import_chart(&book, s, anchor, &path, xml) {
+                    live_bars.push((s, bar));
+                } else if let Some(g) = graphs::read_chart(&book, s, anchor, xml) {
+                    book.settings_mut(s).charts.push(g);
+                }
             }
         }
     }
@@ -1134,6 +1137,10 @@ pub fn read(bytes: &[u8], stage: &Progress<'_>) -> Res<Book> {
         )?;
     }
     maps.apply(&mut book)?;
+    for (s, (range, rule)) in live_bars {
+        book.add_conditional_formatting(s, &range, rule)?;
+        book.settings_mut(s).odf_native_bars = true;
+    }
     book.refilter();
     book.loaded();
     Ok(book)
@@ -1338,6 +1345,11 @@ fn encode_mode(book: &Book, strict: bool, calc: bool) -> Res<Vec<u8>> {
             .unwrap_or_default();
         let mut frames = graphs::frames(book, s, &mut objects)?;
         shapes::write(book, s, &mut styles, &mut frames);
+        if let Some(maps) = &maps {
+            for bar in &maps.2 {
+                bar.write(&mut styles, &mut objects, &mut frames);
+            }
+        }
         let mut layout = layout::Layout::new(&sheet.merged_cells, &sheet.comments)?;
         let columns = sheet
             .dimension()

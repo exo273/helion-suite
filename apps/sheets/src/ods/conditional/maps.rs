@@ -6,6 +6,7 @@ use crate::records::Block;
 pub(in crate::ods) struct Maps(
     std::collections::BTreeMap<(i32, i32), (i32, String)>,
     pub(in crate::ods) std::collections::BTreeSet<usize>,
+    pub(in crate::ods) Vec<bars::Live>,
 );
 impl Maps {
     pub(in crate::ods) fn at(&self, c: i32, r: i32) -> Option<(i32, &str)> {
@@ -55,6 +56,26 @@ pub(in crate::ods) fn export(book: &Book, s: u32, defs: &mut String, hybrid: boo
             if !hybrid {
                 ranges.1.extend(rules.iter().map(|view| view.index));
             }
+            continue;
+        }
+        if hybrid
+            && ranges.2.len() < 16
+            && rules.len() == 1
+            && let Some(live) = bars::Live::new(
+                book,
+                s,
+                Block {
+                    left,
+                    top,
+                    right,
+                    bottom,
+                },
+                &rules[0].cf_rule,
+            )
+        {
+            // Reserve the range so the snapshot fallback does not shade it too.
+            ranges.0.insert((left, top), (bottom, String::new()));
+            ranges.2.push(live);
             continue;
         }
         let mut defs_for_group = String::new();
