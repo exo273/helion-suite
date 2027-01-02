@@ -317,9 +317,15 @@ impl Live {
         } = self;
         // Calc strips processing instructions on save but keeps the object path.
         let path = format!("HelionBars{}N{}", objects.len() + 1, &neg[1..]);
+        // The plot leaves the end of the cell free for the value. Stop the
+        // gradient before pure white so it doesn't bleach the shortened bar.
+        let opacity = if *gradient { 98 } else { 91 };
         let paint = if *gradient {
+            let rgb = u32::from_str_radix(&pos[1..], 16).expect("validated RGB");
+            let tint = |shift: u32| (((rgb >> shift) & 255) + 4 * 255 + 2) / 5;
+            let end = format!("#{:02x}{:02x}{:02x}", tint(16), tint(8), tint(0));
             let xml = format!(
-                r##"<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3"><office:styles><draw:gradient draw:name="BarInk" draw:style="linear" draw:start-color="{pos}" draw:end-color="#ffffff" draw:angle="90deg"/></office:styles></office:document-styles>"##
+                r##"<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3"><office:styles><draw:gradient draw:name="BarInk" draw:style="linear" draw:start-color="{pos}" draw:end-color="{end}" draw:angle="90deg"/></office:styles></office:document-styles>"##
             );
             objects.push((format!("{path}/styles.xml"), xml));
             r#"draw:fill="gradient" draw:fill-gradient-name="BarInk""#
@@ -332,7 +338,7 @@ impl Live {
 <style:style style:name="axis" style:family="chart"><style:chart-properties chart:display-label="false" chart:reverse-direction="true" chart:gap-width="0"/><style:graphic-properties draw:stroke="none"/></style:style>
 <style:style style:name="value" style:family="chart"><style:chart-properties chart:display-label="false" chart:minimum="0" chart:gap-width="0"/><style:graphic-properties draw:stroke="none"/></style:style>
 <style:style style:name="plot" style:family="chart"><style:chart-properties chart:auto-size="false" chart:auto-position="false" chart:vertical="true" chart:gap-width="0" chart:data-label-number="none"/><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
-<style:style style:name="series" style:family="chart"><style:chart-properties chart:data-label-number="none"/><style:graphic-properties draw:opacity="91%" {paint} draw:fill-color="{pos}" draw:stroke="none"/></style:style>
+<style:style style:name="series" style:family="chart"><style:chart-properties chart:data-label-number="none"/><style:graphic-properties draw:opacity="{opacity}%" {paint} draw:fill-color="{pos}" draw:stroke="none"/></style:style>
 "#
         );
         let plot = format!(
