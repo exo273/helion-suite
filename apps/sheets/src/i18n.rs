@@ -20,9 +20,15 @@ pub const LANGUAGES: [(&str, &str); 14] = [
 fn path() -> PathBuf {
     glib::user_config_dir().join("helion-sheets/language")
 }
-pub(crate) fn current_language() -> &'static str {
+fn current_language() -> &'static str {
     let saved = fs::read_to_string(path()).unwrap_or_default();
     LANGUAGES.iter().find(|(code, _)| *code == saved.trim()).map_or("en", |(code, _)| *code)
+}
+
+// Like the translation catalog, the active locale changes on restart.
+pub(crate) fn active_language() -> &'static str {
+    static CODE: OnceLock<&'static str> = OnceLock::new();
+    CODE.get_or_init(current_language)
 }
 
 type Catalog = HashMap<String, String>;
@@ -51,7 +57,7 @@ fn catalog(code: &str) -> Catalog {
 }
 pub fn tr(s: &str) -> &str {
     static M: OnceLock<Catalog> = OnceLock::new();
-    M.get_or_init(|| catalog(current_language()))
+    M.get_or_init(|| catalog(active_language()))
         .get(s)
         .map_or(s, String::as_str)
 }

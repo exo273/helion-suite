@@ -74,7 +74,7 @@ pub fn value(m: &Book, s: u32, r: i32, c: i32) -> String {
 pub fn shown(m: &Book, s: u32, r: i32, c: i32) -> String {
     let text = value(m, s, r, c);
     if m.get_model().get_cell_type(s, r, c) == Ok(CellType::ErrorValue) {
-        error_name(&text, crate::i18n::current_language()).to_string()
+        error_name(&text, crate::i18n::active_language()).to_string()
     } else {
         text
     }
@@ -101,6 +101,10 @@ pub fn error_name<'a>(spanish: &'a str, code: &str) -> &'a str {
         .find(|(from, _)| from.as_str() == spanish)
         .map_or(spanish, |(_, to)| to.as_str())
 }
+pub fn matches_search(m: &Book, s: u32, r: i32, c: i32, lowercase_query: &str) -> bool {
+    shown(m, s, r, c).to_lowercase().contains(lowercase_query)
+}
+
 pub fn dim(m: &Book, s: u32) -> (i32, i32) {
     let v = m.get_model().workbook.worksheets[s as usize].dimension();
     (v.max_row.max(1), v.max_column.max(1))
@@ -581,9 +585,13 @@ mod tests {
         m.set_user_input(0, 1, 1, "=NOEXISTE()").unwrap();
         m.set_user_input(0, 2, 1, "'#¿NOMBRE?").unwrap();
         m.set_user_input(0, 3, 1, "=1/0").unwrap();
-        let code = crate::i18n::current_language();
+        let code = crate::i18n::active_language();
         assert_eq!(shown(&m, 0, 1, 1), error_name("#¿NOMBRE?", code));
         assert_eq!(shown(&m, 0, 3, 1), error_name("#¡DIV/0!", code));
+        let query = error_name("#¿NOMBRE?", code).to_lowercase();
+        assert!(matches_search(&m, 0, 1, 1, &query));
+        assert_eq!(value(&m, 0, 1, 1), "#¿NOMBRE?");
+        assert_eq!(matches_search(&m, 0, 2, 1, &query), query == "#¿nombre?");
         // Text that looks like an error code stays as typed.
         assert_eq!(shown(&m, 0, 2, 1), "#¿NOMBRE?");
     }
