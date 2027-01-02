@@ -611,6 +611,14 @@ pub(super) fn write(
     // replacement images alongside it for readers without a math engine.
     // Keep an imported replacement only for untouched linear math.
     // If the formula changed, let the reader typeset the new MathML.
+    // Impress prints the first alternative. Keep the imported vector preview
+    // ahead of the inline equation only while it still matches the editable text.
+    if mode == FormulaMode::Inline && kind == "formula" {
+        let image = replacement_image(z, manifest, &path, o)?;
+        if !image.is_empty() {
+            return Ok(Some(format!("{image}<draw:object>{xml}</draw:object>")));
+        }
+    }
     let linear = mode == FormulaMode::Editable && !o.text.contains('\\');
     if portable && kind == "formula" && !linear {
         let expanded = if packaged {
@@ -650,6 +658,11 @@ pub(super) fn write(
         return Ok(Some(object + &image));
     }
     let object = package_object(z, manifest, &path, kind, xml)?;
+    let replacement = replacement_image(z, manifest, &path, o)?;
+    Ok(Some(format!("{object}{replacement}")))
+}
+
+fn replacement_image(z: &mut Archive, manifest: &mut String, path: &str, o: &Obj) -> Res<String> {
     let mut replacement = String::new();
     if let Some(p) = &o.odp_preview
         && p.current(o)
@@ -667,7 +680,7 @@ pub(super) fn write(
             );
         }
     }
-    Ok(Some(format!("{object}{replacement}")))
+    Ok(replacement)
 }
 
 #[test]
@@ -692,6 +705,20 @@ fn editable_objects() {
     d.slides[0].objects = vec![o, t];
     let path = std::env::temp_dir().join(format!("{}.odp", glib::uuid_string_random()));
     for expected in ["a=3", "b=27"] {
+        let inline = super::hybrid_profile(&d, true).unwrap();
+        fs::write(&path, &inline).unwrap();
+        let mut z = ZipArchive::new(Cursor::new(inline)).unwrap();
+        let content = xml(&mut z, "content.xml").unwrap();
+        assert_eq!(
+            content.find("<draw:image").unwrap() < content.find("<draw:object>").unwrap(),
+            expected == "a=3"
+        );
+        let restored = super::read(&path).unwrap();
+        assert_eq!(restored.slides[0].objects[0].text, expected);
+        assert_eq!(
+            restored.slides[0].objects[0].odp_preview.is_some(),
+            expected == "a=3"
+        );
         let portable = super::encode(&d, true).unwrap();
         fs::write(&path, &portable).unwrap();
         let mut ordinary = ZipArchive::new(Cursor::new(portable)).unwrap();

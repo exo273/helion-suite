@@ -1392,6 +1392,7 @@ fn odp(d: &Deck, z: &mut Archive, mode: FormulaMode) -> Res<()> {
                 // Impress skips href-less OLE frames unless it can instantiate
                 // a placeholder. Do not set presentation:class (would hide it).
                 let hint = if mode == FormulaMode::Inline
+                    && object.starts_with("<draw:object")
                     && o.odp_embedded.as_deref() == Some("formula")
                 {
                     r#" presentation:placeholder="true""#
