@@ -968,7 +968,7 @@ dependencies = [
 
 [[package]]
 name = "helion-docs"
-version = "1.0.0-rc.74"
+version = "1.0.0-rc.75"
 dependencies = [
  "cairo-rs",
  "ego-tree",
@@ -1000,7 +1000,7 @@ dependencies = [
 
 [[package]]
 name = "helion-notes"
-version = "1.0.0-rc.74"
+version = "1.0.0-rc.75"
 dependencies = [
  "futures-channel",
  "gtk4",
@@ -1017,7 +1017,7 @@ dependencies = [
 
 [[package]]
 name = "helion-sheets"
-version = "1.0.0-rc.74"
+version = "1.0.0-rc.75"
 dependencies = [
  "cairo-rs",
  "calamine",
@@ -1038,7 +1038,7 @@ dependencies = [
 
 [[package]]
 name = "helion-slides"
-version = "1.0.0-rc.74"
+version = "1.0.0-rc.75"
 dependencies = [
  "cairo-rs",
  "gtk4",

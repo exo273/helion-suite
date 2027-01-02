@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0-rc.75 · Flatpak file creation (unreleased)
+
+* [Issue #10](https://github.com/exo273/helion-suite/issues/10), reported by [@quentez](https://github.com/quentez). Docs can save new documents and Slides can export ODP copies through the Flatpak document portal when it rejects hard links.
+* Core now shares the same publication code with the headless CLI and mail merge. Linux uses an atomic move with `RENAME_NOREPLACE` when hard links are unavailable. Existing files and dangling symlinks remain protected. Publication fails if neither operation is supported.
+* Tested on x86_64 with GNOME Platform 51 and the document portal. Tests covered DOCX creation, all four protected ODP exports, CLI output, two CSV merge records and refusal to overwrite existing files.
+
+## 1.0.0-rc.74 · OpenDocument validation
+
+* [RC74 audit](docs/RC74.es.md) improved the alignment of editable equations and wide gradient bars. Both saves retained strict validation for 118 of 118 documents and pixel equality for 196 of 199 pages.
+
 ## 1.0.0-rc.73 · Desktop release since RC60
 
 ### Contributions by Elias Khanzada ([@enzuru](https://github.com/enzuru))
