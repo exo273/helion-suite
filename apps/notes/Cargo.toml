@@ -2,7 +2,7 @@
 license="AGPL-3.0-only"
 name="helion-notes"
 edition="2024"
-version="1.0.0-rc.63"
+version="1.0.0-rc.64"
 
 [dependencies]
 pangocairo="0.21"
