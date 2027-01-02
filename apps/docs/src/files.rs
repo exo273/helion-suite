@@ -40,7 +40,7 @@ pub fn load(app: &adw::Application, p: PathBuf) {
     if OPEN.with_borrow(|v| {
         v.iter().any(|u| {
             if u.original.as_ref() == Some(&p) || u.path.borrow().as_ref() == Some(&p) {
-                u.win.present();
+                u.page.present();
                 true
             } else {
                 false
@@ -345,7 +345,7 @@ impl Ui {
                 u.sync(false);
                 u.hint.set_text(tr("Guardado"));
                 if exit {
-                    u.win.close()
+                    u.page.close()
                 }
             }
         });
@@ -413,7 +413,7 @@ impl Ui {
             glib::ControlFlow::Continue
         });
         let weak = Rc::downgrade(self);
-        self.win.connect_close_request(move |win| {
+        self.page.on_close(move || {
             if let Some(u) = weak.upgrade() {
                 if u.e.borrow().dirty() || u.recovered.get() {
                     let dialog = gtk::AlertDialog::builder()
@@ -429,7 +429,7 @@ impl Ui {
                                 e.saved = e.now.doc.clone();
                                 drop(e);
                                 u.recovered.set(false);
-                                u.win.close()
+                                u.page.close()
                             }
                             Ok(2) => u.save(false, false, true),
                             _ => {}
@@ -439,8 +439,8 @@ impl Ui {
                 }
                 u.clear_draft();
                 u.im.set_client_widget(None::<&gtk::Widget>);
+                OPEN.with_borrow_mut(|v| v.retain(|other| !Rc::ptr_eq(other, &u)));
             }
-            OPEN.with_borrow_mut(|v| v.retain(|u| u.win != *win));
             glib::Propagation::Proceed
         });
     }
@@ -495,7 +495,7 @@ fn recover(app: &adw::Application, path: PathBuf) {
     if OPEN.with_borrow(|v| {
         v.iter().any(|u| {
             if u.backup == path {
-                u.win.present();
+                u.page.present();
                 true
             } else {
                 false

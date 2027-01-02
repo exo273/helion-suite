@@ -53,6 +53,8 @@ fn data() -> PathBuf {
 struct Ui {
     palette: format_bar::Palette,
     win: ApplicationWindow,
+    page: Rc<helion_core::documents::Page>,
+    untitled: String,
     e: RefCell<Editor>,
     area: access::Canvas,
     scroll: ScrolledWindow,
@@ -268,7 +270,7 @@ impl Ui {
             .or(self.original.as_ref())
             .and_then(|p| p.file_name())
             .and_then(|n| n.to_str())
-            .unwrap_or(tr("Sin título"));
+            .unwrap_or(&self.untitled);
         let dirty = if e.dirty() || self.recovered.get() {
             "•  "
         } else {
@@ -277,7 +279,7 @@ impl Ui {
         let caption = format!("{dirty}{name}   ·   Helion Docs");
         if self.title.text().as_str() != caption {
             self.title.set_text(&caption);
-            self.win.set_title(Some(&format!("{name} — Helion Docs")));
+            self.page.caption(name, !dirty.is_empty(), "Helion Docs");
         }
         drop(path);
         self.status.set_text(&format!(
@@ -414,18 +416,32 @@ fn build_with_backup(
     source: Option<PathBuf>,
     draft: Option<PathBuf>,
 ) -> Rc<Ui> {
-    let win = ApplicationWindow::builder()
-        .application(app)
-        .title("Helion Docs")
-        .default_width(1290)
-        .default_height(880)
-        .icon_name(ID)
-        .build();
     let root = Row::new(Vertical, 0);
-    win.set_child(Some(&root));
     let bar = gtk::HeaderBar::new();
     bar.add_css_class("flat");
-    win.set_titlebar(Some(&bar));
+    let page = helion_core::documents::Page::new(
+        app,
+        || {
+            ApplicationWindow::builder()
+                .application(app)
+                .title("Helion Docs")
+                .default_width(1290)
+                .default_height(880)
+                .icon_name(ID)
+                .build()
+        },
+        &root,
+        &bar,
+        "x-office-document-symbolic",
+        tr("Nuevo"),
+        {
+            let app = app.clone();
+            move || {
+                build(&app, Doc::default(), None);
+            }
+        },
+    );
+    let win = page.window();
     let area: access::Canvas = glib::Object::builder()
         .property("focusable", true)
         .property("hexpand", true)
@@ -450,6 +466,8 @@ fn build_with_backup(
     let u = Rc::new(Ui {
         palette: Default::default(),
         win: win.clone(),
+        untitled: page.untitled(tr("Sin título")),
+        page,
         e: RefCell::new(Editor::new(doc)),
         area,
         scroll,
@@ -601,7 +619,7 @@ fn build_with_backup(
             .set_text(tr("Original protegido · Guarda una copia para conservar los cambios"))
     }
     OPEN.with_borrow_mut(|v| v.push(u.clone()));
-    win.present();
+    u.page.present();
     u.area.grab_focus();
     u.notice();
     thread_local! {static FIRST:Cell<bool>=const{Cell::new(true)}}

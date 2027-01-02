@@ -452,18 +452,7 @@ impl Ui {
             "Menú contextual" => self.context(None),
             "Ir a página" => self.jump(),
             "Documento siguiente" | "Documento anterior" => {
-                let windows = self.app().windows();
-                if let Some(i) = windows
-                    .iter()
-                    .position(|w| w == self.win.upcast_ref::<gtk::Window>())
-                {
-                    windows[(i + if cmd == "Documento siguiente" {
-                        1
-                    } else {
-                        windows.len() - 1
-                    }) % windows.len()]
-                    .present();
-                }
+                self.page.step(cmd == "Documento anterior");
             }
             "Maximizar" => {
                 if self.win.is_maximized() {

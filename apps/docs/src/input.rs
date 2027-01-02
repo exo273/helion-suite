@@ -411,7 +411,7 @@ impl Ui {
             }
             Proceed
         });
-        self.win.add_controller(keys);
+        self.page.add_controller(keys);
         let click = gtk::GestureClick::new();
         let right = gtk::GestureClick::new();
         right.set_button(3);

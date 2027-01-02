@@ -575,7 +575,7 @@ impl Ui {
             "Guardar" | "Guardar como" | "Exportar PDF" => {
                 self.save(key != "Guardar", key == "Exportar PDF", false)
             }
-            "Cerrar" => self.win.close(),
+            "Cerrar" => self.page.close(),
             "Imprimir" => self.print(),
             "Buscar" => self.search(),
             "Deshacer" | "Rehacer" => {

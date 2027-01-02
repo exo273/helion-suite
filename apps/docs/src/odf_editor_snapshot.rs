@@ -42,7 +42,7 @@ fn first_view() {
                     .unwrap()
                     .write_all(png.as_ref())
                     .unwrap();
-                u.win.close();
+                u.page.close();
                 return;
             }
         }
