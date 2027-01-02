@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC62 · Choose how to save OpenDocument files
+
+The default profile preserves Writer borders and Calc data bars. For workflows requiring strict XML, enable **Save in strict ODF 1.3** in **Settings → Styles**. This can change borders, data bars and equations. See the [two-profile comparison](OPENDOCUMENT.md).
+
 ## RC61 · OpenDocument in Sheets
 
 All 65 spreadsheet pages in the validation set matched after the ordinary save. Sheets samples intermediate colors and preserves native Calc data bars on imported sheets. Choose hybrid export for extension-free XML. It represents bar intensity through cell shading.

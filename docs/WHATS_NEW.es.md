@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC62 · Elige cómo guardar archivos OpenDocument
+
+El perfil predeterminado conserva los bordes de Writer y las barras de datos de Calc. Si necesitas XML estricto, activa **Guardar en ODF 1.3 estricto** en **Configuración → Estilos**. Pueden cambiar los bordes, las barras y las ecuaciones. Consulta la [comparación de perfiles](RC62.es.md).
+
 ## RC61 · OpenDocument en Sheets
 
 Coincidieron las 65 páginas de hojas de cálculo del corpus. Sheets mejora los tonos intermedios y conserva las barras nativas de Calc en hojas importadas. La copia híbrida usa la intensidad del fondo para evitar extensiones.

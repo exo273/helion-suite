@@ -1,4 +1,17 @@
-# OpenDocument validation · RC61
+# OpenDocument validation · RC62
+
+[Report in Spanish](RC62.es.md) · [Per-file audit](rc62-audit.csv)
+
+| Save profile | Controlled page matches | ODF 1.3 XML only | Separate MathML 3 validation |
+| --- | ---: | ---: | ---: |
+| Fidelity (default) | 199/199 | 114/118 | 116/118 |
+| Strict | 195/199 | 118/118 | 118/118 |
+
+The two rows represent separate outputs. Fidelity preserves Writer character borders and Calc data bars. Strict mode changes those two examples and two equation layouts. Schema results held through two saves. The visual comparison uses the first save and reuses RC61 renders for 41 spreadsheets with identical package contents.
+
+Select **Settings → Styles → Save in strict ODF 1.3** or set `HELION_ODF_PROFILE=strict` for a process. Use `HELION_ODF_PROFILE=fidelity` to override a saved strict preference.
+
+## RC61 archive
 
 [Report in Spanish](RC61.es.md) · [Per-file audit](rc61-audit.csv)
 

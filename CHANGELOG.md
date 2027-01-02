@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.62 · OpenDocument save profiles
+
+- Docs preserves vertical text alignment, rounded table frames and native Writer character borders.
+- Slides aligns tiled table fills with Impress.
+- Docs, Sheets and Slides share an optional strict ODF 1.3 preference and a headless override.
+- [Controlled comparison](docs/OPENDOCUMENT.md) improved from 194 to 199 matching pages in fidelity mode. Strict mode matched 195 pages and passed XML validation for all 118 files.
+
 ## 1.0.0-rc.61 · OpenDocument in Sheets
 
 All 65 spreadsheet pages in the validation set matched after the ordinary save. Sheets samples intermediate colors and preserves native Calc data bars on imported sheets. Choose hybrid export for extension-free XML. It represents bar intensity through cell shading.
