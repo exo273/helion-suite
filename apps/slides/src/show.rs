@@ -564,7 +564,7 @@ fn launch(
             if !r.solo
                 && let Some(u) = r.ui.upgrade()
             {
-                u.win.present()
+                u.page.present()
             }
             if r.practice {
                 r.results()

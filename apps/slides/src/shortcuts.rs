@@ -343,7 +343,7 @@ pub fn wire(u: &Rc<Ui>, scale: &gtk::Scale) {
                 "Nueva presentación" => files::new(&u),
                 "Abrir" => files::open(&u),
                 "Guardar" => files::save(&u, false),
-                "Cerrar" => u.win.close(),
+                "Cerrar" => u.page.close(),
                 "Salir" => {
                     if let Some(app) = u.win.application() {
                         for win in app.windows() {
@@ -487,7 +487,7 @@ pub fn wire(u: &Rc<Ui>, scale: &gtk::Scale) {
         }
         Stop
     });
-    u.win.add_controller(key);
+    u.page.add_controller(key);
 }
 #[test]
 fn unique_shortcuts() {

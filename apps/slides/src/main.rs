@@ -116,6 +116,8 @@ struct Ui {
     players: media::Players,
     editor: editor::Editor,
     win: ApplicationWindow,
+    page: Rc<helion_core::documents::Page>,
+    untitled: String,
     deck: RefCell<Deck>,
     index: Cell<usize>,
     sel: RefCell<Vec<usize>>,
@@ -192,7 +194,7 @@ impl Ui {
             .as_ref()
             .and_then(|p| p.file_name())
             .map(|p| p.to_string_lossy().to_string())
-            .unwrap_or_else(|| tr("Sin título").into());
+            .unwrap_or_else(|| self.untitled.clone());
         self.title
             .set_tooltip_text(Some(concat!("Helion Slides ", env!("CARGO_PKG_VERSION"))));
         self.title.set_text(&format!(
@@ -200,7 +202,7 @@ impl Ui {
             if self.dirty.get() { "•  " } else { "" },
             name
         ));
-        self.win.set_title(Some(&format!("{name} — Helion Slides")))
+        self.page.caption(&name, self.dirty.get(), "Helion Slides")
     }
     fn change(self: &Rc<Self>, f: impl FnOnce(&mut Deck, usize)) {
         editor::finish(self, false);
@@ -530,15 +532,29 @@ impl Ui {
 }
 thread_local! {static WINDOWS:RefCell<Vec<Rc<Ui>>>=const{RefCell::new(vec![])};}
 fn build(app: &adw::Application) -> Rc<Ui> {
-    let win = ApplicationWindow::builder()
-        .application(app)
-        .default_width(1320)
-        .default_height(850)
-        .build();
     let root = Row::new(Vertical, 0);
-    win.set_child(Some(&root));
     let bar = gtk::HeaderBar::new();
-    win.set_titlebar(Some(&bar));
+    let page = helion_core::documents::Page::new(
+        app,
+        || {
+            ApplicationWindow::builder()
+                .application(app)
+                .default_width(1320)
+                .default_height(850)
+                .build()
+        },
+        &root,
+        &bar,
+        "x-office-presentation-symbolic",
+        tr("Nueva presentación"),
+        {
+            let app = app.clone();
+            move || {
+                build(&app);
+            }
+        },
+    );
+    let win = page.window();
     let canvas = DrawingArea::builder()
         .hexpand(true)
         .vexpand(true)
@@ -555,6 +571,8 @@ fn build(app: &adw::Application) -> Rc<Ui> {
         palette: Default::default(),
         players: Default::default(),
         win: win.clone(),
+        untitled: page.untitled(tr("Sin título")),
+        page,
         deck: RefCell::new(Deck::default()),
         index: Cell::new(0),
         sel: Default::default(),
@@ -800,7 +818,7 @@ fn build(app: &adw::Application) -> Rc<Ui> {
     pictures::wire(&u);
     files::watch(&u);
     u.refresh();
-    win.present();
+    u.page.present();
     u.canvas.set_accessible_role(gtk::AccessibleRole::Group);
     u.canvas
         .update_property(&[gtk::accessible::Property::Label(tr("Diapositiva"))]);
@@ -808,10 +826,6 @@ fn build(app: &adw::Application) -> Rc<Ui> {
         .update_property(&[gtk::accessible::Property::Label(tr("Notas del orador"))]);
     u.canvas.grab_focus();
     WINDOWS.with_borrow_mut(|v| v.push(u.clone()));
-    win.connect_close_request(|w| {
-        WINDOWS.with_borrow_mut(|v| v.retain(|u| u.win != *w));
-        glib::Propagation::Proceed
-    });
     u
 }
 mod welcome;
@@ -884,7 +898,7 @@ fn main() {
         }
         let u = build(app);
         library::startup();
-        u.win.present()
+        u.page.present()
     });
     app.run();
 }

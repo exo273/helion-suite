@@ -22,13 +22,14 @@ pub fn other(u: &Ui, path: &Path) -> bool {
 }
 pub fn open(app: &adw::Application, path: &Path) {
     if let Some(u) = existing(path) {
-        u.win.present();
+        u.page.present();
         return;
     }
     let empty = WINDOWS.with_borrow(|v| {
         v.iter()
             .find(|u| {
-                u.win.is_active()
+                u.page.active()
+                    && u.win.is_active()
                     && u.win.is_sensitive()
                     && !u.dirty.get()
                     && u.source.borrow().is_none()
@@ -341,6 +342,12 @@ fn windows_and_recovery() {
     assert_eq!(windows.len(), 2);
     let a = &windows[0];
     let b = &windows[1];
+    assert_eq!(a.win, b.win);
+    assert!(a.page.active(), "reopening a selects its existing tab");
+    a.page.step(false);
+    assert!(b.page.active());
+    b.page.step(true);
+    assert!(a.page.active());
     assert_eq!(recent().len(), 2);
     for (n, u) in windows.iter().enumerate() {
         u.change(|d, _| d.slides[0].notes = format!("test {n}"));
@@ -378,10 +385,10 @@ fn windows_and_recovery() {
             .notes
             .starts_with("test ")
     );
-    a.win.close();
+    a.page.close();
     assert_eq!(WINDOWS.with_borrow(|v| v.len()), 1);
     b.dirty.set(false);
-    b.win.close();
+    b.page.close();
     assert_eq!(pending(), vec![recovery(b)]);
 }
 #[test]

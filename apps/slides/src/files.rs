@@ -306,20 +306,22 @@ pub fn watch(u: &Rc<Ui>) {
         glib::ControlFlow::Continue
     });
     let weak = Rc::downgrade(u);
-    u.win.connect_close_request(move |w| {
-        if !w.is_sensitive() {
+    u.page.on_close(move || {
+        let Some(u) = weak.upgrade() else {
+            return glib::Propagation::Proceed;
+        };
+        if !u.win.is_sensitive() {
             return glib::Propagation::Stop;
         }
-        if let Some(u) = weak.upgrade()
-            && u.dirty.get()
-        {
+        if u.dirty.get() {
             ask(&u, |u| {
                 u.dirty.set(false);
                 library::clear(u);
-                u.win.close()
+                u.page.close()
             });
             return glib::Propagation::Stop;
         }
+        WINDOWS.with_borrow_mut(|v| v.retain(|other| !Rc::ptr_eq(other, &u)));
         glib::Propagation::Proceed
     });
 }
