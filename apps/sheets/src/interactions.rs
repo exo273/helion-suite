@@ -443,6 +443,14 @@ impl Ui {
         }
         self.grid.queue_draw()
     }
+    pub(crate) fn finish_drag(&self, dx: f64, dy: f64) {
+        // The pointer may have moved since GTK's last drag-update.
+        if let Gesture::Move { dx: x, dy: y, .. } = &mut *self.gesture.borrow_mut() {
+            *x = dx;
+            *y = dy;
+        }
+        self.finish();
+    }
     pub(crate) fn finish(&self) {
         match self.gesture.take() {
             Gesture::Move {
@@ -453,9 +461,14 @@ impl Ui {
                 dy,
             } if dx.abs() + dy.abs() > 4. => {
                 let pos = self.hit((x + dx).max(X + 1.), (y + dy).max(Y + 1.));
-                if pos.0 > 0 && pos.1 > 0 {
-                    self.book.borrow_mut().settings_mut(self.sheet.get()).charts[index].anchor =
-                        pos;
+                let sheet = self.sheet.get();
+                let mut book = self.book.borrow_mut();
+                if pos.0 > 0 && pos.1 > 0
+                    && let Some(chart) = book.settings(sheet).and_then(|s| s.charts.get(index))
+                    && chart.anchor != pos
+                {
+                    book.settings_mut(sheet).charts[index].anchor = pos;
+                    drop(book);
                     self.changed(0)
                 }
             }
@@ -582,9 +595,9 @@ impl Ui {
             }
         });
         let weak = Rc::downgrade(self);
-        drag.connect_drag_end(move |_, _, _| {
+        drag.connect_drag_end(move |_, dx, dy| {
             if let Some(u) = weak.upgrade() {
-                u.finish()
+                u.finish_drag(dx, dy)
             }
         });
         self.grid.add_controller(drag);

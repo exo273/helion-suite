@@ -982,11 +982,24 @@ fn editor_smoke() {
         let target = (origin.0 + 1, column);
         let (tx, ty) = cell_point(target);
         u.press(x, y, 1, false);
-        u.motion(tx, ty, tx - x, ty - y);
-        u.finish();
+        // The last motion event is still in A. The release reaches the target.
+        u.motion(x + 10., y, 10., 0.);
+        u.finish_drag(tx - x, ty - y);
         settle();
         assert_eq!(anchor(), target);
         if column == 3 {
+            u.action("Deshacer");
+            settle();
+            assert_eq!(anchor(), origin);
+            // A small drag within the original cell must preserve redo.
+            let (x, y) = cell_point(origin);
+            u.press(x, y, 1, false);
+            u.motion(x + 10., y, 10., 0.);
+            u.finish_drag(10., 0.);
+            assert_eq!(anchor(), origin);
+            u.action("Rehacer");
+            settle();
+            assert_eq!(anchor(), target);
             u.action("Deshacer");
             settle();
             assert_eq!(anchor(), origin);
