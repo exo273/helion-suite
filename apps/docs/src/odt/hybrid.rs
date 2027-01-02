@@ -21,6 +21,7 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
         }
     }
     let mut boxes = String::new();
+    let mut needs_tracking = false;
     let mut boxed_runs = std::collections::HashSet::new();
     let mut vertical = std::collections::HashSet::new();
     for n in doc.descendants().filter(Node::is_element) {
@@ -54,11 +55,26 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
                     .any(|side| props.contains(&format!(r#" fo:border-{side}="none""#)))
                     && props.contains(" style:shadow=")
                     && !props.contains(r#" style:shadow="none""#);
+                // Writer rounds the line advance up by one twip. For plain
+                // Latin words take it from the trailing advance rather than
+                // extending the painted border or shifting earlier glyphs.
+                let trim = open_edge
+                    && spans.iter().all(|s| {
+                        let Some(last) = s.last_child().filter(Node::is_text) else {
+                            return false;
+                        };
+                        let raw = &xml[last.range()];
+                        raw.ends_with(|c: char| c.is_ascii_alphanumeric())
+                            && raw.is_ascii()
+                            && raw.len() > 1
+                            && s.children().any(|c| c.has_tag_name("s"))
+                    });
+                needs_tracking |= trim;
                 let (frame, background, inner) = if open_edge {
                     let inner = format!("HelionRunInner{key}");
-                    // Allow one twip for Writer's line-width rounding.
+                    let margin = if trim { "0pt" } else { "-0.05pt" };
                     boxes += &format!(
-                        r#"<style:style style:name="{inner}" style:family="paragraph"><style:paragraph-properties{props} fo:margin-right="-0.05pt"/></style:style>"#
+                        r#"<style:style style:name="{inner}" style:family="paragraph"><style:paragraph-properties{props} fo:margin-right="{margin}"/></style:style>"#
                     );
                     (
                         r#" fo:padding="0pt" fo:border="none""#,
@@ -76,6 +92,16 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
                     r#"<style:style style:name="HelionRunBox{key}" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties{frame} fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" {background} draw:fill="none" draw:auto-grow-width="true" draw:auto-grow-height="true"/></style:style>"#
                 );
                 for (span, width) in spans.iter().zip(widths) {
+                    if trim {
+                        let end = span.last_child().unwrap().range().end;
+                        edits.push((
+                            end - 1..end,
+                            format!(
+                                r#"<text:span text:style-name="HelionRunTail">{}</text:span>"#,
+                                &xml[end - 1..end]
+                            ),
+                        ));
+                    }
                     boxed_runs.insert(span.id());
                     let r = span.range();
                     edits.push((r.start..r.start,format!(r#"<draw:frame draw:style-name="HelionRunBox{key}" text:anchor-type="as-char" svg:width="{width:.2}pt"><draw:text-box fo:min-height="1pt"><text:p text:style-name="{inner}">"#)));
@@ -181,6 +207,9 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
                 ));
                 isolated = true;
             }
+        }
+        if needs_tracking {
+            boxes += r#"<style:style style:name="HelionRunTail" style:family="text"><style:text-properties fo:letter-spacing="-0.05pt"/></style:style>"#;
         }
         if isolated {
             boxes += r#"<style:style style:name="HelionBorderLayer" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties fo:border="none" fo:padding="0pt" fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" style:background-transparency="100%" draw:fill="none" draw:auto-grow-width="false" draw:auto-grow-height="true"/></style:style>"#;
@@ -290,7 +319,18 @@ pub(super) fn unbox(xml: String) -> Result<String> {
             && attr(n, "style-name") == format!("HelionRunBox{}", attr(span, "style-name"))
         {
             out += &xml[start..n.range().start];
-            out += &xml[span.range()];
+            if let Some(tail) = span.last_child()
+                && tail.has_tag_name("span")
+                && attr(tail, "style-name") == "HelionRunTail"
+                && only(tail)
+                && let Some(text) = tail.first_child().filter(Node::is_text)
+            {
+                out += &xml[span.range().start..tail.range().start];
+                out += &xml[text.range()];
+                out += &xml[tail.range().end..span.range().end];
+            } else {
+                out += &xml[span.range()];
+            }
             start = n.range().end;
         }
     }
@@ -375,4 +415,18 @@ fn transparent_open_border_keeps_edited_run() {
     assert!(
         copy.contains(r#"<text:p><text:span text:style-name="T7">Edited</text:span></text:p>"#)
     );
+}
+
+#[test]
+fn trailing_advance_does_not_extend_the_shadowed_border() {
+    let xml = content(
+        "text",
+        r##"<style:style style:name="T8" style:family="text"><style:text-properties xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" loext:border-left="2pt solid #6666ff" loext:border-right="none" loext:shadow="#000000 -0.08cm 0.08cm" fo:font-size="12pt" fo:font-family="Liberation Serif"/></style:style>"##,
+        r#"<text:p><text:span text:style-name="T8">Open<text:s/>edge</text:span></text:p>"#,
+    );
+    let saved = convert(&xml).unwrap();
+    assert!(saved.contains(r#"text:style-name="HelionRunTail">e</text:span>"#));
+    assert!(saved.contains(r#"fo:margin-right="0pt""#));
+    let copy = unbox(saved.replace(">e</text:span>", ">es</text:span>")).unwrap();
+    assert!(copy.contains("Open<text:s/>edges</text:span>"));
 }
