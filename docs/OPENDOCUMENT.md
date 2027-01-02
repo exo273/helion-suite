@@ -1,4 +1,10 @@
-# OpenDocument validation · RC70
+# OpenDocument validation · RC71
+
+[Report in Spanish](RC71.es.md) · [Both save cycles](rc71-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
+
+Strict XML and manifest checks passed for 118/118 files in both cycles. Exact matches remain at 196/199 pages. Total differing pixels fell from 2,469 to 2,375. One page with linked data bars and two equation pages still differ. Both versions of Impress preserved the original formulas through a save and reopen before editing.
+
+## RC70 archive
 
 [Report in Spanish](RC70.es.md) · [Both save cycles](rc70-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
 

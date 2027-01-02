@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC71 · Barras de datos vinculadas
+
+Sheets mejora la alineación de los degradados entre filas. La auditoría comprueba las ecuaciones después de guardar en Impress y los valores del gráfico tras recalcular en Calc. [Resultados](RC71.es.md)
+
 ## RC70 · Ecuaciones editables y barras de datos
 
 Slides ajusta las ecuaciones con márgenes en Impress y Sheets mejora los degradados en columnas anchas. Siguen pendientes tres páginas en la comparación estricta. [Resultados](RC70.es.md)

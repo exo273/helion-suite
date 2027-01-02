@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.71 · Linked data bars and Impress save checks
+
+- Sheets adjusts the gradient frame without changing the cell grid. Differing pixels on the affected page fell from 2,346 to 2,252.
+- The audit now saves and reopens both Impress formulas before editing them. It also checks the linked Calc series and all eight cached values after recalculation.
+- Strict XML and manifest validation passed twice for 118/118 files. Exact page matches remain at 196/199. [Results](docs/OPENDOCUMENT.md)
+
 ## 1.0.0-rc.70 · Editable equations and linked gradients
 
 - Slides adjusts padded inline MathML within the original frame. Both equations survived saving and editing in Impress 24.2.7.2 and 26.8 alpha.

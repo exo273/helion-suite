@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC71 · Linked data bars
+
+Sheets improves gradient alignment across rows. The audit checks Impress equations after an unchanged save and verifies chart values after recalculation in Calc. [Results](OPENDOCUMENT.md)
+
 ## RC70 · Editable equations and data bars
 
 Slides improves the fit of padded equations in Impress. Sheets adjusts linked gradients in wide columns. Three pages still differ in the strict comparison. [Results](OPENDOCUMENT.md)
