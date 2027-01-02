@@ -613,10 +613,17 @@ pub(super) fn write(
     // If the formula changed, let the reader typeset the new MathML.
     // Impress prints the first alternative. Keep the imported vector preview
     // ahead of the inline equation only while it still matches the editable text.
-    if mode == FormulaMode::Inline && kind == "formula" {
+    if matches!(mode, FormulaMode::Inline | FormulaMode::InlineEditable) && kind == "formula" {
         let image = replacement_image(z, manifest, &path, o)?;
         if !image.is_empty() {
-            return Ok(Some(format!("{image}<draw:object>{xml}</draw:object>")));
+            // Impress imports only the first alternative. Ordinary strict saves
+            // must put MathML first or the next Impress save drops the equation.
+            let object = format!("<draw:object>{xml}</draw:object>");
+            return Ok(Some(if mode == FormulaMode::InlineEditable {
+                object + &image
+            } else {
+                image + &object
+            }));
         }
     }
     let linear = mode == FormulaMode::Editable && !o.text.contains('\\');
@@ -705,6 +712,19 @@ fn editable_objects() {
     d.slides[0].objects = vec![o, t];
     let path = std::env::temp_dir().join(format!("{}.odp", glib::uuid_string_random()));
     for expected in ["a=3", "b=27"] {
+        let mut writer = ZipWriter::new(Cursor::new(vec![]));
+        super::odp(&d, &mut writer, FormulaMode::InlineEditable).unwrap();
+        let bytes = writer.finish().unwrap().into_inner();
+        fs::write(&path, &bytes).unwrap();
+        let mut z = ZipArchive::new(Cursor::new(bytes)).unwrap();
+        let part = xml(&mut z, "content.xml").unwrap();
+        assert!(part.contains(r#"presentation:placeholder="true"><draw:object><math "#));
+        assert!(part.contains("</draw:object><draw:image"));
+        assert_eq!(part.contains("ObjectReplacements/"), expected == "a=3");
+        assert_eq!(
+            super::read(&path).unwrap().slides[0].objects[0].text,
+            expected
+        );
         let inline = super::hybrid_profile(&d, true).unwrap();
         fs::write(&path, &inline).unwrap();
         let mut z = ZipArchive::new(Cursor::new(inline)).unwrap();

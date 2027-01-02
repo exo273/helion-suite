@@ -1109,6 +1109,7 @@ fn odtext(v: &str) -> String {
 pub(super) enum FormulaMode {
     Native,
     Inline,
+    InlineEditable,
     Editable,
     Print,
 }
@@ -1391,7 +1392,7 @@ fn odp(d: &Deck, z: &mut Archive, mode: FormulaMode) -> Res<()> {
             } else if let Some(object) = embedded::write(z, &mut manifest, mode, &id, o)? {
                 // Impress skips href-less OLE frames unless it can instantiate
                 // a placeholder. Do not set presentation:class (would hide it).
-                let hint = if mode == FormulaMode::Inline
+                let hint = if matches!(mode, FormulaMode::Inline | FormulaMode::InlineEditable)
                     && object.starts_with("<draw:object")
                     && o.odp_embedded.as_deref() == Some("formula")
                 {
@@ -2166,7 +2167,7 @@ pub fn encode(d: &Deck, od: bool) -> Res<Vec<u8>> {
     let mut z = ZipWriter::new(Cursor::new(vec![]));
     if od {
         let mode = if helion_core::styles::strict_odf() {
-            FormulaMode::Inline
+            FormulaMode::InlineEditable
         } else {
             FormulaMode::Editable
         };
