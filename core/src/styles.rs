@@ -99,7 +99,13 @@ fn activate(enabled: bool) {
     PROVIDER.with(|p| {
         if let Some(display) = gtk::gdk::Display::default() {
             gtk::style_context_remove_provider_for_display(&display, p);
-            p.load_from_string(if enabled { RIBBON } else { COMPACT });
+            p.load_from_string(
+                &[
+                    if enabled { RIBBON } else { COMPACT },
+                    include_str!("documents/strip.css"),
+                ]
+                .concat(),
+            );
             gtk::style_context_add_provider_for_display(
                 &display,
                 p,

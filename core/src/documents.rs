@@ -1,7 +1,8 @@
 //! A single desktop window per application. Each document owns its editor,
 //! header controls, keyboard controllers and save/close policy.
 use super::*;
-use adw::{TabBar, TabPage, TabView, TabViewShortcuts};
+mod strip;
+use adw::{TabPage, TabView, TabViewShortcuts};
 use glib::Propagation::{self, Proceed, Stop};
 use gtk::{ApplicationWindow, Box as Row, Orientation::Vertical};
 use std::{cell::RefCell, rc::Weak};
@@ -14,6 +15,7 @@ struct Host {
     window: ApplicationWindow,
     headers: gtk::Stack,
     view: TabView,
+    strip: strip::Strip,
     pages: RefCell<Vec<Weak<Page>>>,
 }
 
@@ -22,6 +24,7 @@ pub struct Page {
     host: Rc<Host>,
     number: usize,
     tab: TabPage,
+    chip: Row,
     header: gtk::HeaderBar,
     root: Row,
     close: RefCell<Option<Close>>,
@@ -45,6 +48,7 @@ impl Host {
     }
     fn sync(&self) {
         if let Some(p) = self.view.selected_page().and_then(|tab| self.page(&tab)) {
+            self.strip.select(&p);
             self.headers.set_visible_child(&p.header);
             self.window.set_title(Some(&p.title.borrow()));
         }
@@ -56,20 +60,15 @@ impl Host {
         let view = TabView::new();
         // Leave Ctrl+PageUp/Down and Ctrl+Home/End to the editors.
         view.set_shortcuts(TabViewShortcuts::NONE);
-        let tabs = TabBar::builder()
-            .view(&view)
-            .autohide(true)
-            .expand_tabs(false)
-            .build();
         let add = gtk::Button::from_icon_name("list-add-symbolic");
         add.set_tooltip_text(Some(&format!("{name} · Ctrl+N")));
         add.update_property(&[gtk::accessible::Property::Label(name)]);
         add.set_focus_on_click(false);
         add.add_css_class("flat");
         add.connect_clicked(move |_| create());
-        tabs.set_end_action_widget(Some(&add));
+        let strip = strip::Strip::new(&add);
         let body = Row::new(Vertical, 0);
-        body.append(&tabs);
+        body.append(&strip.bar);
         view.set_vexpand(true);
         body.append(&view);
         window.set_child(Some(&body));
@@ -77,12 +76,22 @@ impl Host {
             window,
             headers,
             view,
+            strip,
             pages: RefCell::default(),
         });
         let weak = Rc::downgrade(&host);
         host.view.connect_selected_page_notify(move |_| {
             if let Some(h) = weak.upgrade() {
                 h.sync()
+            }
+        });
+        let weak = Rc::downgrade(&host);
+        host.view.connect_page_reordered(move |_, tab, i| {
+            if let Some(h) = weak.upgrade()
+                && let Some(p) = h.page(tab)
+            {
+                h.strip.reorder(&p, i);
+                h.sync();
             }
         });
         let weak = Rc::downgrade(&host);
@@ -105,6 +114,7 @@ impl Host {
                 if let Some(other) = previous {
                     view.set_selected_page(&other);
                 }
+                h.strip.remove(&p);
                 h.headers.remove(&p.header);
                 h.pages
                     .borrow_mut()
@@ -195,12 +205,14 @@ impl Page {
             number,
             host,
             tab,
+            chip: Row::new(gtk::Orientation::Horizontal, 0),
             header: header.clone(),
             root: root.clone(),
             close: RefCell::default(),
             title: RefCell::default(),
         });
         p.host.pages.borrow_mut().push(Rc::downgrade(&p));
+        p.host.strip.append(&p, icon);
         p
     }
     pub fn untitled(&self, label: &str) -> String {
@@ -282,8 +294,46 @@ mod tests {
             p.present();
             p
         };
+        crate::styles::init();
         let first = add();
+        first.window().set_default_size(520, 360);
+        assert!(!first.host.strip.bar.is_visible());
         let next = add();
+        assert!(first.host.strip.bar.is_visible());
+        assert!(next.chip.has_css_class("selected-tab"));
+        assert!(next.host.view.reorder_page(&next.tab, 0));
+        assert_eq!(
+            next.chip.next_sibling().as_ref(),
+            Some(first.chip.upcast_ref())
+        );
+        assert!(next.host.view.reorder_page(&next.tab, 1));
+        let more = (0..7).map(|_| add()).collect::<Vec<_>>();
+        let last = more.last().unwrap();
+        let pane = last
+            .chip
+            .ancestor(gtk::ScrolledWindow::static_type())
+            .and_downcast::<gtk::ScrolledWindow>()
+            .unwrap();
+        let ctx = glib::MainContext::default();
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
+        while std::time::Instant::now() < deadline {
+            while ctx.pending() {
+                ctx.iteration(false);
+            }
+            let adj = pane.hadjustment();
+            if adj.value() > 0. && adj.value() + adj.page_size() >= adj.upper() - 1. {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        let adj = pane.hadjustment();
+        assert!(adj.value() > 0.);
+        assert!(adj.value() + adj.page_size() >= adj.upper() - 1.);
+        next.present();
+        for page in more {
+            page.on_close(|| Proceed);
+            page.close();
+        }
         assert_eq!(first.window(), next.window());
         assert!(next.active());
         first.caption("Draft <1>", true, "Test");
@@ -297,7 +347,13 @@ mod tests {
         assert_eq!(first.host.view.n_pages(), 2);
         first.on_close(|| Proceed);
         next.present();
-        first.close();
+        first
+            .chip
+            .last_child()
+            .and_downcast::<gtk::Button>()
+            .unwrap()
+            .emit_clicked();
+        assert!(!next.host.strip.bar.is_visible());
         assert!(next.active());
         assert_eq!(next.host.view.n_pages(), 1);
         next.on_close(|| Proceed);
