@@ -1,4 +1,28 @@
-# Source validation · GTK ribbon and Helion CLI 1.0 RC1
+# Source validation · RC73
+
+[Changes and audits by version](ODF-RC61-73.md) · [RC73 report](RC73.es.md) · [Changelog](../CHANGELOG.md)
+
+Local Linux x86_64 checks on the RC73 source before pushing to GitHub
+
+| Check | Result |
+| --- | --- |
+| Rust workspace | 484 passed, 0 failed, 45 ignored |
+| ODF audit tool | 3 passed, 0 failed |
+| Locked workspace build | Passed with a GTK deprecation warning in the installer |
+| Headless CLI integration script | Passed, including expected failures for invalid templates |
+
+Run from the repository root with the desktop dependencies installed.
+
+```sh
+cargo test --locked --workspace -j 4 --no-fail-fast
+(cd tools/odf-audit && cargo test --locked --all-targets)
+cargo build --locked --workspace
+HELION_BIN="${CARGO_TARGET_DIR:-$PWD/target}/debug/helion" bash tools/test-cli.sh
+```
+
+The ODF corpus, rendering comparisons and office editing checks are separate. See the [audit instructions](../tools/odf-audit/README.md) for the required tools and input files.
+
+## Earlier validation · GTK ribbon and Helion CLI 1.0 RC1
 
 [What’s new](WHATS_NEW.md) · [Novedades](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md)
 
