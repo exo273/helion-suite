@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC70 · Editable equations and data bars
+
+Slides improves the fit of padded equations in Impress. Sheets adjusts linked gradients in wide columns. Three pages still differ in the strict comparison. [Results](OPENDOCUMENT.md)
+
 ## RC69 · OpenDocument text and data bars
 
 Docs matches 59/59 reference pages in strict mode. Sheets aligns gradient bars more closely with Calc rows. Three pages still differ across the suite. [Results](OPENDOCUMENT.md)

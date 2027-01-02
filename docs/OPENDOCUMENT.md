@@ -1,4 +1,10 @@
-# OpenDocument validation · RC69
+# OpenDocument validation · RC70
+
+[Report in Spanish](RC70.es.md) · [Both save cycles](rc70-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
+
+Strict XML and manifest checks passed for 118/118 files in both cycles. Exact matches remain at 196/199 pages. Total differing pixels fell from 2,962 to 2,469. Two equation pages and one gradient bar page still differ. All eight edits across Writer, Impress and Calc survived reopening and another strict Helion save.
+
+## RC69 archive
 
 [Report in Spanish](RC69.es.md) · [Both save cycles](rc69-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.70 · Editable equations and linked gradients
+
+- Slides adjusts padded inline MathML within the original frame. Both equations survived saving and editing in Impress 24.2.7.2 and 26.8 alpha.
+- Sheets refines gradient lengths and endpoint colors. The affected page went from 2,834 to 2,346 differing pixels.
+- Strict XML and manifest checks passed for 118/118 files twice. Exact page matches remain at 196/199. [Results](docs/OPENDOCUMENT.md)
+
 ## 1.0.0-rc.69 · Writer borders and Calc data bars
 
 - Docs now matches all 59 reference pages. A new Writer check covers editing the final character of framed text.

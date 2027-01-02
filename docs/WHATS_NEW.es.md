@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC70 · Ecuaciones editables y barras de datos
+
+Slides ajusta las ecuaciones con márgenes en Impress y Sheets mejora los degradados en columnas anchas. Siguen pendientes tres páginas en la comparación estricta. [Resultados](RC70.es.md)
+
 ## RC69 · Texto y barras de datos en OpenDocument
 
 Docs iguala las 59 páginas de referencia en modo estricto. Sheets mejora la alineación y el color de las barras. Quedan tres páginas con diferencias en la suite. [Resultados](RC69.es.md)
