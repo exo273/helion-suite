@@ -191,7 +191,7 @@ fn run(
     }
     if let Some(stage) = stage {
         for (i, target) in targets.iter().enumerate() {
-            fs::hard_link(stage.0.join(i.to_string()), target)
+            crate::publish::staged_new(&stage.0.join(i.to_string()), target)
                 .map_err(|e| format!("Published {i} files before {}: {e}", target.display()))?
         }
     }

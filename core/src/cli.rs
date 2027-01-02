@@ -170,7 +170,7 @@ pub fn publish(path: &Path, data: &[u8]) -> Result<(), String> {
     let result = file
         .write_all(data)
         .and_then(|_| file.sync_all())
-        .and_then(|_| fs::hard_link(&tmp, path));
+        .and_then(|_| crate::publish::staged_new(&tmp, path));
     let _ = fs::remove_file(tmp);
     result.map_err(|e| format!("{}: {e}", path.display()))
 }
