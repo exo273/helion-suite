@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.68 · Transparent text borders in strict ODT
+
+- Docs preserves editable text and paints open borders with shadows inside transparent frames. The Writer sample dropped from 23 differing pixels to one.
+- The new Rust comparison example reports pixel counts, RGB differences and bounds. Strict validation passed for 118/118 files twice, with 195/199 identical pages and four successful Impress equation edits. [Results](docs/OPENDOCUMENT.md)
+
 ## 1.0.0-rc.67 · Linked bars and LibreOffice editing checks
 
 - Sheets adjusts the horizontal offset and gap of linked data bars in strict ODS files.

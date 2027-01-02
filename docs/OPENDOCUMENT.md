@@ -1,4 +1,10 @@
-# OpenDocument validation · RC67
+# OpenDocument validation · RC68
+
+[Report in Spanish](RC68.es.md) · [Both save cycles](rc68-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
+
+Both strict saves passed XML and manifest checks for 118/118 files and matched 195/199 pages exactly. The Writer border sample dropped from 23 differing pixels to one. The data bar page and two formula pages remain unchanged. All four Impress edits and both Calc edits survived reopening and another strict Helion save.
+
+## RC67 archive
 
 [Report in Spanish](RC67.es.md) · [Both save cycles](rc67-audit.csv) · [UNO test](../tools/odf-audit/README.md)
 

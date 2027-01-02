@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC68 · Bordes de texto en Writer
+
+Al guardar en ODT estricto, el marco detrás del texto con sombra y bordes abiertos queda transparente. En la muestra solo difiere un píxel. [Comparación y pruebas de edición](RC68.es.md)
+
 ## RC67 · Barras de datos en OpenDocument
 
 Sheets ajusta la alineación y separación de las barras en ODS estricto. Las pruebas de edición abarcan Calc e Impress en dos versiones de LibreOffice. [Auditoría](RC67.es.md)

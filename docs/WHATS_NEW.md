@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC68 · Text borders in Writer
+
+Strict ODT exports keep the frame transparent behind shadowed text with open borders. One pixel still differs in the sample. [Comparison and editing tests](OPENDOCUMENT.md)
+
 ## RC67 · OpenDocument data bars
 
 Strict ODS saves refine bar alignment and spacing. Editing tests now cover both Calc and Impress on two LibreOffice versions. [Validation](OPENDOCUMENT.md)
