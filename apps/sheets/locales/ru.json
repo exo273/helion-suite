@@ -469,5 +469,12 @@
   "Comentarios": "Комментарии",
   "Celdas combinadas": "Объединённые ячейки",
   "Rangos con nombre": "Именованные диапазоны",
-  "Gráficos": "Диаграммы"
+  "Gráficos": "Диаграммы",
+  "Mover a": "Переместить в",
+  "El movimiento dividiría el origen de una lista desplegable": "Перемещение разделит исходный диапазон раскрывающегося списка",
+  "No se puede mover fuera de la hoja": "Нельзя переместить за пределы листа",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Покажите скрытые строки и столбцы перед перемещением",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Нельзя перемещать строки или столбцы сводной таблицы",
+  "No se puede mover porque dividiría una celda combinada": "Нельзя переместить, так как это разделит объединённую ячейку",
+  "No se puede mover porque dividiría una fórmula matricial": "Нельзя переместить, так как это разделит формулу массива"
 }

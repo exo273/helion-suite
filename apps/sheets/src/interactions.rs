@@ -19,6 +19,18 @@ pub(crate) enum Gesture {
         after: String,
     },
     Fill(Option<Pos>),
+    /// Drag across row or column headers to select more of them.
+    Header {
+        rows: bool,
+    },
+    /// Drag selected rows or columns by a header to a new place.
+    Reorder {
+        rows: bool,
+        first: i32,
+        count: i32,
+        grab: i32,
+        delta: i32,
+    },
     Resize {
         column: i32,
         left: f64,
@@ -115,6 +127,34 @@ impl Ui {
             rect(cr, left + width - 1., 0., 2., self.grid.height() as f64);
             return;
         }
+        if let Gesture::Reorder {
+            rows: vertical,
+            first,
+            count,
+            delta,
+            ..
+        } = *gesture
+        {
+            // Show the line where the group will land.
+            let (axis, n, after) = match (vertical, delta > 0) {
+                (true, true) => (rows, first + count - 1 + delta, true),
+                (true, false) => (rows, first + delta, false),
+                (false, true) => (cols, first + count - 1 + delta, true),
+                (false, false) => (cols, first + delta, false),
+            };
+            if delta != 0
+                && let Some((a, b)) = edge(axis, n)
+            {
+                let at = if after { b } else { a } - 1.5;
+                color(cr, accent);
+                if vertical {
+                    rect(cr, 0., at, self.grid.width() as f64, 3.)
+                } else {
+                    rect(cr, at, 0., 3., self.grid.height() as f64)
+                }
+            }
+            return;
+        }
         if let Some((x, y)) = self.corner(cols, rows) {
             color(cr, "#ffffff");
             rect(cr, x - 5., y - 5., 10., 10.);
@@ -165,6 +205,47 @@ impl Ui {
         }
         Gesture::Idle
     }
+    /// The selected rows or columns as (first, count), if the selection covers
+    /// whole rows or columns of the used area, as a header click makes it.
+    fn header_group(&self, rows: bool) -> Option<(i32, i32)> {
+        let a = self.area();
+        let (h, w) = dim(&self.book.borrow(), a.sheet);
+        if rows {
+            (a.column == 1 && a.width >= w).then_some((a.row, a.height))
+        } else {
+            (a.row == 1 && a.height >= h).then_some((a.column, a.width))
+        }
+    }
+    /// A move gesture if (x, y) is on the header of a selected row or column.
+    fn reorder_at(&self, x: f64, y: f64) -> Option<Gesture> {
+        let (r, c) = self.hit(x, y);
+        if (r == 0) == (c == 0) || self.editing.get() {
+            return None;
+        }
+        let rows = c == 0;
+        let grab = if rows { r } else { c };
+        let (first, count) = self.header_group(rows)?;
+        (first..first + count)
+            .contains(&grab)
+            .then_some(Gesture::Reorder {
+                rows,
+                first,
+                count,
+                grab,
+                delta: 0,
+            })
+    }
+    /// Selects whole rows or columns `a..=b` of the used area.
+    fn select_headers(&self, rows: bool, a: i32, b: i32) {
+        let (h, w) = dim(&self.book.borrow(), self.sheet.get());
+        if rows {
+            self.select((a, 1), false);
+            self.select((b, w), true)
+        } else {
+            self.select((1, a), false);
+            self.select((h, b), true)
+        }
+    }
     pub(crate) fn press(self: &Rc<Self>, x: f64, y: f64, n: i32, extend: bool) {
         self.gesture.take();
         if let Some((index, left, top)) = self.chart_at(x, y) {
@@ -198,12 +279,22 @@ impl Ui {
         }
         let (mut r, mut c) = self.hit(x, y);
         if r == 0 || c == 0 {
+            if !extend && let Some(g) = self.reorder_at(x, y) {
+                if self.commit() {
+                    self.gesture.replace(g);
+                    self.grid.set_cursor_from_name(Some("grabbing"));
+                }
+                return;
+            }
             let (rows, cols) = dim(&self.book.borrow(), self.sheet.get());
             self.select((r.max(1), c.max(1)), false);
             self.select(
                 (if r == 0 { rows } else { r }, if c == 0 { cols } else { c }),
                 true,
             );
+            if (r == 0) != (c == 0) {
+                self.gesture.replace(Gesture::Header { rows: c == 0 });
+            }
             return;
         }
         if let Some(g) = self
@@ -247,6 +338,39 @@ impl Ui {
                 let z = self.zoom.get();
                 *width = ((*initial + dx) / z).round().clamp(16., 1000.) * z;
                 self.error(&format!("{}   {:.0} px", tr("Ancho"), *width / z))
+            }
+            Gesture::Header { rows } => {
+                let k = if *rows { p.0 } else { p.1 };
+                let (h, w) = dim(&self.book.borrow(), self.sheet.get());
+                let end = if *rows { (k, w) } else { (h, k) };
+                if k == 0 || end == self.end.get() {
+                    return;
+                }
+                self.end.set(end);
+                self.refresh()
+            }
+            Gesture::Reorder {
+                rows,
+                first,
+                count,
+                grab,
+                delta,
+            } => {
+                let k = if *rows { p.0 } else { p.1 };
+                let limit = if *rows { ROWS } else { COLS };
+                let d = (k - *grab).clamp(1 - *first, limit - (*first + *count - 1));
+                if k == 0 || d == *delta {
+                    return;
+                }
+                *delta = d;
+                let (a, b) = (*first + d, *first + *count - 1 + d);
+                let name = |v: i32| if *rows { v.to_string() } else { col(v) };
+                let target = if a == b {
+                    name(a)
+                } else {
+                    format!("{}:{}", name(a), name(b))
+                };
+                self.error(&format!("{}   {target}", tr("Mover a")))
             }
             _ if p.0 == 0 || p.1 == 0 => return,
             Gesture::Reference {
@@ -335,6 +459,36 @@ impl Ui {
                 self.end.set((last, right));
                 Ok(())
             }),
+            Gesture::Reorder {
+                rows,
+                first,
+                count,
+                grab,
+                delta,
+            } => {
+                self.grid.set_cursor_from_name(None);
+                if delta == 0 {
+                    // A click without a drag selects only the clicked header.
+                    self.select_headers(rows, grab, grab);
+                    return;
+                }
+                let s = self.sheet.get();
+                let mut m = self.book.borrow_mut();
+                match m.move_span(s, rows, first, count, delta) {
+                    Ok(()) => {
+                        m.record(1);
+                        drop(m);
+                        self.modified();
+                        self.select_headers(rows, first + delta, first + delta + count - 1);
+                        self.error("Listo")
+                    }
+                    Err(e) => {
+                        drop(m);
+                        self.refresh();
+                        self.error(&e)
+                    }
+                }
+            }
             Gesture::Reference { .. } | Gesture::Fill(None) => self.error("Listo"),
             _ => {}
         }
@@ -419,10 +573,89 @@ impl Ui {
                 u.grid.set_cursor_from_name(match u.grip(x, y) {
                     Gesture::Resize { .. } => Some("col-resize"),
                     Gesture::Fill(_) => Some("crosshair"),
+                    _ if u.reorder_at(x, y).is_some() => Some("grab"),
                     _ => None,
                 });
             }
         });
         self.grid.add_controller(hover)
     }
+}
+
+#[test]
+#[ignore = "Necesita una pantalla GTK aislada"]
+fn header_drag_selects_and_moves() {
+    adw::init().unwrap();
+    let app = adw::Application::builder()
+        .application_id("io.github.exo273.SheetsHeaderDragTest")
+        .flags(gio::ApplicationFlags::NON_UNIQUE)
+        .build();
+    app.register(gio::Cancellable::NONE).unwrap();
+    let mut m = empty();
+    for (c, v) in ["a", "b", "c", "d"].iter().enumerate() {
+        m.set_user_input(0, 1, c as i32 + 1, v).unwrap();
+        m.set_user_input(0, 2, c as i32 + 1, &(c + 1).to_string())
+            .unwrap();
+    }
+    let u = build(&app, m, None);
+    let settle = || {
+        for _ in 0..24 {
+            let ctx = glib::MainContext::default();
+            while ctx.pending() {
+                ctx.iteration(false);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+    };
+    settle();
+    let (cols, rows) = u.axes();
+    let x = |c: i32| {
+        cols.iter()
+            .find(|v| v.0 == c)
+            .map(|v| v.1 + v.2 / 2.)
+            .unwrap()
+    };
+    let y = |r: i32| {
+        rows.iter()
+            .find(|v| v.0 == r)
+            .map(|v| v.1 + v.2 / 2.)
+            .unwrap()
+    };
+    let head = Y / 2.;
+    // Drag across the headers of B and C to select both columns.
+    u.press(x(2), head, 1, false);
+    u.motion(x(3), head, x(3) - x(2), 0.);
+    u.finish();
+    let a = u.area();
+    assert_eq!((a.column, a.width, a.row, a.height), (2, 2, 1, 2));
+    // Drag the selected group by the C header one column to the right.
+    u.press(x(3), head, 1, false);
+    assert!(matches!(*u.gesture.borrow(), Gesture::Reorder { .. }));
+    u.motion(x(4), head, x(4) - x(3), 0.);
+    u.finish();
+    settle();
+    let text = |r, c| value(&u.book.borrow(), 0, r, c);
+    assert_eq!([1, 2, 3, 4].map(|c| text(1, c)), ["a", "d", "b", "c"]);
+    let a = u.area();
+    assert_eq!((a.column, a.width), (3, 2));
+    // Undo puts the columns back.
+    u.book.borrow_mut().travel(true).unwrap();
+    assert_eq!([1, 2, 3, 4].map(|c| text(1, c)), ["a", "b", "c", "d"]);
+    // A click on a selected header without a drag selects only that header.
+    u.press(x(1), head, 1, false);
+    u.finish();
+    u.press(x(1), head, 1, false);
+    u.finish();
+    assert_eq!(u.area().width, 1);
+    // Rows move the same way, by the row header.
+    let left = X / 2.;
+    u.press(left, y(2), 1, false);
+    u.finish();
+    u.press(left, y(2), 1, false);
+    u.motion(left, y(1), 0., y(1) - y(2));
+    u.finish();
+    assert_eq!(text(1, 1), "1");
+    assert_eq!(text(2, 1), "a");
+    u.allow_close.set(true);
+    u.win.close();
 }

@@ -469,5 +469,12 @@
   "Comentarios": "Opmerkingen",
   "Celdas combinadas": "Samengevoegde cellen",
   "Rangos con nombre": "Benoemde bereiken",
-  "Gráficos": "Grafieken"
+  "Gráficos": "Grafieken",
+  "Mover a": "Verplaatsen naar",
+  "El movimiento dividiría el origen de una lista desplegable": "Deze verplaatsing zou het bronbereik van een keuzelijst splitsen",
+  "No se puede mover fuera de la hoja": "Kan niet buiten het werkblad verplaatsen",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Maak verborgen rijen en kolommen zichtbaar voordat u ze verplaatst",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Rijen of kolommen van een draaitabel kunnen niet worden verplaatst",
+  "No se puede mover porque dividiría una celda combinada": "Kan niet verplaatsen omdat een samengevoegde cel wordt gesplitst",
+  "No se puede mover porque dividiría una fórmula matricial": "Kan niet verplaatsen omdat een matrixformule wordt gesplitst"
 }

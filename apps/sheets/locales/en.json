@@ -469,5 +469,12 @@
   "Comentarios": "Comments",
   "Celdas combinadas": "Merged cells",
   "Rangos con nombre": "Named ranges",
-  "Gráficos": "Charts"
+  "Gráficos": "Charts",
+  "Mover a": "Move to",
+  "El movimiento dividiría el origen de una lista desplegable": "This move would split a dropdown source range",
+  "No se puede mover fuera de la hoja": "Cannot move outside the sheet",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Show the hidden rows and columns before you move them",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Cannot move rows or columns of a pivot table",
+  "No se puede mover porque dividiría una celda combinada": "Cannot move because this would split a merged cell",
+  "No se puede mover porque dividiría una fórmula matricial": "Cannot move because this would split an array formula"
 }

@@ -72,6 +72,52 @@ impl Rule {
         }
     }
 }
+/// Where index `v` goes when `count` rows or columns from `first` move by `delta`.
+/// The moved group shifts by `delta`. The rows or columns that it passes
+/// shift by `count` in the other direction. All others stay.
+pub(crate) fn moved(v: i32, first: i32, count: i32, delta: i32) -> i32 {
+    let last = first + count - 1;
+    if (first..=last).contains(&v) {
+        v + delta
+    } else if delta > 0 && v > last && v <= last + delta {
+        v - count
+    } else if delta < 0 && v >= first + delta && v < first {
+        v + count
+    } else {
+        v
+    }
+}
+/// The interval `lo..=hi` after a move, as sorted and merged intervals.
+/// Inside each piece the move is a plain shift, so the result is exact.
+fn moved_pieces(lo: i32, hi: i32, first: i32, count: i32, delta: i32) -> Vec<(i32, i32)> {
+    let last = first + count - 1;
+    let (passed, from, to) = if delta > 0 {
+        ((last + 1, last + delta), first, last + delta)
+    } else {
+        ((first + delta, first - 1), first + delta, last)
+    };
+    let mut out: Vec<(i32, i32)> = [
+        (i32::MIN, from - 1),
+        (first, last),
+        passed,
+        (to + 1, i32::MAX),
+    ]
+    .into_iter()
+    .filter_map(|(a, b)| {
+        let (a, b) = (a.max(lo), b.min(hi));
+        (a <= b).then(|| (moved(a, first, count, delta), moved(b, first, count, delta)))
+    })
+    .collect();
+    out.sort_unstable();
+    let mut merged: Vec<(i32, i32)> = Vec::with_capacity(out.len());
+    for (a, b) in out {
+        match merged.last_mut() {
+            Some(prev) if a <= prev.1 + 1 => prev.1 = prev.1.max(b),
+            _ => merged.push((a, b)),
+        }
+    }
+    merged
+}
 #[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Block {
     pub top: i32,
@@ -104,6 +150,43 @@ impl Block {
         *lo <= *hi
     }
 
+    fn with(self, rows: bool, (lo, hi): (i32, i32)) -> Self {
+        if rows {
+            Self {
+                top: lo,
+                bottom: hi,
+                ..self
+            }
+        } else {
+            Self {
+                left: lo,
+                right: hi,
+                ..self
+            }
+        }
+    }
+    /// The exact cells of this block after a move. A block can split in parts.
+    fn split_move(self, rows: bool, first: i32, count: i32, delta: i32) -> Vec<Self> {
+        let (lo, hi) = if rows {
+            (self.top, self.bottom)
+        } else {
+            (self.left, self.right)
+        };
+        moved_pieces(lo, hi, first, count, delta)
+            .into_iter()
+            .map(|v| self.with(rows, v))
+            .collect()
+    }
+    /// The smallest block that holds all the cells of this block after a move.
+    fn hull_move(&mut self, rows: bool, first: i32, count: i32, delta: i32) {
+        let parts = self.split_move(rows, first, count, delta);
+        let (lo, hi) = if rows {
+            (parts[0].top, parts[parts.len() - 1].bottom)
+        } else {
+            (parts[0].left, parts[parts.len() - 1].right)
+        };
+        *self = self.with(rows, (lo, hi));
+    }
     pub fn from(a: &Area) -> Self {
         Self {
             top: a.row,
@@ -474,6 +557,141 @@ impl Book {
             rules.push((b, v))
         }
     }
+    /// Moves `count` rows or columns from `first` by `delta` positions, as one
+    /// undo step. The data that the app keeps beside the engine moves with them.
+    pub fn move_span(&mut self, s: u32, rows: bool, first: i32, count: i32, delta: i32) -> Res<()> {
+        let limit = if rows { ROWS } else { COLS };
+        let last = first + count - 1;
+        let (from, to) = if delta > 0 {
+            (first, last + delta)
+        } else {
+            (first + delta, last)
+        };
+        if delta == 0 || count < 1 || from < 1 || to > limit {
+            return Err("No se puede mover fuera de la hoja".into());
+        }
+        let ws = self.get_model().workbook.worksheet(s)?;
+        // The engine skips hidden rows and columns, so the landing place would
+        // differ from the place shown while dragging.
+        let hidden = if rows {
+            ws.rows
+                .iter()
+                .any(|v| v.hidden && (from..=to).contains(&v.r))
+        } else {
+            ws.cols
+                .iter()
+                .any(|v| v.hidden && v.min <= to && v.max >= from)
+        };
+        if hidden {
+            return Err("Muestra las filas y columnas ocultas antes de moverlas".into());
+        }
+        let id = self.id(s);
+        if self.meta.iter().any(|(&k, d)| {
+            d.pivot
+                .as_ref()
+                .is_some_and(|p| p.overlaps(id, k == id, rows, from, to))
+        }) {
+            return Err("No se pueden mover filas o columnas de una tabla dinámica".into());
+        }
+        // A validation source must remain a single range. Expanding its
+        // bounding box would silently add unrelated values to the list.
+        if self.meta.values().any(|d| {
+            d.rules.iter().any(|(_, rule)| {
+                matches!(rule, Rule::Range(source, b) if *source == id
+                    && b.split_move(rows, first, count, delta).len() > 1)
+            })
+        }) {
+            return Err("El movimiento dividiría el origen de una lista desplegable".into());
+        }
+        if rows {
+            self.move_rows_action(s, first, count, delta)
+        } else {
+            self.move_columns_action(s, first, count, delta)
+        }
+        .map_err(|e| {
+            if e.contains("merged cell") {
+                "No se puede mover porque dividiría una celda combinada".to_string()
+            } else if e.contains("array formula") {
+                "No se puede mover porque dividiría una fórmula matricial".to_string()
+            } else {
+                e
+            }
+        })?;
+        let at = |v: &mut i32| *v = moved(*v, first, count, delta);
+        for d in Arc::make_mut(&mut self.meta).values_mut() {
+            for chart in &mut d.odf_charts {
+                for (source, b) in &mut chart.ranges {
+                    if *source == id {
+                        b.hull_move(rows, first, count, delta)
+                    }
+                }
+            }
+            for (_, rule) in &mut d.rules {
+                if let Rule::Range(source, b) = rule
+                    && *source == id
+                {
+                    b.hull_move(rows, first, count, delta)
+                }
+            }
+        }
+        let d = self.settings_mut(s);
+        d.odf_extra = std::mem::take(&mut d.odf_extra)
+            .into_iter()
+            .map(|((mut r, mut c), v)| {
+                at(if rows { &mut r } else { &mut c });
+                ((r, c), v)
+            })
+            .collect();
+        for (b, _) in &mut d.odf_visible_notes {
+            b.hull_move(rows, first, count, delta)
+        }
+        for shape in &mut d.odf_shapes {
+            shape.cells.hull_move(rows, first, count, delta)
+        }
+        d.rules = std::mem::take(&mut d.rules)
+            .into_iter()
+            .flat_map(|(b, v)| {
+                b.split_move(rows, first, count, delta)
+                    .into_iter()
+                    .map(move |p| (p, v.clone()))
+            })
+            .collect();
+        if rows {
+            d.odf_filtered = std::mem::take(&mut d.odf_filtered)
+                .into_iter()
+                .flat_map(|b| b.split_move(true, first, count, delta))
+                .collect();
+            d.odf_heights = std::mem::take(&mut d.odf_heights)
+                .into_iter()
+                .flat_map(|(b, h)| {
+                    b.split_move(true, first, count, delta)
+                        .into_iter()
+                        .map(move |p| (p, h))
+                })
+                .collect();
+            // get_row_height searches this list by position.
+            d.odf_heights.sort_by_key(|(b, _)| b.top);
+        }
+        for chart in &mut d.charts {
+            if rows {
+                at(&mut chart.anchor.0);
+                let mut b = Block {
+                    top: chart.start,
+                    bottom: chart.end,
+                    left: 1,
+                    right: 1,
+                };
+                b.hull_move(true, first, count, delta);
+                (chart.start, chart.end) = (b.top, b.bottom);
+            } else {
+                at(&mut chart.anchor.1);
+                at(&mut chart.category);
+                at(&mut chart.values);
+            }
+        }
+        d.filter = None;
+        Ok(())
+    }
     pub fn restructure(&mut self, a: &Area, rows: bool, insert: bool) -> Res<()> {
         let s = a.sheet;
         let (at, n, limit) = if rows {
@@ -656,6 +874,51 @@ pub fn sort(m: &mut Book, a: &Area, levels: &[(i32, bool)]) -> Res<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn move_maps_blocks_exactly() {
+        // Column C moves to H. D and E shift left to C and D.
+        assert_eq!(moved_pieces(2, 5, 3, 1, 5), vec![(2, 4), (8, 8)]);
+        assert_eq!(moved_pieces(3, 3, 3, 1, 5), vec![(8, 8)]);
+        // Columns E:F move left to B:C. B:D shift right to D:F.
+        assert_eq!(moved_pieces(2, 6, 5, 2, -3), vec![(2, 6)]);
+        assert_eq!(moved_pieces(9, 12, 5, 2, -3), vec![(9, 12)]);
+        for v in 1..20 {
+            let back = moved(moved(v, 5, 2, -3), 2, 2, 3);
+            assert_eq!(back, v);
+        }
+    }
+    #[test]
+    fn move_columns_with_rules_and_undo() {
+        let mut m = empty();
+        for (c, v) in ["1", "2", "3", "=A1+B1"].iter().enumerate() {
+            m.set_user_input(0, 1, c as i32 + 1, v).unwrap();
+        }
+        m.set_rule(&area(0, 1, 2, 5, 1), Some(Rule::Between(true, 0., 9.)));
+        m.loaded();
+        let before = m.settings(0).unwrap().rules.clone();
+        m.move_span(0, false, 2, 1, 2).unwrap();
+        m.record(1);
+        assert_eq!(value(&m, 0, 1, 2), "3");
+        assert_eq!(value(&m, 0, 1, 4), "2");
+        assert_eq!(m.get_cell_content(0, 1, 3).unwrap(), "=A1+D1");
+        assert_eq!(value(&m, 0, 1, 3), "3");
+        let rules = &m.settings(0).unwrap().rules;
+        assert_eq!(rules.len(), 1);
+        assert_eq!(rules[0].0.left, 4);
+        assert_eq!(rules[0].0.right, 4);
+        m.travel(true).unwrap();
+        assert_eq!(value(&m, 0, 1, 2), "2");
+        assert_eq!(m.get_cell_content(0, 1, 4).unwrap(), "=A1+B1");
+        assert_eq!(m.settings(0).unwrap().rules, before);
+    }
+    #[test]
+    fn move_rows_rejects_out_of_sheet() {
+        let mut m = empty();
+        m.set_user_input(0, 2, 1, "x").unwrap();
+        assert!(m.move_span(0, true, 2, 1, -2).is_err());
+        m.move_span(0, true, 2, 1, -1).unwrap();
+        assert_eq!(value(&m, 0, 1, 1), "x");
+    }
     #[test]
     fn stable_sort_and_undo() {
         let mut m = empty();

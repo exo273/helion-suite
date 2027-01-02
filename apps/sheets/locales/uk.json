@@ -469,5 +469,12 @@
   "Comentarios": "Коментарі",
   "Celdas combinadas": "Об’єднані клітинки",
   "Rangos con nombre": "Іменовані діапазони",
-  "Gráficos": "Діаграми"
+  "Gráficos": "Діаграми",
+  "Mover a": "Перемістити до",
+  "El movimiento dividiría el origen de una lista desplegable": "Переміщення розділить вихідний діапазон розкривного списку",
+  "No se puede mover fuera de la hoja": "Неможливо перемістити за межі аркуша",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Покажіть приховані рядки та стовпці, перш ніж переміщувати їх",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Неможливо перемістити рядки або стовпці зведеної таблиці",
+  "No se puede mover porque dividiría una celda combinada": "Неможливо перемістити, бо це розділить об’єднану клітинку",
+  "No se puede mover porque dividiría una fórmula matricial": "Неможливо перемістити, бо це розділить формулу масиву"
 }

@@ -469,5 +469,12 @@
   "Comentarios": "Kommentarer",
   "Celdas combinadas": "Sammanfogade celler",
   "Rangos con nombre": "Namngivna områden",
-  "Gráficos": "Diagram"
+  "Gráficos": "Diagram",
+  "Mover a": "Flytta till",
+  "El movimiento dividiría el origen de una lista desplegable": "Flytten skulle dela källområdet för en listruta",
+  "No se puede mover fuera de la hoja": "Det går inte att flytta utanför bladet",
+  "Muestra las filas y columnas ocultas antes de moverlas": "Visa dolda rader och kolumner innan du flyttar dem",
+  "No se pueden mover filas o columnas de una tabla dinámica": "Det går inte att flytta rader eller kolumner i en pivottabell",
+  "No se puede mover porque dividiría una celda combinada": "Det går inte att flytta eftersom en sammanfogad cell skulle delas",
+  "No se puede mover porque dividiría una fórmula matricial": "Det går inte att flytta eftersom en matrisformel skulle delas"
 }
