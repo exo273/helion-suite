@@ -21,6 +21,7 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
         }
     }
     let mut boxes = String::new();
+    let mut boxed_runs = std::collections::HashSet::new();
     let mut vertical = std::collections::HashSet::new();
     for n in doc.descendants().filter(Node::is_element) {
         if !hybrid && n.has_tag_name("text-properties") {
@@ -49,6 +50,7 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
                     r#"<style:style style:name="HelionRunBox{key}" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties{props} fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" fo:background-color="transparent" draw:fill="none" draw:auto-grow-width="true" draw:auto-grow-height="true"/></style:style>"#
                 );
                 for (span, width) in spans.iter().zip(widths) {
+                    boxed_runs.insert(span.id());
                     let r = span.range();
                     edits.push((r.start..r.start,format!(r#"<draw:frame draw:style-name="HelionRunBox{key}" text:anchor-type="as-char" svg:width="{width:.2}pt"><draw:text-box fo:min-height="1pt"><text:p text:style-name="HelionRunInner">"#)));
                     edits.push((
@@ -120,6 +122,43 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
         }
     }
     if !boxes.is_empty() {
+        // Writer paints paragraph borders after inline objects. Isolate a short,
+        // fully boxed paragraph if its bottom edge touches another boxed line.
+        let bordered: std::collections::HashSet<_> = doc
+            .descendants()
+            .filter(|n| {
+                n.has_tag_name("paragraph-properties")
+                    && ["border", "border-bottom"]
+                        .iter()
+                        .any(|key| !matches!(attr(*n, key), "" | "none"))
+                    && matches!(attr(*n, "margin-bottom"), "" | "0pt")
+                    && matches!(attr(*n, "break-before"), "" | "auto")
+            })
+            .filter_map(|n| n.parent())
+            .map(|n| attr(n, "name"))
+            .collect();
+        let mut isolated = false;
+        for p in doc.descendants().filter(|n| n.has_tag_name("p")) {
+            if bordered.contains(attr(p, "style-name"))
+                && p.children().count() == 1
+                && p.first_child()
+                    .is_some_and(|s| boxed_runs.contains(&s.id()))
+                && p.next_sibling().is_some_and(|next| {
+                    next.has_tag_name("p") && next.children().any(|s| boxed_runs.contains(&s.id()))
+                })
+            {
+                let r = p.range();
+                edits.push((r.start..r.start,r#"<text:p><draw:frame draw:style-name="HelionBorderLayer" text:anchor-type="as-char" style:rel-width="100%" svg:width="180pt"><draw:text-box fo:min-height="1pt">"#.into()));
+                edits.push((
+                    r.end..r.end,
+                    "</draw:text-box></draw:frame></text:p>".into(),
+                ));
+                isolated = true;
+            }
+        }
+        if isolated {
+            boxes += r#"<style:style style:name="HelionBorderLayer" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties fo:border="none" fo:padding="0pt" fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" draw:fill="none" draw:auto-grow-width="false" draw:auto-grow-height="true"/></style:style>"#;
+        }
         let pos = xml
             .find("</office:automatic-styles>")
             .ok_or("ODF · styles")?;
@@ -228,6 +267,32 @@ pub(super) fn unbox(xml: String) -> Result<String> {
         }
     }
     out += &xml[start..];
+    if out.contains("HelionBorderLayer") {
+        let doc = Document::parse(&out).map_err(err)?;
+        let mut unwrap = Vec::new();
+        for frame in doc
+            .descendants()
+            .filter(|n| n.has_tag_name("frame") && attr(*n, "style-name") == "HelionBorderLayer")
+        {
+            if let Some(parent) = frame.parent()
+                && parent.has_tag_name("p")
+                && parent.children().count() == 1
+                && parent.parent().is_some_and(|n| n.has_tag_name("text"))
+                && frame.children().count() == 1
+                && let Some(b) = frame.first_child()
+                && b.has_tag_name("text-box")
+                && b.children().count() == 1
+                && let Some(inner) = b.first_child()
+                && inner.has_tag_name("p")
+            {
+                unwrap.push((parent.range(), inner.range()));
+            }
+        }
+        for (outer, inner) in unwrap.into_iter().rev() {
+            let paragraph = out[inner].to_owned();
+            out.replace_range(outer, &paragraph);
+        }
+    }
     Ok(out)
 }
 
@@ -248,4 +313,22 @@ fn strict_boxed_text_remains_a_run() {
     assert_eq!(unbox(more.clone()).unwrap(), more);
     let long = convert(&xml.replace("A<text:s/>B", &"W".repeat(120))).unwrap();
     assert!(long.contains("text-underline-style") && !long.contains("HelionRunBox"));
+}
+
+#[test]
+fn adjacent_boxed_paragraph_preserves_text_and_style() {
+    let xml = content(
+        "text",
+        r##"<style:style style:name="P" style:family="paragraph"><style:paragraph-properties fo:border="1pt solid #336699"/></style:style><style:style style:name="T" style:family="text"><style:text-properties xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" loext:border="1pt solid #336699" fo:font-size="12pt" fo:font-family="Liberation Serif"/></style:style>"##,
+        r#"<text:p text:style-name="P"><text:span text:style-name="T">First</text:span></text:p><text:p><text:span text:style-name="T">Second</text:span></text:p>"#,
+    );
+    let saved = convert(&xml).unwrap();
+    assert!(saved.contains("HelionBorderLayer"));
+    let edited = unbox(saved.replace("First", "Edited")).unwrap();
+    assert!(edited.contains(r#"<text:p text:style-name="P"><text:span text:style-name="T">Edited</text:span></text:p><text:p><text:span text:style-name="T">Second"#));
+    assert!(
+        !convert(&xml.replace(r#"text:style-name="P""#, ""))
+            .unwrap()
+            .contains("HelionBorderLayer")
+    );
 }
