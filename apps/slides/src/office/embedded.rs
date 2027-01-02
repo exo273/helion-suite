@@ -576,6 +576,39 @@ pub(super) fn fit_print_matrix(o: &Obj) -> Option<Obj> {
     Some(fitted)
 }
 
+// Impress fits a padded inline equality slightly wider and lower than the
+// same formula in a package. Correct only the export copy. Mark its graphic
+// style so that reopening in Helion restores the original editing rectangle.
+pub(super) const EQUALITY_STYLE: &str = "HelionEquality1_";
+
+pub(super) fn fit_equality(o: &Obj) -> Option<Obj> {
+    if o.kind != "text"
+        || o.odp_embedded.as_deref() != Some("formula")
+        || o.angle != 0.
+        || o.w < 16.
+        || o.y < 1.
+        || !linear(&o.text)
+        || !o.text.contains('=')
+        || !o
+            .odp_preview
+            .as_ref()
+            .is_some_and(|p| p.math_padding && p.current(o) && !p.icon)
+    {
+        return None;
+    }
+    let mut fitted = o.clone();
+    adjust_equality(&mut fitted, 1.);
+    Some(fitted)
+}
+
+pub(super) fn adjust_equality(o: &mut Obj, direction: f64) {
+    // Slide coordinates are in CSS pixels, exported at 0.75 pt per pixel.
+    let inset = direction * 0.3 / 0.75;
+    o.x += inset;
+    o.w -= 2. * inset;
+    o.y -= direction * 0.265 / 0.75;
+}
+
 fn package_object(
     z: &mut Archive,
     manifest: &mut String,
@@ -828,7 +861,13 @@ fn editable_objects() {
             spaces / 2
         );
         let reopened = super::read(&path).unwrap();
-        assert_eq!(reopened.slides[0].objects[0].text, expected);
+        assert_eq!(part.contains(EQUALITY_STYLE), expected == "a=3");
+        let restored = &reopened.slides[0].objects[0];
+        assert_eq!(restored.text, expected);
+        let original = &d.slides[0].objects[0];
+        assert!((restored.x - original.x).abs() < 1e-6);
+        assert!((restored.y - original.y).abs() < 1e-6);
+        assert!((restored.w - original.w).abs() < 1e-6);
         let mut second = ZipWriter::new(Cursor::new(vec![]));
         super::odp(&reopened, &mut second, FormulaMode::InlineEditable).unwrap();
         let mut z = ZipArchive::new(second.finish().unwrap()).unwrap();

@@ -1197,6 +1197,8 @@ fn odp(d: &Deck, z: &mut Archive, mode: FormulaMode) -> Res<()> {
         for (j, o) in objects(s, i).iter().enumerate() {
             let fitted = if matches!(mode, FormulaMode::Print | FormulaMode::Editable) {
                 embedded::fit_print_matrix(o)
+            } else if mode == FormulaMode::InlineEditable {
+                embedded::fit_equality(o)
             } else {
                 None
             };
@@ -1211,7 +1213,11 @@ fn odp(d: &Deck, z: &mut Archive, mode: FormulaMode) -> Res<()> {
                 }
                 active_group = o.group;
             }
-            let id = format!("s{i}_{j}");
+            let id = if fitted.is_some() && mode == FormulaMode::InlineEditable {
+                format!("{}s{i}_{j}", embedded::EQUALITY_STYLE)
+            } else {
+                format!("s{i}_{j}")
+            };
             let marker = if o.kind == "media" {
                 r#"draw:name="Helion.media""#.into()
             } else if !o.data.is_empty() && o.kind != "image" {
@@ -2054,6 +2060,12 @@ fn read_odp(z: &mut Z, report: &mut Report) -> Res<Deck> {
                         .is_some()
                 {
                     o.odp_preview = embedded::preview(z, n, &o);
+                    if inline_math.is_some()
+                        && attr(n, "style-name").starts_with(embedded::EQUALITY_STYLE)
+                        && o.odp_preview.as_ref().is_some()
+                    {
+                        embedded::adjust_equality(&mut o, -1.);
+                    }
                     if !icon || embedded::as_icon(&mut o) {
                         insert(o);
                         continue;
