@@ -335,9 +335,9 @@ impl Live {
         let defs = format!(
             r#"
 <style:style style:name="blank" style:family="chart"><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
-<style:style style:name="axis" style:family="chart"><style:chart-properties chart:display-label="false" chart:reverse-direction="true" chart:gap-width="0"/><style:graphic-properties draw:stroke="none"/></style:style>
-<style:style style:name="value" style:family="chart"><style:chart-properties chart:display-label="false" chart:minimum="0" chart:gap-width="0"/><style:graphic-properties draw:stroke="none"/></style:style>
-<style:style style:name="plot" style:family="chart"><style:chart-properties chart:auto-size="false" chart:auto-position="false" chart:vertical="true" chart:gap-width="0" chart:data-label-number="none"/><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
+<style:style style:name="axis" style:family="chart"><style:chart-properties chart:display-label="false" chart:reverse-direction="true" chart:gap-width="5"/><style:graphic-properties draw:stroke="none"/></style:style>
+<style:style style:name="value" style:family="chart"><style:chart-properties chart:display-label="false" chart:minimum="0" chart:gap-width="5"/><style:graphic-properties draw:stroke="none"/></style:style>
+<style:style style:name="plot" style:family="chart"><style:chart-properties chart:auto-size="false" chart:auto-position="false" chart:vertical="true" chart:gap-width="5" chart:data-label-number="none"/><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
 <style:style style:name="series" style:family="chart"><style:chart-properties chart:data-label-number="none"/><style:graphic-properties draw:opacity="{opacity}%" {paint} draw:fill-color="{pos}" draw:stroke="none"/></style:style>
 "#
         );
@@ -351,9 +351,10 @@ impl Live {
         *styles += &format!(
             r#"<style:style style:name="{path}" style:family="graphic"><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>"#
         );
+        // Compensate for Calc’s plot inset while retaining a narrow gutter between rows.
         let frame_h = h + 3.4;
         let frame = format!(
-            r#"<draw:frame draw:name="{path}" draw:style-name="{path}" svg:x="-3.4pt" svg:y="-3.4pt" svg:width="{w:.3}pt" svg:height="{frame_h:.3}pt"><draw:object draw:notify-on-update-of-ranges="{range}" xlink:href="./{path}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>"#
+            r#"<draw:frame draw:name="{path}" draw:style-name="{path}" svg:x="-3.6pt" svg:y="-3.4pt" svg:width="{w:.3}pt" svg:height="{frame_h:.3}pt"><draw:object draw:notify-on-update-of-ranges="{range}" xlink:href="./{path}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>"#
         );
         frames.entry((b.top, b.left)).or_default().push_str(&frame);
     }
