@@ -330,10 +330,13 @@ impl Live {
         let opacity = if *gradient { 100 } else { 91 };
         let paint = if *gradient {
             let rgb = u32::from_str_radix(&pos[1..], 16).expect("validated RGB");
-            let tint = |shift: u32| (((rgb >> shift) & 255) + 5 * 255 + 3) / 6;
-            let end = format!("#{:02x}{:02x}{:02x}", tint(16), tint(8), tint(0));
+            // Sample just inside the ramp to reduce the darker first band
+            // in Calc. Keep the exact rule color in draw:fill-color so this
+            // adjustment never accumulates across import/export cycles.
+            let start = gradient_tint(rgb, 1, 256);
+            let end = gradient_tint(rgb, 5, 6);
             let xml = format!(
-                r##"<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3"><office:styles><draw:gradient draw:name="BarInk" draw:style="linear" draw:start-color="{pos}" draw:end-color="{end}" draw:angle="90deg"/></office:styles></office:document-styles>"##
+                r##"<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3"><office:styles><draw:gradient draw:name="BarInk" draw:style="linear" draw:start-color="{start}" draw:end-color="{end}" draw:angle="90deg"/></office:styles></office:document-styles>"##
             );
             objects.push((format!("{path}/styles.xml"), xml));
             r#"draw:fill="gradient" draw:fill-gradient-name="BarInk""#
@@ -463,8 +466,26 @@ fn strict_linked_bars_recalculate_without_extra_charts() {
     }
 }
 
+fn gradient_tint(rgb: u32, numerator: u32, denominator: u32) -> String {
+    let tint = |shift: u32| {
+        let ink = (rgb >> shift) & 255;
+        ink + ((255 - ink) * numerator + denominator / 2) / denominator
+    };
+    format!("#{:02x}{:02x}{:02x}", tint(16), tint(8), tint(0))
+}
+
 #[test]
-fn linked_gradient_tints_only_the_endpoint() {
+fn gradient_sampling_preserves_channel_bounds() {
+    for (numerator, denominator) in [(1, 256), (5, 6)] {
+        assert_eq!(gradient_tint(0xffffff, numerator, denominator), "#ffffff");
+    }
+    assert_eq!(gradient_tint(0x000000, 1, 256), "#010101");
+    assert_eq!(gradient_tint(0xff0080, 1, 256), "#ff0180");
+    assert_eq!(gradient_tint(0x000000, 5, 6), "#d5d5d5");
+}
+
+#[test]
+fn linked_gradient_preserves_the_source_color() {
     let mut bar = Live {
         b: Block {
             top: 2,
@@ -493,6 +514,11 @@ fn linked_gradient_tints_only_the_endpoint() {
         assert!(frame.contains(&format!(
             r#"svg:x="{x}pt" svg:y="{y}pt" svg:width="104.000pt" svg:height="{height}pt""#
         )));
+        let (_, plot) = parts
+            .iter()
+            .find(|(name, _)| name.ends_with("/content.xml"))
+            .unwrap();
+        assert!(plot.contains(&format!(r#"draw:fill-color="{}""#, bar.pos)));
         let styles = parts.iter().find(|(name, _)| name.ends_with("/styles.xml"));
         assert_eq!(styles.is_some(), gradient);
         if let Some((_, xml)) = styles {
@@ -501,7 +527,7 @@ fn linked_gradient_tints_only_the_endpoint() {
                 .descendants()
                 .find(|n| n.has_tag_name("gradient"))
                 .unwrap();
-            assert_eq!(attr(fill, "start-color"), bar.pos);
+            assert_eq!(attr(fill, "start-color"), "#21ab82");
             assert_eq!(attr(fill, "end-color"), "#daf1ea");
         }
     }
