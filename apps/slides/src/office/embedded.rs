@@ -108,9 +108,43 @@ const STRUCTURES: [(&str, &str, usize); 9] = [
     ("msub", r"\sub", 2),
     ("mroot", r"\root", 2),
 ];
+// Impress discards the formula package margins when reading inline MathML.
+// Recognize only the symmetric padding wrapper, never arbitrary inner spaces.
+fn padded_body(n: N) -> Option<N> {
+    if !n.has_tag_name((MATH, "mrow")) {
+        return None;
+    }
+    let mut items = n.children().filter(Node::is_element);
+    let space =
+        |v: N| v.has_tag_name((MATH, "mspace")) && attr(v, "width") == "0.5em" && !v.has_children();
+    if !space(items.next()?) {
+        return None;
+    }
+    let body = items.next()?;
+    (space(items.next()?) && items.next().is_none()).then_some(body)
+}
+
+fn default_math_margins(settings: &str) -> bool {
+    let Ok(doc) = Document::parse(settings) else {
+        return false;
+    };
+    ["LeftMargin", "RightMargin"].iter().all(|key| {
+        doc.descendants().any(|n| {
+            n.has_tag_name((
+                "urn:oasis:names:tc:opendocument:xmlns:config:1.0",
+                "config-item",
+            )) && attr(n, "name") == *key
+                && n.text() == Some("100")
+        })
+    })
+}
+
 fn notation(n: N, depth: usize) -> Option<String> {
     if depth > 32 || n.tag_name().namespace() != Some(MATH) {
         return None;
+    }
+    if let Some(body) = padded_body(n) {
+        return notation(body, depth + 1);
     }
     let tag = n.tag_name().name();
     let children = n.children().filter(Node::is_element);
@@ -570,6 +604,17 @@ pub(super) fn write(
             let Some(tokens) = presentation(&o.text, o.italic, 0) else {
                 return Ok(None);
             };
+            // Half an em is the smallest spacing step retained by StarMath.
+            let tokens = if mode == FormulaMode::InlineEditable
+                && linear(&o.text)
+                && o.odp_preview
+                    .as_ref()
+                    .is_some_and(|p| p.math_padding && p.current(o))
+            {
+                format!(r#"<mrow><mspace width="0.5em"/>{tokens}<mspace width="0.5em"/></mrow>"#)
+            } else {
+                tokens
+            };
             // Only regenerate unambiguous ASCII StarMath. Do not copy
             // arbitrary annotations or stale formula source from the input.
             let annotation = if packaged {
@@ -691,6 +736,16 @@ fn replacement_image(z: &mut Archive, manifest: &mut String, path: &str, o: &Obj
 }
 
 #[test]
+fn padded_equation_uses_current_math() {
+    let mut obj = Obj::new("text", 0., 0., 50., 20.);
+    let formula = format!(
+        r#"<math xmlns="{MATH}"><semantics><mrow><mspace width="0.5em"/><mi>x</mi><mspace width="0.5em"/></mrow><annotation>old</annotation></semantics></math>"#
+    );
+    read(&formula, &mut obj).unwrap();
+    assert_eq!(obj.text, "x");
+    assert!(read(&formula.replacen("0.5em", "2em", 1), &mut obj).is_none());
+}
+#[test]
 fn editable_objects() {
     let mut d = Deck::default();
     let mut o = Obj::new("text", 12., 14., 230., 80.);
@@ -706,6 +761,7 @@ fn editable_objects() {
         size: o.size,
         italic: o.italic,
         link: None,
+        math_padding: true,
         icon: false,
         encoded: Arc::new(glib::base64_encode(b"VCLMTFsample").into()),
     });
@@ -721,9 +777,19 @@ fn editable_objects() {
         assert!(part.contains(r#"presentation:placeholder="true"><draw:object><math "#));
         assert!(part.contains("</draw:object><draw:image"));
         assert_eq!(part.contains("ObjectReplacements/"), expected == "a=3");
+        let spaces = if expected == "a=3" { 2 } else { 0 };
+        assert_eq!(part.matches("<mspace ").count(), spaces);
+        let reopened = super::read(&path).unwrap();
+        assert_eq!(reopened.slides[0].objects[0].text, expected);
+        let mut second = ZipWriter::new(Cursor::new(vec![]));
+        super::odp(&reopened, &mut second, FormulaMode::InlineEditable).unwrap();
+        let mut z = ZipArchive::new(second.finish().unwrap()).unwrap();
         assert_eq!(
-            super::read(&path).unwrap().slides[0].objects[0].text,
-            expected
+            xml(&mut z, "content.xml")
+                .unwrap()
+                .matches("<mspace ")
+                .count(),
+            spaces
         );
         let inline = super::hybrid_profile(&d, true).unwrap();
         fs::write(&path, &inline).unwrap();
@@ -788,6 +854,8 @@ pub struct Preview {
     italic: bool,
     encoded: Arc<String>,
     #[serde(default)]
+    math_padding: bool,
+    #[serde(default)]
     icon: bool,
     #[serde(default)]
     link: Option<(String, bool)>,
@@ -830,12 +898,30 @@ pub(super) fn preview(z: &mut Z, n: N, o: &Obj) -> Option<Preview> {
         return None;
     }
     mime(&raw)?;
+    let math_padding = o.odp_embedded.as_deref() == Some("formula")
+        && n.children()
+            .find(|v| v.has_tag_name("object"))
+            .is_some_and(|obj| {
+                let dir = attr(obj, "href")
+                    .trim_start_matches("./")
+                    .trim_end_matches('/');
+                if dir.is_empty() {
+                    obj.descendants().any(|v| padded_body(v).is_some())
+                } else {
+                    xml(z, &format!("{dir}/settings.xml")).is_ok_and(|s| default_math_margins(&s))
+                        || xml(z, &format!("{dir}/content.xml")).ok().is_some_and(|s| {
+                            Document::parse(&s)
+                                .is_ok_and(|d| d.descendants().any(|v| padded_body(v).is_some()))
+                        })
+                }
+            });
     Some(Preview {
         text: o.text.clone(),
         kind: o.odp_embedded.clone()?,
         size: o.size,
         italic: o.italic,
         link: None,
+        math_padding,
         icon: false,
         encoded: Arc::new(glib::base64_encode(&raw).into()),
     })
@@ -968,6 +1054,7 @@ fn offline_link() {
             kind: "linked".into(),
             size: o.size,
             italic: false,
+            math_padding: false,
             icon: false,
             encoded: o.data.clone(),
             link: Some((href.into(), false)),
