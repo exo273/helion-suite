@@ -6,7 +6,7 @@
   <p><a href="#start">Instalace</a> · <a href="#excel">Kompatibilita s Excelem</a> · <a href="#bench">Výkon</a> · <a href="MANUAL.md">Příručka (ES)</a></p>
 </div>
 
-**[Stáhnout · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Novinky](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
+**[Stáhnout · 1.0.0-rc.73](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.73)** · [Changelog](CHANGELOG.md) · [Novinky](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
 
 Kandidát na vydání. Pracujte s kopiemi souborů.
 
@@ -92,7 +92,7 @@ V nabídce **Zobrazení → Jazyk** vyberte jeden ze 14 jazyků a restartujte Sh
 Stáhněte balíček a jeho soubor .sigstore.json do stejné složky. Před otevřením spusťte Cosign 3 s přesným názvem balíčku. Pokračujte pouze po zobrazení zprávy `Verified OK`.
 
 ```sh
-file='Helion-Sheets-1.0.0-rc.60-x86_64.AppImage'
+file='Helion-Sheets-1.0.0-rc.73-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

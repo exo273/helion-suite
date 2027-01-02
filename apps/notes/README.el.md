@@ -1,10 +1,10 @@
 <div align="center">
   <img src="helion-notes.svg" width="80" alt="">
   <h1>Helion Notes</h1>
-  <p><strong>Σημειώσεις · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.60 · Rust · GTK 4 · libadwaita</p>
+  <p><strong>Σημειώσεις · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.73 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Λήψη · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Τι νέο υπάρχει](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Markdown · PDF
+**[Λήψη · 1.0.0-rc.73](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.73)** · [Changelog](CHANGELOG.md) · [Τι νέο υπάρχει](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Markdown · PDF
 
 <p align="center"><a href="README.es.md">Español</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <strong>Ελληνικά</strong> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
@@ -30,7 +30,7 @@
 **Flatpak** · Helion Notes · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Notes-1.0.0-rc.60-x86_64.flatpak
+flatpak install --user ./Helion-Notes-1.0.0-rc.73-x86_64.flatpak
 ```
 
 Το GNOME 51 εγκαθίσταται χωριστά αν απαιτείται. Η απομόνωση μπορεί να περιορίσει τους τοπικούς βοηθούς και τους κοινόχρηστους φακέλους. Αν λάβατε αρχείο TAR, αποσυμπιέστε το πρώτα.
@@ -380,7 +380,7 @@ bash prepare.sh
 Αποθηκεύστε το πακέτο και το αντίστοιχο αρχείο .sigstore.json στον ίδιο φάκελο. Πριν το ανοίξετε, εκτελέστε το Cosign 3 με το ακριβές όνομα του πακέτου. Συνεχίστε μόνο αν εμφανιστεί `Verified OK`.
 
 ```sh
-file='Helion-Notes-1.0.0-rc.60-x86_64.AppImage'
+file='Helion-Notes-1.0.0-rc.73-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

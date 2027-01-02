@@ -1,10 +1,10 @@
 <div align="center">
   <img src="helion-docs.svg" width="80" alt="">
   <h1>Helion Docs</h1>
-  <p><strong>Dokumenty · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.60 · Rust · GTK 4 · libadwaita</p>
+  <p><strong>Dokumenty · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.73 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Stáhnout · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Novinky](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · DOCX · ODT · PDF
+**[Stáhnout · 1.0.0-rc.73](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.73)** · [Changelog](CHANGELOG.md) · [Novinky](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · DOCX · ODT · PDF
 
 <p align="center"><a href="README.es.md">Español</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <strong>Čeština</strong> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
@@ -46,7 +46,7 @@ Kandidát na vydání. Pracujte s kopiemi souborů.
 **Flatpak** · Helion Docs · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Docs-1.0.0-rc.60-x86_64.flatpak
+flatpak install --user ./Helion-Docs-1.0.0-rc.73-x86_64.flatpak
 ```
 
 GNOME 51 se v případě potřeby nainstaluje samostatně. Izolace může omezit místní agenty a sdílené složky. Pokud máte archiv TAR, nejprve jej rozbalte.
@@ -81,7 +81,7 @@ Jak Helion pracuje s vašimi soubory? Začněte ukázkami. Při nesrovnalostech 
 Stáhněte balíček a jeho soubor .sigstore.json do stejné složky. Před otevřením spusťte Cosign 3 s přesným názvem balíčku. Pokračujte pouze po zobrazení zprávy `Verified OK`.
 
 ```sh
-file='Helion-Docs-1.0.0-rc.60-x86_64.AppImage'
+file='Helion-Docs-1.0.0-rc.73-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
