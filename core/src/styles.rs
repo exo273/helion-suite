@@ -238,7 +238,33 @@ pub fn menu_icon(b: &gtk::Button, key: &str) {
     row.append(&label);
     b.set_child(Some(&row));
 }
-pub struct Picker(gtk::ToggleButton);
+/// Read on each save so a change in one app reaches the other editors.
+/// Headless jobs can request a profile without changing desktop preferences.
+pub fn strict_odf() -> bool {
+    match std::env::var("HELION_ODF_PROFILE").as_deref() {
+        Ok("strict") => true,
+        Ok("fidelity") => false,
+        _ => saved_strict_odf(),
+    }
+}
+fn saved_strict_odf() -> bool {
+    std::fs::read(cfg().join("odf-profile")).is_ok_and(|v| v == b"strict")
+}
+fn save_odf(strict: bool) -> Res<()> {
+    save(
+        &cfg().join("odf-profile"),
+        if strict { b"strict" } else { b"fidelity" },
+    )
+}
+#[test]
+fn odf_preference_roundtrip() {
+    save_odf(true).unwrap();
+    assert!(saved_strict_odf());
+    save_odf(false).unwrap();
+    assert!(!saved_strict_odf());
+}
+
+pub struct Picker(gtk::ToggleButton, gtk::CheckButton);
 impl Picker {
     pub fn append(stack: &gtk::Stack) -> Self {
         let page = Row::new(Vertical, 10);
@@ -304,9 +330,23 @@ impl Picker {
         } else {
             compact.set_active(true)
         }
-        Self(ribbon)
+        let strict = gtk::CheckButton::with_label(tr("Guardar en ODF 1.3 estricto"));
+        strict.set_active(saved_strict_odf());
+        page.append(&strict);
+        let note = gtk::Label::new(Some(tr(
+            "Puede cambiar la apariencia de bordes, barras de datos y ecuaciones.",
+        )));
+        note.set_wrap(true);
+        note.set_xalign(0.);
+        note.set_max_width_chars(54);
+        note.add_css_class("dim-label");
+        page.append(&note);
+        Self(ribbon, strict)
     }
     pub fn changed(&self, f: impl Fn() + 'static) {
+        let f = std::rc::Rc::new(f);
+        let other = f.clone();
+        self.1.connect_toggled(move |_| other());
         self.0.connect_toggled(move |_| f());
     }
     pub fn apply(&self) -> Res<()> {
@@ -315,6 +355,7 @@ impl Picker {
             &cfg().join("toolbar-style"),
             if enabled { b"ribbon" } else { b"compact" },
         )?;
+        save_odf(self.1.is_active())?;
         activate(enabled);
         Ok(())
     }
@@ -338,8 +379,10 @@ fn style_switch_preserves_actions() {
     let calls = Rc::new(Cell::new(0));
     let n = calls.clone();
     button.connect_clicked(move |_| n.set(n.get() + 1));
+    picker.1.set_active(true);
     picker.0.set_active(true);
     picker.apply().unwrap();
+    assert!(saved_strict_odf());
     assert!(selected() && button.has_css_class("helion-command"));
     assert_ne!(icons::symbol("Gráfico"), icons::symbol("Tabla"));
     assert!(
@@ -360,14 +403,28 @@ fn style_switch_preserves_actions() {
     assert_eq!(title.text(), "Functions");
     assert_eq!(font.label().as_deref(), Some("Liberation Sans"));
     button.emit_clicked();
+    picker.1.set_active(false);
     picker.0.set_active(false);
     picker.apply().unwrap();
+    assert!(!saved_strict_odf());
     assert!(!selected() && !button.has_css_class("helion-command"));
     assert_eq!(button.icon_name().as_deref(), Some("edit-copy-symbolic"));
     button.emit_clicked();
     assert_eq!(calls.get(), 2);
     assert_eq!(formula.label().as_deref(), Some("ƒx"));
-    assert_eq!(chart.label().as_deref(), Some("Chart"));
+    let compact = chart.child().unwrap();
+    assert!(
+        compact
+            .first_child()
+            .unwrap()
+            .has_css_class("compact-symbol")
+    );
+    let caption = compact
+        .last_child()
+        .unwrap()
+        .downcast::<gtk::Label>()
+        .unwrap();
+    assert_eq!(caption.text(), "Chart");
 }
 
 pub fn arrows(scroll: &gtk::ScrolledWindow) -> Row {
