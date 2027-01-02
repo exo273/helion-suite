@@ -1,4 +1,10 @@
-# OpenDocument validation · RC71
+# OpenDocument validation · RC72
+
+[Report in Spanish](RC72.es.md) · [Both save cycles](rc72-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
+
+Strict ODF 1.3 XML and manifest checks passed for 118/118 files in both cycles. Exact matches remain at 196/199 pages. At 640 px the Sheets data bar page went from 2,252 to 2,058 differing pixels. Two equation pages still differ by 53 and 70 pixels. Both equations remained editable in Impress 24.2 and 26.8 alpha.
+
+## RC71 archive
 
 [Report in Spanish](RC71.es.md) · [Both save cycles](rc71-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
 

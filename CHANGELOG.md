@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.72 · ODS gradients and visual checks at three resolutions
+
+Strict ODF 1.3 XML and manifest checks passed for 118/118 files in both cycles. Exact matches remain at 196/199 pages. At 640 px the Sheets data bar page went from 2,252 to 2,058 differing pixels. Two equation pages still differ by 53 and 70 pixels. Both equations remained editable in Impress 24.2 and 26.8 alpha. [Audit](docs/RC72.es.md)
+
 ## 1.0.0-rc.71 · Linked data bars and Impress save checks
 
 - Sheets adjusts the gradient frame without changing the cell grid. Differing pixels on the affected page fell from 2,346 to 2,252.

@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC72 · Smoother data bars in Sheets
+
+Strict ODS export softens the first gradient band while preserving the rule color. [Validation results](RC72.es.md)
+
 ## RC71 · Linked data bars
 
 Sheets improves gradient alignment across rows. The audit checks Impress equations after an unchanged save and verifies chart values after recalculation in Calc. [Results](OPENDOCUMENT.md)

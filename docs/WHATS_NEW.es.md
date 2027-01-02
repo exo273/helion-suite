@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC72 · Barras de datos en Sheets
+
+La exportación ODS estricta suaviza la primera franja del degradado y conserva el color de la regla. [Resultados](RC72.es.md)
+
 ## RC71 · Barras de datos vinculadas
 
 Sheets mejora la alineación de los degradados entre filas. La auditoría comprueba las ecuaciones después de guardar en Impress y los valores del gráfico tras recalcular en Calc. [Resultados](RC71.es.md)
