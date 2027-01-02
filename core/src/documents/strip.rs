@@ -32,7 +32,6 @@ impl Strip {
         });
         let bar = Row::new(Horizontal, 4);
         bar.add_css_class("document-strip");
-        bar.set_visible(false);
         bar.append(&crate::styles::arrows(&pane));
         bar.append(add);
         Self { bar, items, pane }
@@ -116,12 +115,10 @@ impl Strip {
         });
         group.add_controller(target);
         self.items.append(group);
-        self.bar.set_visible(page.host.view.n_pages() > 1);
     }
 
     pub fn remove(&self, page: &Page) {
         self.items.remove(&page.chip);
-        self.bar.set_visible(page.host.view.n_pages() > 1);
     }
 
     pub fn reorder(&self, page: &Page, index: i32) {

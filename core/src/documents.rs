@@ -297,7 +297,9 @@ mod tests {
         crate::styles::init();
         let first = add();
         first.window().set_default_size(520, 360);
-        assert!(!first.host.strip.bar.is_visible());
+        assert!(first.host.strip.bar.is_visible());
+        assert!(first.chip.has_css_class("selected-tab"));
+        assert!(first.host.strip.bar.last_child().unwrap().is_visible());
         let next = add();
         assert!(first.host.strip.bar.is_visible());
         assert!(next.chip.has_css_class("selected-tab"));
@@ -353,7 +355,8 @@ mod tests {
             .and_downcast::<gtk::Button>()
             .unwrap()
             .emit_clicked();
-        assert!(!next.host.strip.bar.is_visible());
+        assert!(next.host.strip.bar.is_visible());
+        assert!(next.chip.has_css_class("selected-tab"));
         assert!(next.active());
         assert_eq!(next.host.view.n_pages(), 1);
         next.on_close(|| Proceed);
