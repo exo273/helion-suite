@@ -1,4 +1,12 @@
-# OpenDocument validation · RC58
+# OpenDocument validation · RC61
+
+[Report in Spanish](RC61.es.md) · [Per-file audit](rc61-audit.csv)
+
+The full 118-file comparison matched 189/199 pages directly and 194/199 under controlled conditions. Docs matched 55/59, Sheets 65/65 and Slides 74/75 under controls. Both pages of each spreadsheet regression matched after two saves.
+
+Ordinary saves preserve native Calc bars on imported sheets. This costs one additional schema exception. Ordinary XML passed 115/118 using ODF alone and 117/118 with MathML validated separately. Hybrid exports passed 118/118 in both cycles and use cell shading for bars.
+
+## RC58 archive
 
 [RC58 report](RC58.es.md) · [Per-file audit](rc58-audit.csv)
 

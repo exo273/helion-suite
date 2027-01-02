@@ -2,6 +2,12 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC61 · OpenDocument en Sheets
+
+Coincidieron las 65 páginas de hojas de cálculo del corpus. Sheets mejora los tonos intermedios y conserva las barras nativas de Calc en hojas importadas. La copia híbrida usa la intensidad del fondo para evitar extensiones.
+
+[Auditoría completa](RC61.es.md) · [Resultados por archivo](rc61-audit.csv)
+
 ## RC60 · Sheets y mejoras de idioma
 
 Gracias a [Elias Khanzada (@enzuru)](https://github.com/enzuru) por tres contribuciones a Helion Sheets.
