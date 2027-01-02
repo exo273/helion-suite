@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC65 · Equation spacing and data bars
+
+Strict saves retain side spacing around supported equations without adding more space on each save. Sheets adjusts linked data bars. [Validation](OPENDOCUMENT.md)
+
 ## RC64 · Keep formulas editable in Impress
 
 Strict ODP saves now give Impress the equation before the preview. Both tested formulas survived a save in Impress, with minor spacing differences. Strict ODT and ODS saves also improve relief borders and data bars. [Validation](OPENDOCUMENT.md)

@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC65 · Espaciado de ecuaciones y barras de datos
+
+Slides recupera los márgenes laterales de fórmulas compatibles sin acumular espacios al guardar en estricto. Sheets ajusta el ancho y el color de las barras vinculadas. [Auditoría](RC65.es.md)
+
 ## RC64 · Ecuaciones editables en Impress
 
 Al guardar en ODP estricto, Impress recibe primero la ecuación. Las dos fórmulas probadas se conservaron al guardar en Impress, con pequeñas diferencias de espaciado. También mejoraron los bordes en relieve de Docs y las barras de datos de Sheets. [Auditoría](RC64.es.md)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.65 · Strict OpenDocument rendering
+
+- Slides restores spacing for imported linear equations. Both equations survived an Impress save and a subsequent strict Helion save.
+- Sheets adjusts the width, opacity and spacing of linked data bars.
+- Both strict cycles passed XML checks for 118/118 files. Exact visual matches remain at 195/199 pages. [Audit](docs/RC65.es.md)
+
 ## 1.0.0-rc.64 · Editable equations in strict OpenDocument saves
 
 - Slides puts inline MathML before the fallback image. Both test equations survived an Impress save.

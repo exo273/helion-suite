@@ -1,4 +1,10 @@
-# OpenDocument validation · RC64
+# OpenDocument validation · RC65
+
+[Report in Spanish](RC65.es.md) · [Both save cycles](rc65-audit.csv)
+
+Strict XML checks passed for 118/118 files in both cycles. Both test equations survived an Impress save as structured MathML. Exact page matches remain at 195/199. Equation rendering improved, the data bars have lower total RGB error across a slightly larger area, and the character border difference remains unchanged.
+
+## RC64 archive
 
 [Report in Spanish](RC64.es.md) · [Both save cycles](rc64-audit.csv)
 
