@@ -293,7 +293,12 @@ impl Live {
             b,
             range: esc(&ranges::address(book, s, b)),
             // Offset the plot inset and leave space for right-aligned values.
-            w: width - 7.,
+            w: width
+                - if *is_gradient && width >= 108. {
+                    5.5
+                } else {
+                    7.
+                },
             h: height,
             pos: rgb(positive_color)?,
             neg: rgb(negative_color)?,
@@ -319,7 +324,9 @@ impl Live {
         let path = format!("HelionBars{}N{}", objects.len() + 1, &neg[1..]);
         // The plot leaves the end of the cell free for the value. Stop the
         // gradient before pure white so it doesn't bleach the shortened bar.
-        let opacity = if *gradient { 98 } else { 91 };
+        // A translucent gradient gets composited against the row fill in
+        // Calc. The gradient itself already contains the tint.
+        let opacity = if *gradient { 100 } else { 91 };
         let paint = if *gradient {
             let rgb = u32::from_str_radix(&pos[1..], 16).expect("validated RGB");
             let tint = |shift: u32| (((rgb >> shift) & 255) + 4 * 255 + 2) / 5;
@@ -353,8 +360,10 @@ impl Live {
         );
         // Compensate for Calc’s plot inset while retaining a narrow gutter between rows.
         let frame_h = h + 3.4;
+        // Align the centres with the row grid including half the plot gutter.
+        let y = if *gradient { "-3.85pt" } else { "-3.4pt" };
         let frame = format!(
-            r#"<draw:frame draw:name="{path}" draw:style-name="{path}" svg:x="-3.6pt" svg:y="-3.4pt" svg:width="{w:.3}pt" svg:height="{frame_h:.3}pt"><draw:object draw:notify-on-update-of-ranges="{range}" xlink:href="./{path}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>"#
+            r#"<draw:frame draw:name="{path}" draw:style-name="{path}" svg:x="-3.6pt" svg:y="{y}" svg:width="{w:.3}pt" svg:height="{frame_h:.3}pt"><draw:object draw:notify-on-update-of-ranges="{range}" xlink:href="./{path}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>"#
         );
         frames.entry((b.top, b.left)).or_default().push_str(&frame);
     }
@@ -426,6 +435,10 @@ fn strict_linked_bars_recalculate_without_extra_charts() {
         assert!(
             plot.contains("chart:values-cell-range-address=") && !plot.contains("chart:maximum=")
         );
+        if plot.contains(r#"draw:fill="gradient""#) {
+            assert!(plot.contains(r#"draw:opacity="100%""#));
+            assert!(xml.contains(r#"svg:y="-3.85pt""#));
+        }
         let charts = b.settings(0).unwrap().charts.len();
         b = crate::ods::read(&bytes, &|_| Ok(())).unwrap();
         assert_eq!(b.settings(0).unwrap().charts.len(), charts);
