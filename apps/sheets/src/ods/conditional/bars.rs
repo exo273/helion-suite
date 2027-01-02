@@ -359,12 +359,17 @@ impl Live {
         *styles += &format!(
             r#"<style:style style:name="{path}" style:family="graphic"><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>"#
         );
-        // Compensate for Calc’s plot inset while retaining a narrow gutter between rows.
-        let frame_h = h + 3.4;
-        // Align the centres with the row grid including half the plot gutter.
-        let y = if *gradient { "-3.85pt" } else { "-3.4pt" };
+        // Calc insets the plot inside its frame. Extend a gradient frame by
+        // 0.4 pt at each end to keep the middle rows centred, without changing
+        // the row heights, value axis or width available for the numbers.
+        let (x, y, extra) = if *gradient {
+            (-3.75, -4.25, 4.2)
+        } else {
+            (-3.6, -3.4, 3.4)
+        };
+        let frame_h = h + extra;
         let frame = format!(
-            r#"<draw:frame draw:name="{path}" draw:style-name="{path}" svg:x="-3.6pt" svg:y="{y}" svg:width="{w:.3}pt" svg:height="{frame_h:.3}pt"><draw:object draw:notify-on-update-of-ranges="{range}" xlink:href="./{path}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>"#
+            r#"<draw:frame draw:name="{path}" draw:style-name="{path}" svg:x="{x}pt" svg:y="{y}pt" svg:width="{w:.3}pt" svg:height="{frame_h:.3}pt"><draw:object draw:notify-on-update-of-ranges="{range}" xlink:href="./{path}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>"#
         );
         frames.entry((b.top, b.left)).or_default().push_str(&frame);
     }
@@ -438,7 +443,7 @@ fn strict_linked_bars_recalculate_without_extra_charts() {
         );
         if plot.contains(r#"draw:fill="gradient""#) {
             assert!(plot.contains(r#"draw:opacity="100%""#));
-            assert!(xml.contains(r#"svg:y="-3.85pt""#));
+            assert!(xml.contains(r#"svg:y="-4.25pt""#));
         }
         let charts = b.settings(0).unwrap().charts.len();
         b = crate::ods::read(&bytes, &|_| Ok(())).unwrap();
@@ -477,7 +482,17 @@ fn linked_gradient_tints_only_the_endpoint() {
     for gradient in [true, false] {
         bar.gradient = gradient;
         let mut parts = Vec::new();
-        bar.write(&mut String::new(), &mut parts, &mut Default::default());
+        let mut frames = Default::default();
+        bar.write(&mut String::new(), &mut parts, &mut frames);
+        let frame = &frames[&(2, 6)];
+        let (x, y, height) = if gradient {
+            ("-3.75", "-4.25", "104.200")
+        } else {
+            ("-3.6", "-3.4", "103.400")
+        };
+        assert!(frame.contains(&format!(
+            r#"svg:x="{x}pt" svg:y="{y}pt" svg:width="104.000pt" svg:height="{height}pt""#
+        )));
         let styles = parts.iter().find(|(name, _)| name.ends_with("/styles.xml"));
         assert_eq!(styles.is_some(), gradient);
         if let Some((_, xml)) = styles {
