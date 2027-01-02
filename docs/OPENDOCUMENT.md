@@ -1,5 +1,7 @@
 # OpenDocument validation · RC73
 
+[RC61–RC73 · Changes, tests and per-file results](ODF-RC61-73.md)
+
 [Report in Spanish](RC73.es.md) · [Both save cycles](rc73-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
 
 Strict ODF 1.3 checks passed for all 118 files in both cycles. Exact visual matches remain at 196/199 pages. The Sheets bar page has 4.67% less absolute RGB error at 640 px. Both formulas remained editable in Impress 24.2 and 26.8 alpha. The new geometry check detected narrower frames on import in 24.2.

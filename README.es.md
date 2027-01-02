@@ -6,7 +6,7 @@
 [Instalador para Linux](https://gethelion.app/downloads/#installer) · Elige las aplicaciones y activa las actualizaciones diarias si lo deseas.
 
 
-**[Descargar · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novedades](docs/WHATS_NEW.es.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Descargar · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [Novedades](docs/WHATS_NEW.es.md) · [OpenDocument · RC16 → RC73](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 **RC60** · Busca actualizaciones desde cada aplicación y programa las descargas diarias con el [instalador 0.2](installer/README.md).
 

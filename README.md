@@ -6,7 +6,7 @@
 [Install selected apps and manage daily updates](installer/README.md) · [Linux installer](https://gethelion.app/en/downloads/#installer)
 
 
-**[Download · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC58](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
+**[Download · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Cargo workspace](docs/WORKSPACE.md) · [What’s new](docs/WHATS_NEW.md) · [OpenDocument · RC16 → RC73](docs/OPENDOCUMENT.md) · [CLI](docs/CLI.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Linux x86_64 · ARM64 (QEMU) · OpenDocument (ODT, ODS, ODP)
 
 **RC60** · Check for updates from each app and manage daily updates with [Installer 0.3](installer/README.md). [Download CLI 1.0 RC2](https://gethelion.app/en/downloads/#cli) for Linux x86_64 and ARM64.
 
