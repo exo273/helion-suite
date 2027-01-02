@@ -22,6 +22,19 @@ def require(ok, message):
         raise RuntimeError(message)
 
 
+def source_geometry(path):
+    """Read the first formula frame in the two strict Helion fixtures."""
+    draw = "{urn:oasis:names:tc:opendocument:xmlns:drawing:1.0}"
+    svg = "{urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0}"
+    with ZipFile(path) as package:
+        root = ElementTree.fromstring(package.read("content.xml"))
+    frame = root.find(f".//{draw}frame[{draw}object]")
+    require(frame is not None, f"Missing object frame in {path.name}")
+    values = [frame.get(svg + key, "") for key in ("x", "y", "width", "height")]
+    require(all(v.endswith("pt") for v in values), "Expected Helion frame in points")
+    return tuple(round(float(v[:-2]) * 2540 / 72) for v in values)
+
+
 def bar_part(package, path):
     parts = [name for name in package.namelist()
              if name.startswith("HelionBars") and name.endswith("/content.xml")]
@@ -115,6 +128,12 @@ def exercise(pipe, source, output):
                 return frame
         raise RuntimeError(f"Missing editable text frame containing {text!r}")
 
+    def frame_geometry(doc):
+        shape = doc.DrawPages[0][0]
+        pos, size = shape.Position, shape.Size
+        require(size.Width > 0 and size.Height > 0, "Empty formula frame")
+        return pos.X, pos.Y, size.Width, size.Height
+
     def expression(doc):
         model = doc.DrawPages[0][0].Model
         require(model is not None, "Missing editable Impress object")
@@ -129,6 +148,10 @@ def exercise(pipe, source, output):
             original = load(path)
             try:
                 before = expression(original)
+                initial = frame_geometry(original)
+                source_box = source_geometry(path)
+                if initial != source_box:
+                    print(f"WARN {name} import (1/100 mm) {source_box} -> {initial}", flush=True)
                 expected = "a=a" if name == "math.odp" else "test"
                 require(expected in before, f"Unexpected expression in {name}: {before}")
                 path = source / ("unchanged-" + name)
@@ -140,6 +163,10 @@ def exercise(pipe, source, output):
         try:
             if name.endswith(".odp"):
                 require(expression(doc) == before, f"Formula changed on save in {name}")
+                reopened = frame_geometry(doc)
+                # Report layout drift separately from formula editability.
+                if initial != reopened:
+                    print(f"WARN {name} frame (1/100 mm) {initial} -> {reopened}", flush=True)
                 doc.DrawPages[0][0].Model.Formula = "b = 27"
             elif name.endswith(".odt"):
                 frame = find_frame(doc, "Character prop")
