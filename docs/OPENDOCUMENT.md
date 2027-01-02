@@ -1,4 +1,10 @@
-# OpenDocument validation · RC68
+# OpenDocument validation · RC69
+
+[Report in Spanish](RC69.es.md) · [Both save cycles](rc69-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
+
+Strict exports passed XML and manifest validation for 118/118 files in both cycles. Exact pages rose to 196/199. The data bar page and two formula pages still differ. Edits in Writer, Impress and Calc survived reopening and a further strict Helion save in all eight cases across LibreOffice 24.2.7.2 and 26.8 alpha.
+
+## RC68 archive
 
 [Report in Spanish](RC68.es.md) · [Both save cycles](rc68-audit.csv) · [Visual comparison and UNO tests](../tools/odf-audit/README.md)
 

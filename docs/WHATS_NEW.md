@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC69 · OpenDocument text and data bars
+
+Docs matches 59/59 reference pages in strict mode. Sheets aligns gradient bars more closely with Calc rows. Three pages still differ across the suite. [Results](OPENDOCUMENT.md)
+
 ## RC68 · Text borders in Writer
 
 Strict ODT exports keep the frame transparent behind shadowed text with open borders. One pixel still differs in the sample. [Comparison and editing tests](OPENDOCUMENT.md)

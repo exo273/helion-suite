@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.69 · Writer borders and Calc data bars
+
+- Docs now matches all 59 reference pages. A new Writer check covers editing the final character of framed text.
+- Sheets improves linked gradient bars. Absolute RGB error on the affected page fell by 11.5%.
+- Both strict saves passed 118/118 XML and manifest checks, with 196/199 exact pages. All four Impress equation edits survived reopening. [Results](docs/OPENDOCUMENT.md)
+
 ## 1.0.0-rc.68 · Transparent text borders in strict ODT
 
 - Docs preserves editable text and paints open borders with shadows inside transparent frames. The Writer sample dropped from 23 differing pixels to one.

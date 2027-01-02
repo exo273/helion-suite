@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC69 · Texto y barras de datos en OpenDocument
+
+Docs iguala las 59 páginas de referencia en modo estricto. Sheets mejora la alineación y el color de las barras. Quedan tres páginas con diferencias en la suite. [Resultados](RC69.es.md)
+
 ## RC68 · Bordes de texto en Writer
 
 Al guardar en ODT estricto, el marco detrás del texto con sombra y bordes abiertos queda transparente. En la muestra solo difiere un píxel. [Comparación y pruebas de edición](RC68.es.md)
