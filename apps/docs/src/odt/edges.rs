@@ -314,7 +314,16 @@ impl Edges {
                     .or_else(|| m.get(&format!("loext:{key}")))
                     && value != "none"
                 {
-                    width += length(value.split_whitespace().next()?)?.max(0.);
+                    let mut fields = value.split_whitespace();
+                    let thickness = length(fields.next()?)?.max(0.);
+                    // Approximate the inset/outset relief edge as one CSS pixel.
+                    // Exclude the bevel from the inline advance, not the stroke.
+                    width += if key == "border" && matches!(fields.next(), Some("inset" | "outset"))
+                    {
+                        (thickness - 0.75).max(0.)
+                    } else {
+                        thickness
+                    };
                 }
             }
         }

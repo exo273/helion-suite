@@ -191,7 +191,10 @@ fn box_width(span: Node, props: Node, edges: &Edges) -> Option<f64> {
         ..Default::default()
     };
     let width = crate::layout::run_width(&text, &font) + edges.frame_width()?;
-    (1.0..=180.).contains(&width).then_some(width)
+    // Writer lays out inline frames in twentieths of a point.
+    (1.0..=180.)
+        .contains(&width)
+        .then_some((width * 20.).round() / 20.)
 }
 
 // Only unwrap the exact single-run structure we emit. Preserve edits made
