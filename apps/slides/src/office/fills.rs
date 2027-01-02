@@ -205,9 +205,22 @@ pub(super) fn flatten_gradients(d: &Deck, o: &mut Obj, budget: &mut usize) -> Re
 }
 // Impress ignores style:background-image in a table. Share the existing PNG
 // with a grouped drawing below the table to keep text and borders editable.
-pub(super) fn backdrops(o: &Obj, id: &str, styles: &mut String) -> String {
-    let mut out = String::new();
-    let boxes = sheet::boxes(o, &o.rows());
+pub(super) fn backdrops(o: &Obj, id: &str, styles: &mut String) -> (String, String) {
+    let mut behind = String::new();
+    let mut front = String::new();
+    let rows = o.rows();
+    let boxes = sheet::boxes(o, &rows);
+    let n = rows.iter().map(Vec::len).max().unwrap_or(1);
+    let grid = o
+        .sheet
+        .odp_grid_width
+        .filter(|w| (*w - o.w).abs() <= n as f64 * 0.02)
+        .unwrap_or(o.w);
+    let columns = sheet::lengths(&o.sheet.widths, n, grid);
+    let heights = sheet::lengths(&o.sheet.heights, rows.len(), o.h);
+    // Impress rounds each track separately to hundredths of a millimetre.
+    let mm = |v: f64| (v * 2540. / 96. + 1e-8).round() * 72. / 2540.;
+    let span = |v: &[f64]| v.iter().copied().map(mm).sum::<f64>();
     for m in &o.sheet.metrics {
         let Some(fill) = &m.fill else {
             continue;
@@ -215,7 +228,24 @@ pub(super) fn backdrops(o: &Obj, id: &str, styles: &mut String) -> String {
         let Some(cell) = boxes.iter().find(|c| c.r == m.row && c.k == m.col) else {
             continue;
         };
-        let [x, y, width, height] = cell.xywh;
+        // Empty borderless tiles can paint in row order above adjacent
+        // solid backgrounds. Never obscure editable text or grid lines.
+        let out = if matches!(fill, CellFill::Tile { .. })
+            && cell.w == 1
+            && cell.h == 1
+            && rows
+                .get(m.row)
+                .and_then(|r| r.get(m.col))
+                .is_some_and(String::is_empty)
+            && cell
+                .edges
+                .as_ref()
+                .is_some_and(|e| e.iter().all(String::is_empty))
+        {
+            &mut front
+        } else {
+            &mut behind
+        };
         let key = format!("Fill{id}x{}_{}", m.row, m.col);
         // A normal drawing style can carry the original gradient or tile
         // without the non-standard graphic-properties element on the cell.
@@ -225,15 +255,15 @@ pub(super) fn backdrops(o: &Obj, id: &str, styles: &mut String) -> String {
         *styles += &format!(
             r#"<style:style style:name="Paint{key}" style:family="graphic"><style:graphic-properties {attrs} draw:stroke="none"/></style:style>"#
         );
-        out += &format!(
+        *out += &format!(
             r#"<draw:rect draw:name="Helion.cell.{key}" draw:style-name="Paint{key}" svg:x="{}pt" svg:y="{}pt" svg:width="{}pt" svg:height="{}pt"/>"#,
-            (o.x + x) * 0.75,
-            (o.y + y) * 0.75,
-            width * 0.75,
-            height * 0.75
+            mm(o.x) + span(&columns[..cell.k]),
+            mm(o.y) + span(&heights[..cell.r]),
+            span(&columns[cell.k..cell.k + cell.w]),
+            span(&heights[cell.r..cell.r + cell.h])
         );
     }
-    out
+    (behind, front)
 }
 pub(super) fn definitions(
     o: &Obj,
@@ -358,6 +388,13 @@ fn painted_cells_survive_odp() {
             widths: [None; 4],
         });
     }
+    obj.sheet.edges.push((0, 1, Default::default()));
+    let (back, front) = backdrops(&obj, "test", &mut String::new());
+    assert!(front.is_empty() && back.contains("Filltestx0_1"));
+    let mut empty = obj.clone();
+    empty.text = obj.text.replace('B', "");
+    let (back, front) = backdrops(&empty, "test", &mut String::new());
+    assert!(front.contains("Filltestx0_1") && !back.contains("Filltestx0_1"));
     obj.sheet.odp_grid_width = Some(250.03);
     d.slides[0].objects = vec![obj];
     assert!(properties(&CellFill::Clear, "clear").is_empty());

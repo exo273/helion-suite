@@ -1301,19 +1301,20 @@ fn odp(d: &Deck, z: &mut Archive, mode: FormulaMode) -> Res<()> {
                     odtext(&o.text)
                 );
             } else if o.kind == "table" {
-                let paint = if portable {
+                let (paint, front) = if portable {
                     fills::backdrops(o, &id, &mut styles)
                 } else {
-                    String::new()
+                    Default::default()
                 };
-                if !paint.is_empty() {
+                if !paint.is_empty() || !front.is_empty() {
                     slides += &format!(r#"<draw:g draw:name="Helion.table.{id}">{paint}"#);
                 }
                 slides += &format!(
                     "<draw:frame {pos}>{}</draw:frame>",
                     od::table(d, o, &id, &mut styles, portable)
                 );
-                if !paint.is_empty() {
+                if !paint.is_empty() || !front.is_empty() {
+                    slides += &front;
                     slides += "</draw:g>"
                 }
             } else if let Some(data) = sheet::chart(o) {
@@ -2163,7 +2164,12 @@ pub(crate) fn print_odp(d: &Deck) -> Res<Vec<u8>> {
 pub fn encode(d: &Deck, od: bool) -> Res<Vec<u8>> {
     let mut z = ZipWriter::new(Cursor::new(vec![]));
     if od {
-        odp(d, &mut z, FormulaMode::Editable)?
+        let mode = if helion_core::styles::strict_odf() {
+            FormulaMode::Inline
+        } else {
+            FormulaMode::Editable
+        };
+        odp(d, &mut z, mode)?
     } else {
         ppt(d, &mut z)?
     }
