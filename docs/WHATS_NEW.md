@@ -2,6 +2,14 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC73 · Text selection and formula editing
+
+### Contributions by Elias Khanzada ([@enzuru](https://github.com/enzuru))
+
+* [#9 · Docs](https://github.com/exo273/helion-suite/pull/9) Selection highlighting follows centered and right-aligned text.
+* [#8 · Sheets](https://github.com/exo273/helion-suite/pull/8) Clicking a cell while editing a formula respects the insertion context and avoids unwanted references.
+* [#7 · Sheets](https://github.com/exo273/helion-suite/pull/7) Formula errors follow the selected language.
+
 ## Desktop changes since RC60
 
 Docs, Sheets and Slides show a compact tab even with one document open. Switch files without losing your place in each editor. Compact toolbars also have smaller accent icons.

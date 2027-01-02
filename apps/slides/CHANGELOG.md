@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.73
+
+Compact tabs and editable MathML in strict ODP export. Impress 24.2 can narrow the formula frame on import.
+
 ## 1.0.0-rc.60 · Language improvements
 
 Media, library and MCP messages now use the selected language in more places.

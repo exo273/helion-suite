@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.73
+
+Release alignment with the suite and shared Core. No Notes-specific editor changes since RC60.
+
 ## 1.0.0-rc.60 · Language improvements
 
 Library, study, export and agent messages now use the selected language in more places.

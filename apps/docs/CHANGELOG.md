@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.73
+
+Compact tabs and strict ODT export with improved character borders.
+
+### Contributions by Elias Khanzada ([@enzuru](https://github.com/enzuru))
+* [#9 · Docs](https://github.com/exo273/helion-suite/pull/9) Selection highlighting follows centered and right-aligned text.
+
 ## 1.0.0-rc.60 · Language improvements
 
 Review, references, templates and DOCX verification now use the selected language in more places.

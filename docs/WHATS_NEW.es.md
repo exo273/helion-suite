@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC73 · Selección de texto y edición de fórmulas
+
+Gracias a Elias Khanzada ([@enzuru](https://github.com/enzuru)) por tres contribuciones. En Docs, la selección sigue el texto centrado y alineado a la derecha ([#9](https://github.com/exo273/helion-suite/pull/9)). En Sheets, un clic durante la edición de fórmulas evita referencias involuntarias ([#8](https://github.com/exo273/helion-suite/pull/8)) y los errores se muestran en el idioma elegido ([#7](https://github.com/exo273/helion-suite/pull/7)).
+
 ## Cambios de escritorio desde la RC60
 
 Docs, Sheets y Slides muestran pestañas compactas desde el primer documento. Puedes cambiar de archivo sin perder el estado de cada editor. La barra compacta incorpora iconos pequeños con el color de cada aplicación.

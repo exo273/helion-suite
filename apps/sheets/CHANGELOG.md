@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.73
+
+Compact tabs, chart dragging and linked gradient bars in strict ODS export.
+
+### Contributions by Elias Khanzada ([@enzuru](https://github.com/enzuru))
+* [#8 · Sheets](https://github.com/exo273/helion-suite/pull/8) Clicking a cell while editing a formula respects the insertion context and avoids unwanted references.
+* [#7 · Sheets](https://github.com/exo273/helion-suite/pull/7) Formula errors follow the selected language.
+
 ## 1.0.0-rc.61 · OpenDocument in Sheets
 
 All 65 spreadsheet pages in the validation set matched after the ordinary save. Sheets samples intermediate colors and preserves native Calc data bars on imported sheets. Choose hybrid export for extension-free XML. It represents bar intensity through cell shading.
