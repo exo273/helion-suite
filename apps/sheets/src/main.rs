@@ -1374,6 +1374,11 @@ fn editor_smoke() {
     let panel =
         find_widget::<Row>(t.win.upcast_ref(), |w| w.has_css_class("sheet-timeline")).unwrap();
     let graph = find_widget::<DrawingArea>(panel.upcast_ref(), |_| true).unwrap();
+    // GTK may defer layout until the next frame on a busy display.
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
+    while graph.width() == 0 && std::time::Instant::now() < deadline {
+        settle();
+    }
     assert!(graph.width() > 0);
     if let Some(path) = std::env::var_os("SHEETS_FLOAT_SHOT") {
         let shot = gtk::WidgetPaintable::new(Some(&t.win));
