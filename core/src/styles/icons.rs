@@ -196,6 +196,10 @@ pub(super) fn symbol(key: &str) -> Option<&'static str> {
 }
 
 pub(super) fn widget(symbol: &str, owner: &gtk::Button) -> gtk::Widget {
+    sized(symbol, owner, 24)
+}
+
+pub(super) fn sized(symbol: &str, owner: &gtk::Button, size: i32) -> gtk::Widget {
     if let Some(text) = symbol.strip_prefix('=') {
         let l = gtk::Label::new(Some(text));
         l.add_css_class(if text.chars().count() > 2 {
@@ -212,12 +216,14 @@ pub(super) fn widget(symbol: &str, owner: &gtk::Button) -> gtk::Widget {
         return gtk::Image::from_icon_name(&name).upcast();
     }
     let area = gtk::DrawingArea::builder()
-        .content_width(24)
-        .content_height(24)
+        .content_width(size)
+        .content_height(size)
         .build();
     let symbol = symbol.to_owned();
     area.set_draw_func(move |area, c, w, h| {
-        c.translate(f64::from(w - 24) / 2., f64::from(h - 24) / 2.);
+        c.translate(f64::from(w - size) / 2., f64::from(h - size) / 2.);
+        let scale = f64::from(size) / 24.;
+        c.scale(scale, scale);
         let color = area.color();
         let ink = |a: f64| {
             c.set_source_rgba(

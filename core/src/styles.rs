@@ -14,12 +14,26 @@ struct Command {
     original: Option<String>,
     label: Option<String>,
     inspector: bool,
+    compact_icon: bool,
 }
 thread_local! {
  static ACTIVE:Cell<Option<bool>>=const{Cell::new(None)};
  static PROVIDER:gtk::CssProvider=gtk::CssProvider::new();
  static COMMANDS:RefCell<Vec<Command>>=const{RefCell::new(Vec::new())};
 }
+const COMPACT: &str = r#"
+.tabs {padding: 3px 9px 1px;}
+.tabs button {padding:3px 9px;min-height:24px;border-radius:7px;box-shadow:none;font-weight:500;}
+.tabs button:hover {background:alpha(@window_fg_color,.055);}
+.tabs button:checked {color:mix(@accent_color,@window_fg_color,.33);background:alpha(@accent_color,.12);font-weight:600;}
+.ribbon {padding:3px 9px 4px;border-bottom:1px solid alpha(@window_fg_color,.10);}
+.ribbon button {padding:3px 6px;min-height:24px;border-radius:6px;font-weight:500;box-shadow:none;}
+.ribbon button:hover {background:alpha(@accent_color,.10);}
+.ribbon button.chosen {background:alpha(@accent_color,.16);}
+.ribbon button.helion-field {background:alpha(@window_fg_color,.045);border:1px solid alpha(@window_fg_color,.10);padding:2px 7px;}
+.ribbon separator {margin:5px 4px;background:alpha(@window_fg_color,.15);}
+.ribbon .compact-symbol {color:mix(@accent_color,@window_fg_color,.22);-gtk-icon-size:16px;}
+"#;
 const RIBBON: &str = r#"
 .tabs {padding: 3px 10px 0;}
 .tabs button {border-radius: 8px 8px 0 0; padding: 4px 10px; box-shadow:none;font-weight:500;}
@@ -63,7 +77,17 @@ impl Command {
             if let Some(name) = &self.original {
                 b.set_icon_name(name)
             } else if let Some(label) = &self.label {
-                b.set_label(label)
+                if self.compact_icon {
+                    let row = Row::new(Horizontal, 5);
+                    row.set_valign(gtk::Align::Center);
+                    let icon = icons::sized(self.symbol, b, 16);
+                    icon.add_css_class("compact-symbol");
+                    row.append(&icon);
+                    row.append(&gtk::Label::new(Some(label)));
+                    b.set_child(Some(&row));
+                } else {
+                    b.set_label(label)
+                }
             }
         }
     }
@@ -75,14 +99,12 @@ fn activate(enabled: bool) {
     PROVIDER.with(|p| {
         if let Some(display) = gtk::gdk::Display::default() {
             gtk::style_context_remove_provider_for_display(&display, p);
-            if enabled {
-                p.load_from_string(RIBBON);
-                gtk::style_context_add_provider_for_display(
-                    &display,
-                    p,
-                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION + 1,
-                );
-            }
+            p.load_from_string(if enabled { RIBBON } else { COMPACT });
+            gtk::style_context_add_provider_for_display(
+                &display,
+                p,
+                gtk::STYLE_PROVIDER_PRIORITY_APPLICATION + 1,
+            );
         }
     });
     COMMANDS.with_borrow_mut(|all| {
@@ -149,6 +171,31 @@ pub fn named(b: &gtk::Button, key: &str, caption: &str) {
     }
     b.update_property(&[gtk::accessible::Property::Label(caption)]);
     let cmd = Command {
+        compact_icon: matches!(
+            key,
+            "Tabla"
+                | "Imagen"
+                | "Gráfico"
+                | "Forma"
+                | "Tabla dinámica"
+                | "Nueva hoja"
+                | "Estilos"
+                | "Comentario"
+                | "Combinar"
+                | "Condicional"
+                | "Recalcular"
+                | "Ordenar"
+                | "Filtro"
+                | "Buscar"
+                | "Reemplazar"
+                | "Imprimir"
+                | "Guardar como"
+                | "Márgenes"
+                | "Columnas"
+                | "Estilos de tabla"
+                | "Plantillas"
+                | "Texto"
+        ),
         inspector: matches!(key, "Insertar" | "Formato" | "Estilo" | "Info"),
         button: b.downgrade(),
         caption: caption.to_owned(),
@@ -156,8 +203,8 @@ pub fn named(b: &gtk::Button, key: &str, caption: &str) {
         original,
         label,
     };
-    if ACTIVE.get() == Some(true) {
-        cmd.render(b, true)
+    if ACTIVE.get() == Some(true) || cmd.compact_icon {
+        cmd.render(b, ACTIVE.get() == Some(true))
     }
     COMMANDS.with_borrow_mut(|all| {
         if all.len() >= 128 {
