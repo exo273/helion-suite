@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC64 · Ecuaciones editables en Impress
+
+Al guardar en ODP estricto, Impress recibe primero la ecuación. Las dos fórmulas probadas se conservaron al guardar en Impress, con pequeñas diferencias de espaciado. También mejoraron los bordes en relieve de Docs y las barras de datos de Sheets. [Auditoría](RC64.es.md)
+
 ## RC63 · Más fidelidad en OpenDocument estricto
 
 Los dos guardados estrictos reprodujeron 197 de 199 páginas, incluidas todas las de Slides. Para editar ecuaciones en Impress conviene mantener el perfil predeterminado. Consulta el [informe](RC63.es.md).

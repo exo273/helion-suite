@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.64 · Editable equations in strict OpenDocument saves
+
+- Slides puts inline MathML before the fallback image. Both test equations survived an Impress save.
+- Docs adjusts relief border spacing. Sheets links eligible data bars to recalculated values.
+- Both strict cycles passed XML checks for 118/118 files. Exact page matches fell from 197 to 195 of 199 as Impress typeset two equations. [Audit](docs/RC64.es.md)
+
 ## 1.0.0-rc.63 · OpenDocument strict saves
 
 - Slides preserves current equation previews alongside inline MathML. Keep the default profile for editing in Impress.

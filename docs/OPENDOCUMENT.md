@@ -1,4 +1,10 @@
-# OpenDocument validation · RC63
+# OpenDocument validation · RC64
+
+[Report in Spanish](RC64.es.md) · [Both save cycles](rc64-audit.csv)
+
+Strict saves passed ODF 1.3 XML checks for 118/118 files in both cycles. Text matched throughout. Docs and Sheets reduced pixel differences in the two outstanding pages. Impress retained both equations as MathML on resave, but its typesetting changed two more pages. Exact matches now total 195/199. The intermediate files written by Impress failed strict checks. Both passed after another strict save in Helion.
+
+## RC63 archive
 
 [Report in Spanish](RC63.es.md) · [Both save cycles](rc63-audit.csv)
 

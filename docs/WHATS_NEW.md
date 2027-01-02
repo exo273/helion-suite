@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC64 · Keep formulas editable in Impress
+
+Strict ODP saves now give Impress the equation before the preview. Both tested formulas survived a save in Impress, with minor spacing differences. Strict ODT and ODS saves also improve relief borders and data bars. [Validation](OPENDOCUMENT.md)
+
 ## RC63 · More accurate strict OpenDocument saves
 
 Both strict saves matched 197 of 199 pages, including every Slides page. Keep the default profile for editing equations in Impress. See the [validation results](OPENDOCUMENT.md).
