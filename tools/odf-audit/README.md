@@ -22,7 +22,7 @@ The client loads the target program's UNO type registries. Using an older regist
 
 In Impress the check opens `math.odp` and `fdo77027.odp`, saves unchanged copies and reopens them to verify the original formula models. It then edits those same models to `b = 27` and verifies the saved expressions after a second reopen.
 
-In Calc the check edits Orders.D2 in `conditional.ods`, recalculates and verifies that Orders.F2 changes from 96 to 480 and remains a formula after reopening. It checks the saved chart's source range and all eight cached values independently. All edits use the application model. Reimport the resulting files in Helion and validate the new strict saves separately. The edited files written by LibreOffice may use vendor extensions.
+In Calc the check edits Orders.D2 in `conditional.ods`, recalculates and verifies that Orders.F2 changes from 96 to 480 and remains a formula after reopening. It checks the saved chart's source range and all eight cached values independently. It also checks that Calc preserves the series color and both gradient stops. All edits use the application model. Reimport the resulting files in Helion and validate the new strict saves separately. The edited files written by LibreOffice may use vendor extensions.
 
 ## Locate visual differences
 
@@ -31,6 +31,7 @@ Use PDFs rendered with the same fonts, office version, locale and clock. Install
 ```sh
 cargo test --locked --all-targets
 cargo run --locked --example compare_pages -- original.pdf strict.pdf
+cargo run --locked --example compare_pages -- --scale-to 1920 original.pdf strict.pdf
 ```
 
-The example counts pages using text extraction and renders each pair at 640 pixels on the long side. It reports the number of differing pixels, the sum of absolute RGB channel differences and the affected rectangle in zero-based pixels with exclusive right and bottom edges. Any pixel difference, page count or size mismatch, or tool failure yields a nonzero status. Check text content and XML separately.
+The example counts pages using text extraction and renders each pair at 640 pixels on the long side by default. Use `--scale-to` for additional checks at up to 4096 pixels. Keep the default for comparisons with the published corpus. It reports the number of differing pixels, the sum of absolute RGB channel differences and the affected rectangle in zero-based pixels with exclusive right and bottom edges. The `one_level` count includes changed pixels whose largest channel difference is one unit. The `peak` value is the largest single-channel difference on the page. Both are diagnostic only. Any pixel difference, page count or size mismatch, or tool failure yields a nonzero status. Check text content and XML separately.

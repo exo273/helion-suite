@@ -22,15 +22,45 @@ def require(ok, message):
         raise RuntimeError(message)
 
 
+def bar_part(package, path):
+    parts = [name for name in package.namelist()
+             if name.startswith("HelionBars") and name.endswith("/content.xml")]
+    require(len(parts) == 1, f"Expected a single linked bar chart in {path.name}")
+    return parts[0]
+
+
+def gradient_colors(path):
+    """Return the source ink and rendered stops of the linked bar series."""
+    ns = {key: f"urn:oasis:names:tc:opendocument:xmlns:{key}:1.0"
+          for key in ("style", "chart")}
+    ns["draw"] = "urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+    draw = "{" + ns["draw"] + "}"
+    with ZipFile(path) as package:
+        part = bar_part(package, path)
+        chart = ElementTree.fromstring(package.read(part))
+        styles = ElementTree.fromstring(package.read(part.rsplit("/", 1)[0] + "/styles.xml"))
+    series = chart.find(".//chart:series", ns)
+    require(series is not None, "Missing linked bar series")
+    key = series.get("{" + ns["chart"] + "}style-name")
+    props = next((node.find("style:graphic-properties", ns)
+                  for node in chart.findall(".//style:style", ns)
+                  if node.get("{" + ns["style"] + "}name") == key), None)
+    require(props is not None and props.get(draw + "fill") == "gradient",
+            "Missing gradient on linked bar series")
+    name = props.get(draw + "fill-gradient-name")
+    gradient = next((g for g in styles.findall(".//draw:gradient", ns)
+                     if g.get(draw + "name") == name), None)
+    require(gradient is not None, f"Missing gradient definition {name}")
+    return tuple(node.attrib[draw + key].lower() for node, key in (
+        (props, "fill-color"), (gradient, "start-color"), (gradient, "end-color")))
+
+
 def check_bar_series(path):
     # Recalculating the cell alone does not prove its linked chart refreshed.
     ns = {key: f"urn:oasis:names:tc:opendocument:xmlns:{key}:1.0"
           for key in ("chart", "office", "table")}
     with ZipFile(path) as package:
-        parts = [name for name in package.namelist()
-                 if name.startswith("HelionBars") and name.endswith("/content.xml")]
-        require(len(parts) == 1, f"Expected a single linked data bar chart in {path.name}")
-        chart = ElementTree.fromstring(package.read(parts[0]))
+        chart = ElementTree.fromstring(package.read(bar_part(package, path)))
     series = chart.findall(".//chart:series", ns)
     require(len(series) == 1, "Expected a single data series")
     address = series[0].get("{" + ns["chart"] + "}values-cell-range-address", "")
@@ -130,6 +160,8 @@ def exercise(pipe, source, output):
 
         if name.endswith(".ods"):
             check_bar_series(out)
+            require(gradient_colors(path) == gradient_colors(out),
+                    "Calc changed the rule color or the rendered gradient")
         saved = load(out)
         try:
             if name.endswith(".odp"):
