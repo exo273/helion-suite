@@ -134,16 +134,35 @@ pub fn start(
         }
         match result {
             Ok(m) => {
+                // Sheets writes XLSX and ODS, so Save writes those files in place.
+                // Other formats and recovered drafts keep the save-a-copy flow.
+                let in_place =
+                    draft.is_none() && save_format::extension(&path, &["xlsx", "ods"]).is_some();
                 let source = match &draft {
                     Some(d) => d.source(),
                     None => {
                         helion_core::home::remember("Helion Sheets", &path);
                         save_format::extension(&path, &["ots"])
                             .is_none()
-                            .then_some(path)
+                            .then_some(path.clone())
                     }
                 };
-                let u = build(&app, m, source);
+                let u = build(&app, m, source.filter(|_| !in_place));
+                if in_place {
+                    // Save refuses to write if another program changed the file.
+                    let etag = gio::File::for_path(&path)
+                        .query_info(
+                            gio::FILE_ATTRIBUTE_ETAG_VALUE,
+                            gio::FileQueryInfoFlags::NONE,
+                            gio::Cancellable::NONE,
+                        )
+                        .ok()
+                        .and_then(|i| i.etag())
+                        .map(|v| v.to_string());
+                    u.stamp.replace(etag);
+                    u.path.replace(Some(path));
+                    u.caption();
+                }
                 if let Some(d) = draft {
                     u.recovery.adopt(d);
                     u.dirty.set(true);
@@ -157,6 +176,8 @@ pub fn start(
                         "VBA · Alt+F8 para leer macros · Copias y recuperación sin código"
                     } else if !book.compatibility.is_empty() {
                         "Revisa Archivo → Compatibilidad antes de guardar"
+                    } else if in_place {
+                        "Listo"
                     } else {
                         "Guarda una copia"
                     };
@@ -355,7 +376,8 @@ impl Ui {
         let ods = !csv && save_format::extension(&path, &["ods"]).is_some();
         let macros = self.book.borrow().macros.is_some();
         let risks = macros || !self.book.borrow().compatibility.is_empty();
-        if ods || risks && (ask || csv || self.path.borrow().is_none()) {
+        // Warn once per file: on Save As, on export, and on the first save to a path.
+        if (ods || risks) && (ask || csv || !self.confirmed.get()) {
             let mut detail = if risks {
                 self.compatibility_summary()
             } else {
@@ -370,8 +392,10 @@ impl Ui {
             let confirm = gtk::AlertDialog::builder()
                 .message(if macros {
                     tr("Guardar una copia sin macros")
-                } else {
+                } else if ask || csv || self.path.borrow().as_ref() != Some(&path) {
                     tr("Guardar como")
+                } else {
+                    tr("Guardar")
                 })
                 .detail(detail)
                 .buttons([
@@ -419,6 +443,7 @@ impl Ui {
             helion_core::home::remember("Helion Sheets", &path);
             self.path.replace(Some(path));
             self.stamp.replace(tag.map(|v| v.to_string()));
+            self.confirmed.set(true);
             self.dirty.set(false);
             self.recovery.clear();
             self.caption();
@@ -553,4 +578,61 @@ fn office_interop() {
             std::io::Write::write_all(&mut f, &bytes).unwrap();
         }
     }
+}
+
+#[test]
+#[ignore = "Necesita una pantalla GTK aislada"]
+fn save_writes_opened_xlsx_in_place() {
+    adw::init().unwrap();
+    let app = adw::Application::builder()
+        .application_id("io.github.exo273.SheetsSaveTest")
+        .flags(gio::ApplicationFlags::NON_UNIQUE)
+        .build();
+    app.register(gio::Cancellable::NONE).unwrap();
+    let dir = std::env::temp_dir().join(format!("helion-save-{}", std::process::id()));
+    fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("Libro.xlsx");
+    let mut m = empty();
+    m.set_user_input(0, 1, 1, "antes").unwrap();
+    fs::write(&path, encode(&m).unwrap()).unwrap();
+    let settle = || {
+        for _ in 0..24 {
+            let ctx = glib::MainContext::default();
+            while ctx.pending() {
+                ctx.iteration(false);
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    };
+    let before = OPEN.with_borrow(|o| o.len());
+    open(&app, path.clone());
+    for _ in 0..20 {
+        settle();
+        if OPEN.with_borrow(|o| o.len()) > before {
+            break;
+        }
+    }
+    let u = OPEN.with_borrow(|o| o.last().unwrap().clone());
+    assert_eq!(u.path.borrow().as_ref(), Some(&path));
+    u.book
+        .borrow_mut()
+        .set_user_input(0, 1, 1, "después")
+        .unwrap();
+    u.dirty.set(true);
+    let ctx = glib::MainContext::default();
+    // Save without a file dialog, into the opened file.
+    assert_eq!(ctx.block_on(u.save_inner(false, false)), Ok(true));
+    let saved = decode(&fs::read(&path).unwrap()).unwrap();
+    assert_eq!(value(&saved, 0, 1, 1), "después");
+    assert!(!u.dirty.get());
+    // Another program changes the file. Save must not overwrite it.
+    std::thread::sleep(Duration::from_millis(1100));
+    fs::write(&path, encode(&m).unwrap()).unwrap();
+    u.book.borrow_mut().set_user_input(0, 1, 1, "otra").unwrap();
+    assert!(ctx.block_on(u.save_inner(false, false)).is_err());
+    let kept = decode(&fs::read(&path).unwrap()).unwrap();
+    assert_eq!(value(&kept, 0, 1, 1), "antes");
+    u.allow_close.set(true);
+    u.win.close();
+    fs::remove_dir_all(&dir).unwrap();
 }

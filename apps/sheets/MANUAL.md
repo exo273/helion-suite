@@ -11,7 +11,7 @@ Hoja de cálculo de escritorio para Linux, escrita en Rust con GTK4 y libadwaita
 
 ## Abrir y guardar libros
 
-En **Guardar como** elige **XLSX** u **ODS**. Usa ODS para intercambiar hojas, datos, fórmulas compatibles y estilos básicos con Calc. Revisa los resultados después de convertir el libro. Conserva una copia XLSX si usas gráficos, filtros o tablas dinámicas. El primer guardado de un libro importado requiere una copia.
+En **Guardar como** elige **XLSX** u **ODS**. Usa ODS para intercambiar hojas, datos, fórmulas compatibles y estilos básicos con Calc. Revisa los resultados después de convertir el libro. Conserva una copia XLSX si usas gráficos, filtros o tablas dinámicas. **Guardar** (Ctrl+S) escribe en el mismo archivo XLSX u ODS que abriste. Si el libro tiene elementos que pueden perderse, Sheets te avisa antes del primer guardado. Los archivos XLSM, CSV, TSV y OTS se guardan siempre como copia.
 
 ## Helion Sheets 1.0 RC23.3
 
@@ -62,7 +62,7 @@ Consulta el [informe de compatibilidad](COMPATIBILITY.md) para ver las funciones
 - **Vínculos de Excel.** Si el XLSX incluye datos externos en caché, Sheets puede crear hojas locales llamadas «Vínculo 1», «Vínculo 2» y similares. Las fórmulas compatibles se recalculan con esas copias. Pueden estar incompletas o desactualizadas. Sheets no abre el archivo externo. Al guardar, las copias quedan en el nuevo libro y los rangos de columnas completas se limitan a la última fila guardada. Revísalas antes de compartirlo.
 - **Estilos.** Las celdas con relleno usan texto automático con contraste y la cuadrícula muestra los bordes de Excel.
 
-Esta candidata conserva el guardado sobre copias. Para comprobar un libro importante, abre **Archivo → Compatibilidad** y compara el resultado en la aplicación de origen. Los avisos no cubren todos los elementos de Excel.
+Antes de guardar un libro importante sobre el original, haz una copia de seguridad. Para comprobarlo, abre **Archivo → Compatibilidad** y compara el resultado en la aplicación de origen. Los avisos no cubren todos los elementos de Excel.
 
 - **Importación CSV.** Sheets lee cada registro directamente en un libro nuevo y calcula al final. Reconoce los separadores indicados con `sep=` (coma, punto y coma, tabulador o barra vertical). Al detectar el separador ignora las comas, los puntos y coma y los saltos de línea entre comillas. La importación sigue limitada a 250.000 celdas.
 - **Macros.** Alt+F8 resuelve referencias dentro de bloques `With` anidados e identifica índices variables en `Cells`, asignaciones, casos, bucles, formatos y combinaciones de celdas. Los índices variables se muestran como expresiones. Los controles principales del visor están disponibles en 14 idiomas. La explicación del código sigue en español.
@@ -252,7 +252,7 @@ Ctrl+T y Ctrl+L abren la galería de estilos. Aplicar un estilo por sí solo no 
 
 ## Alcance de la compatibilidad
 
-Al abrir un archivo externo, el primer guardado requiere una copia. Conserva el original y revisa el resultado antes de usarlo en producción. No se garantiza la conservación de formatos complejos, gráficos, tablas dinámicas ni funciones exclusivas de Excel. XLS solo admite inspección de macros. XLSM admite lectura y se guarda como copia XLSX sin macros. El CSV pierde estilos y fórmulas. Las operaciones masivas con rangos, incluido el intercambio CSV, tienen un límite de 250.000 celdas. El guardado manual, el recálculo con F9 y la captura en memoria para la recuperación pueden causar pausas en libros grandes.
+**Guardar** escribe sobre el archivo XLSX u ODS abierto. Si el archivo cambió en otro programa, Sheets no lo sobrescribe. Haz una copia de seguridad de los libros importantes y revisa el resultado antes de usarlo en producción. No se garantiza la conservación de formatos complejos, gráficos, tablas dinámicas ni funciones exclusivas de Excel. XLS solo admite inspección de macros. XLSM admite lectura y se guarda como copia XLSX sin macros. El CSV pierde estilos y fórmulas. Las operaciones masivas con rangos, incluido el intercambio CSV, tienen un límite de 250.000 celdas. El guardado manual, el recálculo con F9 y la captura en memoria para la recuperación pueden causar pausas en libros grandes.
 
 ## Helion Core
 
