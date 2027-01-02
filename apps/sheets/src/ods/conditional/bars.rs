@@ -214,6 +214,12 @@ fn bar_background_uses_coverage_and_preserves_old_maps() {
     assert_ne!(colors(Some((0, true)))[0].1, dark[0].1);
 }
 
+// Calc reserves an inset inside the plot as well as the external margin.
+// Wide gradient cells can reclaim a point without covering the value.
+fn plot_width(width: f64, gradient: bool) -> f64 {
+    width - if gradient && width >= 108. { 3. } else { 7. }
+}
+
 // One linked, transparent plot per range. A fixed axis maximum would become
 // stale after editing. Let the chart engine rescale it as the values change.
 pub(in crate::ods) struct Live {
@@ -293,12 +299,7 @@ impl Live {
             b,
             range: esc(&ranges::address(book, s, b)),
             // Offset the plot inset and leave space for right-aligned values.
-            w: width
-                - if *is_gradient && width >= 108. {
-                    4.
-                } else {
-                    7.
-                },
+            w: plot_width(width, *is_gradient),
             h: height,
             pos: rgb(positive_color)?,
             neg: rgb(negative_color)?,
@@ -322,9 +323,8 @@ impl Live {
         } = self;
         // Calc strips processing instructions on save but keeps the object path.
         let path = format!("HelionBars{}N{}", objects.len() + 1, &neg[1..]);
-        // The plot leaves the end of the cell free for the value. Stop the
-        // gradient at five sixths of the way to white to match its visible
-        // length without bleaching the end of the shortened bar.
+        // The plot leaves the end of the cell free for the value. Match the
+        // final tint to the visible fraction of the ramp in Calc.
         // A translucent gradient gets composited against the row fill in
         // Calc. The gradient itself already contains the tint.
         let opacity = if *gradient { 100 } else { 91 };
@@ -334,7 +334,11 @@ impl Live {
             // in Calc. Keep the exact rule color in draw:fill-color so this
             // adjustment never accumulates across import/export cycles.
             let start = gradient_tint(rgb, 1, 256);
-            let end = gradient_tint(rgb, 5, 6);
+            let end = if *w >= 105. {
+                gradient_tint(rgb, 26, 31)
+            } else {
+                gradient_tint(rgb, 5, 6)
+            };
             let xml = format!(
                 r##"<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3"><office:styles><draw:gradient draw:name="BarInk" draw:style="linear" draw:start-color="{start}" draw:end-color="{end}" draw:angle="90deg"/></office:styles></office:document-styles>"##
             );
@@ -472,6 +476,14 @@ fn gradient_tint(rgb: u32, numerator: u32, denominator: u32) -> String {
         ink + ((255 - ink) * numerator + denominator / 2) / denominator
     };
     format!("#{:02x}{:02x}{:02x}", tint(16), tint(8), tint(0))
+}
+
+#[test]
+fn only_wide_gradients_reclaim_the_plot_inset() {
+    assert_eq!(plot_width(108., true), 105.);
+    assert_eq!(plot_width(107., true), 100.);
+    assert_eq!(plot_width(108., false), 101.);
+    assert_eq!(gradient_tint(0x20ab82, 26, 31), "#dbf1eb");
 }
 
 #[test]
