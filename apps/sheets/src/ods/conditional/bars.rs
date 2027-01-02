@@ -295,7 +295,7 @@ impl Live {
             // Offset the plot inset and leave space for right-aligned values.
             w: width
                 - if *is_gradient && width >= 108. {
-                    5.5
+                    4.
                 } else {
                     7.
                 },
@@ -323,13 +323,14 @@ impl Live {
         // Calc strips processing instructions on save but keeps the object path.
         let path = format!("HelionBars{}N{}", objects.len() + 1, &neg[1..]);
         // The plot leaves the end of the cell free for the value. Stop the
-        // gradient before pure white so it doesn't bleach the shortened bar.
+        // gradient at five sixths of the way to white to match its visible
+        // length without bleaching the end of the shortened bar.
         // A translucent gradient gets composited against the row fill in
         // Calc. The gradient itself already contains the tint.
         let opacity = if *gradient { 100 } else { 91 };
         let paint = if *gradient {
             let rgb = u32::from_str_radix(&pos[1..], 16).expect("validated RGB");
-            let tint = |shift: u32| (((rgb >> shift) & 255) + 4 * 255 + 2) / 5;
+            let tint = |shift: u32| (((rgb >> shift) & 255) + 5 * 255 + 3) / 6;
             let end = format!("#{:02x}{:02x}{:02x}", tint(16), tint(8), tint(0));
             let xml = format!(
                 r##"<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" office:version="1.3"><office:styles><draw:gradient draw:name="BarInk" draw:style="linear" draw:start-color="{pos}" draw:end-color="{end}" draw:angle="90deg"/></office:styles></office:document-styles>"##
@@ -454,5 +455,39 @@ fn strict_linked_bars_recalculate_without_extra_charts() {
             .unwrap();
         }
         b.set_user_input(0, 2, 4, "15").unwrap();
+    }
+}
+
+#[test]
+fn linked_gradient_tints_only_the_endpoint() {
+    let mut bar = Live {
+        b: Block {
+            top: 2,
+            bottom: 9,
+            left: 6,
+            right: 6,
+        },
+        range: "Orders.F2:Orders.F9".into(),
+        w: 104.,
+        h: 100.,
+        pos: "#20ab82".into(),
+        neg: "#e85959".into(),
+        gradient: true,
+    };
+    for gradient in [true, false] {
+        bar.gradient = gradient;
+        let mut parts = Vec::new();
+        bar.write(&mut String::new(), &mut parts, &mut Default::default());
+        let styles = parts.iter().find(|(name, _)| name.ends_with("/styles.xml"));
+        assert_eq!(styles.is_some(), gradient);
+        if let Some((_, xml)) = styles {
+            let doc = Document::parse(xml).unwrap();
+            let fill = doc
+                .descendants()
+                .find(|n| n.has_tag_name("gradient"))
+                .unwrap();
+            assert_eq!(attr(fill, "start-color"), bar.pos);
+            assert_eq!(attr(fill, "end-color"), "#daf1ea");
+        }
     }
 }
