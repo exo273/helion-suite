@@ -1261,7 +1261,7 @@ fn make_style(index: &str, style: &Style, extra: CellExtra, rules: &str) -> Stri
     )
 }
 pub fn encode(book: &Book) -> Res<Vec<u8>> {
-    encode_mode(book, false, false)
+    encode_mode(book, helion_core::styles::strict_odf(), false)
 }
 pub(crate) fn hybrid(book: &Book) -> Res<Vec<u8>> {
     encode_mode(book, true, false)
