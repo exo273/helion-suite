@@ -270,6 +270,8 @@ pub struct Line {
     pub start: usize,
     pub end: usize,
     baseline: f64,
+    /// Pango's alignment offset for this line, already included in `x`.
+    shift: f64,
     base: usize,
     line: p::LayoutLine,
     _layout: Layout,
@@ -444,6 +446,22 @@ impl Line {
                 self.ink_height,
             );
         }
+    }
+    /// The x position and width of each highlight piece for the bytes
+    /// `from..to` of this line. `x_ranges` includes the alignment offset, and
+    /// `x` already holds it, so it is taken out once here. Without this, a
+    /// centered or right-aligned selection shifts to the right.
+    fn highlight(&self, from: usize, to: usize) -> Vec<(f64, f64)> {
+        if from >= to {
+            return vec![];
+        }
+        self.line
+            .x_ranges(from as i32, to as i32)
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|pair| (self.x - self.shift + unit(pair[0]), unit(pair[1] - pair[0])))
+            .collect()
     }
     pub fn cx(&self, pos: usize) -> f64 {
         self.x
@@ -1277,6 +1295,7 @@ impl Book {
                             start: a,
                             end: a + line.length() as usize,
                             baseline: inset + unit(it.baseline() - rect.y()),
+                            shift: unit(rect.x()),
                             base,
                             line,
                             _layout: l.clone(),
@@ -1843,16 +1862,8 @@ impl Book {
                 let mut start = sel.start.max(l.start) - l.base;
                 let end = sel.end.min(l.end) - l.base;
                 let normal = |from: usize, to: usize| {
-                    if from >= to {
-                        return;
-                    }
-                    for pair in l.line.x_ranges(from as i32, to as i32).as_chunks::<2>().0 {
-                        c.rectangle(
-                            l.x + unit(pair[0]),
-                            l.y,
-                            unit(pair[1] - pair[0]),
-                            l.thickness(),
-                        );
+                    for (x, w) in l.highlight(from, to) {
+                        c.rectangle(x, l.y, w, l.thickness());
                         let _ = c.fill();
                     }
                 };
@@ -2096,4 +2107,37 @@ pub(crate) fn run_width(text: &str, font: &Font) -> f64 {
     layout.set_font_description(Some(&desc(font)));
     layout.set_text(text);
     unit(layout.size().0)
+}
+
+#[test]
+fn highlight_follows_alignment() {
+    for align in 0..=2 {
+        let mut d = Doc::default();
+        d.replace(0..0, "Texto corto", &Font::default());
+        d.paras[0].align = align;
+        let b = Book::new(&d);
+        let l = &b.lines[0];
+        let (from, to) = (l.start - l.base, l.end - l.base);
+        let parts = l.highlight(from, to);
+        assert_eq!(parts.len(), 1, "align {align}");
+        let (x, w) = parts[0];
+        // The caret positions at both ends of the text bound the highlight.
+        assert!(
+            (x - l.cx(l.start)).abs() < 0.5,
+            "align {align}: {x} vs {}",
+            l.cx(l.start)
+        );
+        assert!(
+            (x + w - l.cx(l.end)).abs() < 0.5,
+            "align {align}: {} vs {}",
+            x + w,
+            l.cx(l.end)
+        );
+    }
+    // Centered and right text must start to the right of the left margin.
+    let mut d = Doc::default();
+    d.replace(0..0, "Texto corto", &Font::default());
+    d.paras[0].align = 2;
+    let b = Book::new(&d);
+    assert!(b.lines[0].shift > 100.);
 }
