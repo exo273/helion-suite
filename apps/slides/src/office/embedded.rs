@@ -110,7 +110,7 @@ const STRUCTURES: [(&str, &str, usize); 9] = [
 ];
 // Impress discards the formula package margins when reading inline MathML.
 // Recognize only the symmetric padding wrapper, never arbitrary inner spaces.
-fn padded_body(n: N) -> Option<N> {
+fn padded_body<'a>(n: N<'a>) -> Option<impl Iterator<Item = N<'a>>> {
     if !n.has_tag_name((MATH, "mrow")) {
         return None;
     }
@@ -120,8 +120,11 @@ fn padded_body(n: N) -> Option<N> {
     if !space(items.next()?) {
         return None;
     }
-    let body = items.next()?;
-    (space(items.next()?) && items.next().is_none()).then_some(body)
+    // After editing, Impress may flatten the inner mrow into several tokens.
+    if !space(items.next_back()?) || items.clone().next().is_none() {
+        return None;
+    }
+    Some(items)
 }
 
 fn default_math_margins(settings: &str) -> bool {
@@ -144,7 +147,14 @@ fn notation(n: N, depth: usize) -> Option<String> {
         return None;
     }
     if let Some(body) = padded_body(n) {
-        return notation(body, depth + 1);
+        let mut text = String::new();
+        for child in body {
+            text.push_str(&notation(child, depth + 1)?);
+            if text.len() > 16384 {
+                return None;
+            }
+        }
+        return Some(text);
     }
     let tag = n.tag_name().name();
     let children = n.children().filter(Node::is_element);
@@ -743,6 +753,9 @@ fn padded_equation_uses_current_math() {
     );
     read(&formula, &mut obj).unwrap();
     assert_eq!(obj.text, "x");
+    let edited = formula.replace("<mi>x</mi>", "<mi>b</mi><mo>=</mo><mn>27</mn>");
+    read(&edited, &mut obj).unwrap();
+    assert_eq!(obj.text, "b=27");
     assert!(read(&formula.replacen("0.5em", "2em", 1), &mut obj).is_none());
 }
 #[test]
