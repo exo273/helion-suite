@@ -18,7 +18,11 @@ For the optional application test use LibreOffice's Python interpreter with PyUN
 /path/to/program/python check_uno.py /path/to/program/soffice /path/to/strict1 /tmp/helion-edits
 ```
 
-The client loads the target program's UNO type registries. Using an older registry can disconnect the bridge while fetching a sheet even when listing sheet names succeeds. The Writer check edits the last character of the framed text in `charborder.odt` and verifies that the frame reads `Character props` after reopening. The check changes the first formula object in `math.odp` and `fdo77027.odp` to `b = 27`. It edits Orders.D2 in `conditional.ods`, recalculates and verifies that Orders.F2 changes from 96 to 480 and remains a formula after reopening. All edits use the application model. Reimport the resulting files in Helion and validate the new strict saves separately. The edited files written by LibreOffice may use vendor extensions.
+The client loads the target program's UNO type registries. Using an older registry can disconnect the bridge while fetching a sheet even when listing sheet names succeeds. The Writer check edits the last character of the framed text in `charborder.odt` and verifies that the frame reads `Character props` after reopening.
+
+In Impress the check opens `math.odp` and `fdo77027.odp`, saves unchanged copies and reopens them to verify the original formula models. It then edits those same models to `b = 27` and verifies the saved expressions after a second reopen.
+
+In Calc the check edits Orders.D2 in `conditional.ods`, recalculates and verifies that Orders.F2 changes from 96 to 480 and remains a formula after reopening. It checks the saved chart's source range and all eight cached values independently. All edits use the application model. Reimport the resulting files in Helion and validate the new strict saves separately. The edited files written by LibreOffice may use vendor extensions.
 
 ## Locate visual differences
 

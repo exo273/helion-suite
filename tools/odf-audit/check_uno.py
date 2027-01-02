@@ -10,6 +10,8 @@ import sys
 import tempfile
 import time
 import uuid
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 
 FIXTURES = ("charborder.odt", "math.odp", "fdo77027.odp", "conditional.ods")
@@ -18,6 +20,26 @@ FIXTURES = ("charborder.odt", "math.odp", "fdo77027.odp", "conditional.ods")
 def require(ok, message):
     if not ok:
         raise RuntimeError(message)
+
+
+def check_bar_series(path):
+    # Recalculating the cell alone does not prove its linked chart refreshed.
+    ns = {key: f"urn:oasis:names:tc:opendocument:xmlns:{key}:1.0"
+          for key in ("chart", "office", "table")}
+    with ZipFile(path) as package:
+        parts = [name for name in package.namelist()
+                 if name.startswith("HelionBars") and name.endswith("/content.xml")]
+        require(len(parts) == 1, f"Expected a single linked data bar chart in {path.name}")
+        chart = ElementTree.fromstring(package.read(parts[0]))
+    series = chart.findall(".//chart:series", ns)
+    require(len(series) == 1, "Expected a single data series")
+    address = series[0].get("{" + ns["chart"] + "}values-cell-range-address", "")
+    require(address.replace("'", "").replace("$", "") == "Orders.F2:Orders.F9", address)
+    value = "{" + ns["office"] + "}value"
+    numbers = [float(cell.get(value)) for cell in chart.iterfind(".//table:table-cell", ns)
+               if value in cell.attrib]
+    require(numbers == [480, 450, 360, 256, 188, 900, 470, 540],
+            f"Unexpected data bar values after Calc save: {numbers}")
 
 
 def exercise(pipe, source, output):
@@ -63,14 +85,32 @@ def exercise(pipe, source, output):
                 return frame
         raise RuntimeError(f"Missing editable text frame containing {text!r}")
 
+    def expression(doc):
+        model = doc.DrawPages[0][0].Model
+        require(model is not None, "Missing editable Impress object")
+        return "".join(model.Formula.split())
+
     for name in FIXTURES:
         out = output / name
-        doc = load(source / name)
+        path = source / name
+        if name.endswith(".odp"):
+            # First save without editing. Replacing an expression immediately
+            # can hide a broken import or the loss of the model during save.
+            original = load(path)
+            try:
+                before = expression(original)
+                expected = "a=a" if name == "math.odp" else "test"
+                require(expected in before, f"Unexpected expression in {name}: {before}")
+                path = source / ("unchanged-" + name)
+                original.storeAsURL(path.as_uri(), (prop("Overwrite", False),))
+            finally:
+                original.close(True)
+
+        doc = load(path)
         try:
             if name.endswith(".odp"):
-                formula = doc.DrawPages[0][0].Model
-                require(formula.Formula.strip(), f"Empty formula in {name}")
-                formula.Formula = "b = 27"
+                require(expression(doc) == before, f"Formula changed on save in {name}")
+                doc.DrawPages[0][0].Model.Formula = "b = 27"
             elif name.endswith(".odt"):
                 frame = find_frame(doc, "Character prop")
                 cursor = frame.createTextCursor()
@@ -88,11 +128,13 @@ def exercise(pipe, source, output):
         finally:
             doc.close(True)
 
+        if name.endswith(".ods"):
+            check_bar_series(out)
         saved = load(out)
         try:
             if name.endswith(".odp"):
-                expression = saved.DrawPages[0][0].Model.Formula
-                require("".join(expression.split()) == "b=27", expression)
+                edited = expression(saved)
+                require(edited == "b=27", edited)
             elif name.endswith(".odt"):
                 find_frame(saved, "Character props")
             else:
