@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC67 · OpenDocument data bars
+
+Strict ODS saves refine bar alignment and spacing. Editing tests now cover both Calc and Impress on two LibreOffice versions. [Validation](OPENDOCUMENT.md)
+
 ## RC66 · OpenDocument editing
 
 Strict saves improve the layering of adjacent borders and the shade of linked bars. We verified real formula edits in two Impress versions. [Validation](OPENDOCUMENT.md)

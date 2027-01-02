@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.67 · Linked bars and LibreOffice editing checks
+
+- Sheets adjusts the horizontal offset and gap of linked data bars in strict ODS files.
+- A repeatable UNO check now edits, saves and reopens formulas in Impress and Calc. Both applications passed on 24.2.7 and 26.8 alpha.
+- Both strict cycles passed XML checks for 118/118 files. Exact matches remain at 195/199 pages. [Audit](docs/RC67.es.md)
+
 ## 1.0.0-rc.66 · Strict OpenDocument round trips
 
 - Docs isolates adjacent paragraph and character borders. Sheets adjusts the gradient on linked bars. Slides reads edited MathML expressions with multiple tokens inside symmetric spacing.

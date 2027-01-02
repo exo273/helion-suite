@@ -1,4 +1,10 @@
-# OpenDocument validation · RC66
+# OpenDocument validation · RC67
+
+[Report in Spanish](RC67.es.md) · [Both save cycles](rc67-audit.csv) · [UNO test](../tools/odf-audit/README.md)
+
+Strict XML checks passed for 118/118 files in both cycles. Exact matches remain at 195/199 pages. The data bar example improved from 2966 to 2912 differing pixels. All six copies edited in Impress and Calc across LibreOffice 24.2.7 and 26.8 alpha retained their edits after a strict Helion save.
+
+## RC66 archive
 
 [Report in Spanish](RC66.es.md) · [Both save cycles](rc66-audit.csv)
 

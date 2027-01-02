@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC67 · Barras de datos en OpenDocument
+
+Sheets ajusta la alineación y separación de las barras en ODS estricto. Las pruebas de edición abarcan Calc e Impress en dos versiones de LibreOffice. [Auditoría](RC67.es.md)
+
 ## RC66 · Edición de OpenDocument
 
 El guardado estricto mejora la superposición de bordes y el tono de las barras de datos. Comprobamos la edición de fórmulas en dos versiones de Impress. [Auditoría](RC66.es.md)
