@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-rc.60 · Language improvements
+
+Library, study, export and agent messages now use the selected language in more places.
+
 ## 1.0.0-rc.59 · Update preferences
 
 Check for a new version in Settings → General without installing it. Choose automatic updates independently for this app with Helion Suite Installer 0.2. Flatpak updates remain with Flatpak.

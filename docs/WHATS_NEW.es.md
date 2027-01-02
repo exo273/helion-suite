@@ -2,6 +2,18 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC60 · Sheets y mejoras de idioma
+
+Gracias a [Elias Khanzada (@enzuru)](https://github.com/enzuru) por tres contribuciones a Helion Sheets.
+
+* [#4](https://github.com/exo273/helion-suite/pull/4) Las hojas nuevas usan el idioma de la interfaz. Las existentes conservan su nombre.
+* [#5](https://github.com/exo273/helion-suite/pull/5) Selecciona los encabezados de filas o columnas y arrástralos para cambiar su orden. Puedes deshacer el movimiento en un solo paso.
+* [#6](https://github.com/exo273/helion-suite/pull/6) Usa Ctrl+S para guardar archivos XLSX y ODS sobre el original. Para conservarlo, elige Guardar como.
+
+Durante la revisión corregimos las colisiones de nombres Unicode y el origen de los errores de fórmulas. También impedimos movimientos que dividirían el origen de una lista desplegable y conservamos los atributos de protección de hojas XLSX. Sheets comprueba los cambios externos desde el inicio de la importación. Si la versión del archivo no está disponible, guarda una copia. Mantén respaldos de los libros importantes, especialmente al convertir formatos.
+
+Más diálogos y mensajes respetan el idioma elegido en Docs, Sheets, Slides, Notes y Core. El instalador 0.3.1 incorpora controles traducidos. El CLI se mantiene en 1.0 RC2.
+
 ## RC59 · Actualizaciones por aplicación
 
 En Configuración → General, busca versiones sin instalarlas y elige qué aplicaciones se actualizan a diario. Al pasar del instalador 0.1 al 0.2, ejecuta el nuevo instalador una vez y selecciona tus aplicaciones. El canal firmado se sirve desde gethelion.app. Flatpak sigue gestionando sus propias actualizaciones.

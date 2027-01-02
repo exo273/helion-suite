@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.0-rc.60 · Sheets and language improvements
+
+Thank you to [Elias Khanzada (@enzuru)](https://github.com/enzuru) for three contributions to Helion Sheets.
+
+* [#4](https://github.com/exo273/helion-suite/pull/4) New sheets use the interface language. Existing sheet names stay unchanged.
+* [#5](https://github.com/exo273/helion-suite/pull/5) Select row or column headers, then drag the selection to reorder it. Undo restores the move in one step.
+* [#6](https://github.com/exo273/helion-suite/pull/6) Use Ctrl+S to save opened XLSX and ODS files in place. Use Save As to keep the original.
+
+During review we fixed Unicode name collisions and formula error locations, prevented moves that would split dropdown sources, and preserved XLSX worksheet protection attributes. Sheets checks for external changes from the start of import. When a file version is unavailable, save a copy. Keep backups of important workbooks, especially when converting formats.
+
+More dialogs and messages follow the selected language across Docs, Sheets, Slides, Notes and Core. Installer 0.3.1 adds localized controls. CLI stays at 1.0 RC2.
+
+[Contribution guide](CONTRIBUTING.md) · [Novedades en español](docs/WHATS_NEW.es.md)
+
 ## Helion CLI 1.0 RC2 · Installer 0.3.0
 
 * [Signed Linux binaries](https://gethelion.app/en/downloads/) for x86_64 and ARM64. Use [CLI and MCP](docs/CLI.md) with managed RC59 AppImages without compiling Rust.

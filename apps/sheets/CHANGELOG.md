@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0-rc.60 · Sheets and language improvements
+
+Thank you to [Elias Khanzada (@enzuru)](https://github.com/enzuru) for three contributions to Helion Sheets.
+
+* [#4](https://github.com/exo273/helion-suite/pull/4) New sheets use the interface language. Existing sheet names stay unchanged.
+* [#5](https://github.com/exo273/helion-suite/pull/5) Select row or column headers, then drag the selection to reorder it. Undo restores the move in one step.
+* [#6](https://github.com/exo273/helion-suite/pull/6) Use Ctrl+S to save opened XLSX and ODS files in place. Use Save As to keep the original.
+
+During review we fixed Unicode name collisions and formula error locations, prevented moves that would split dropdown sources, and preserved XLSX worksheet protection attributes. Sheets checks for external changes from the start of import. When a file version is unavailable, save a copy. Keep backups of important workbooks, especially when converting formats.
+
+Filter, validation, pivot table, print and import messages now use the selected language.
+
 ## 1.0.0-rc.59 · Update preferences
 
 Check for a new version in Settings → General without installing it. Choose automatic updates independently for this app with Helion Suite Installer 0.2. Flatpak updates remain with Flatpak.
