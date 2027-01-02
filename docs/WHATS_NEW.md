@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC73 · Data bars in wider columns
+
+Strict ODS export extends gradient bars in wide columns while retaining the cell links. The audit now tracks changes to equation dimensions when Impress opens a presentation. [Results](RC73.es.md)
+
 ## RC72 · Smoother data bars in Sheets
 
 Strict ODS export softens the first gradient band while preserving the rule color. [Validation results](RC72.es.md)

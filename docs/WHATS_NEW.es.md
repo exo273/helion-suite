@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC73 · Barras de datos en columnas anchas
+
+La exportación ODS estricta alarga las barras con degradado en columnas anchas y conserva los vínculos a las celdas. La auditoría ahora mide las dimensiones de las ecuaciones al abrir en Impress. [Resultados](RC73.es.md)
+
 ## RC72 · Barras de datos en Sheets
 
 La exportación ODS estricta suaviza la primera franja del degradado y conserva el color de la regla. [Resultados](RC72.es.md)
