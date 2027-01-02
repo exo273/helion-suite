@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC66 · OpenDocument editing
+
+Strict saves improve the layering of adjacent borders and the shade of linked bars. We verified real formula edits in two Impress versions. [Validation](OPENDOCUMENT.md)
+
 ## RC65 · Equation spacing and data bars
 
 Strict saves retain side spacing around supported equations without adding more space on each save. Sheets adjusts linked data bars. [Validation](OPENDOCUMENT.md)

@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC66 · Edición de OpenDocument
+
+El guardado estricto mejora la superposición de bordes y el tono de las barras de datos. Comprobamos la edición de fórmulas en dos versiones de Impress. [Auditoría](RC66.es.md)
+
 ## RC65 · Espaciado de ecuaciones y barras de datos
 
 Slides recupera los márgenes laterales de fórmulas compatibles sin acumular espacios al guardar en estricto. Sheets ajusta el ancho y el color de las barras vinculadas. [Auditoría](RC65.es.md)

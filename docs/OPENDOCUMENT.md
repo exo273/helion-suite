@@ -1,4 +1,10 @@
-# OpenDocument validation · RC65
+# OpenDocument validation · RC66
+
+[Report in Spanish](RC66.es.md) · [Both save cycles](rc66-audit.csv)
+
+Strict XML checks passed for 118/118 files in both cycles. Exact page matches remain at 195/199. Character border differences dropped from 63 to 23 pixels. Linked bars have lower total RGB error. Both equations were changed through the Impress formula model and reopened in versions 24.2.7 and 26.8 alpha. All four edited copies retained the new expression through another strict Helion save.
+
+## RC65 archive
 
 [Report in Spanish](RC65.es.md) · [Both save cycles](rc65-audit.csv)
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.66 · Strict OpenDocument round trips
+
+- Docs isolates adjacent paragraph and character borders. Sheets adjusts the gradient on linked bars. Slides reads edited MathML expressions with multiple tokens inside symmetric spacing.
+- Both strict cycles passed XML checks for 118/118 files. Exact matches remain at 195/199 pages. Both equations were edited, saved and reopened in Impress 24.2.7 and 26.8 alpha. [Audit](docs/RC66.es.md)
+
 ## 1.0.0-rc.65 · Strict OpenDocument rendering
 
 - Slides restores spacing for imported linear equations. Both equations survived an Impress save and a subsequent strict Helion save.
