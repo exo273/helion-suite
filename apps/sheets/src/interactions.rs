@@ -60,15 +60,25 @@ fn edge(axis: &Axis, n: i32) -> Option<(f64, f64)> {
     axis.iter().find(|v| v.0 == n).map(|v| (v.1, v.1 + v.2))
 }
 fn formula_parts(e: &Entry) -> Option<(String, String)> {
-    let t = e.text();
+    let (a, b) = e.selection_bounds().unwrap_or((e.position(), e.position()));
+    reference_slot(&e.text(), a.min(b), a.max(b))
+}
+/// Splits a formula around the characters `a..b`, where a clicked reference
+/// goes. The slot must sit between operators, with or without a selection.
+/// A slot inside a reference, such as after "Hoja!" or in "$B$3", would join
+/// the new address to the old text and make an invalid name.
+fn reference_slot(t: &str, a: i32, b: i32) -> Option<(String, String)> {
     if !t.starts_with('=') {
         return None;
     }
-    let (a, b) = e.selection_bounds().unwrap_or((e.position(), e.position()));
-    let left: String = t.chars().take(a.min(b) as usize).collect();
-    let right: String = t.chars().skip(a.max(b) as usize).collect();
+    let left: String = t.chars().take(a as usize).collect();
+    let right: String = t.chars().skip(b as usize).collect();
     let prev = left.trim_end().chars().last()?;
-    if left.matches('"').count() % 2 != 0 || (a == b && !"=+-*/^(;:&<>".contains(prev)) {
+    let next = right.trim_start().chars().next();
+    if left.matches('"').count() % 2 != 0
+        || !"=+-*/^(;:&<>,".contains(prev)
+        || next.is_some_and(|c| !"+-*/^);:&<>=,%".contains(c))
+    {
         return None;
     }
     Some((left, right))
@@ -656,6 +666,105 @@ fn header_drag_selects_and_moves() {
     u.finish();
     assert_eq!(text(1, 1), "1");
     assert_eq!(text(2, 1), "a");
+    u.allow_close.set(true);
+    u.win.close();
+}
+
+#[test]
+fn clicked_reference_needs_a_slot_between_operators() {
+    let t = "=600*Parameters!$B$3";
+    let n = t.chars().count() as i32;
+    // Selecting only part of a reference must not splice the click into it.
+    assert_eq!(reference_slot(t, 15, n), None);
+    assert_eq!(reference_slot(t, 16, n), None);
+    assert_eq!(reference_slot(t, 17, 19), None);
+    assert_eq!(reference_slot(t, 5, 15), None);
+    // A caret in or next to a name also keeps the formula.
+    assert_eq!(reference_slot(t, 10, 10), None);
+    assert_eq!(reference_slot(t, 5, 5), None);
+    // A whole selected reference, or a caret after an operator, takes the click.
+    assert_eq!(
+        reference_slot(t, 5, n),
+        Some(("=600*".into(), String::new()))
+    );
+    assert_eq!(
+        reference_slot("=SUMA(", 6, 6),
+        Some(("=SUMA(".into(), String::new()))
+    );
+    assert_eq!(
+        reference_slot("=SUMA()", 6, 6),
+        Some(("=SUMA(".into(), ")".into()))
+    );
+    assert_eq!(
+        reference_slot("=A1+B1*2", 4, 6),
+        Some(("=A1+".into(), "*2".into()))
+    );
+    assert_eq!(reference_slot("=\"a+", 4, 4), None);
+    assert_eq!(reference_slot("600*", 4, 4), None);
+}
+
+#[test]
+#[ignore = "Necesita una pantalla GTK aislada"]
+fn click_keeps_partly_selected_reference() {
+    adw::init().unwrap();
+    let app = adw::Application::builder()
+        .application_id("io.github.exo273.SheetsPointModeTest")
+        .flags(gio::ApplicationFlags::NON_UNIQUE)
+        .build();
+    app.register(gio::Cancellable::NONE).unwrap();
+    let mut m = empty();
+    m.rename_sheet(0, "Items").unwrap();
+    m.new_sheet().unwrap();
+    m.rename_sheet(1, "Parameters").unwrap();
+    m.set_user_input(1, 3, 2, "2").unwrap();
+    m.set_user_input(0, 9, 2, "=600*Parameters!$B$3").unwrap();
+    m.set_selected_sheet(0).unwrap();
+    let u = build(&app, m, None);
+    let settle = || {
+        for _ in 0..24 {
+            let ctx = glib::MainContext::default();
+            while ctx.pending() {
+                ctx.iteration(false);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+    };
+    settle();
+    u.select((9, 2), false);
+    u.edit(None);
+    settle();
+    let t = u.inline.text().to_string();
+    assert_eq!(t, "=600*Parameters!$B$3");
+    let n = t.chars().count() as i32;
+    // Select "!$B$3", then click E15 as if to leave the cell.
+    u.inline.select_region(15, n);
+    let (cols, rows) = u.axes();
+    let x = cols
+        .iter()
+        .find(|v| v.0 == 5)
+        .map(|v| v.1 + v.2 / 2.)
+        .unwrap();
+    let y = rows
+        .iter()
+        .find(|v| v.0 == 15)
+        .map(|v| v.1 + v.2 / 2.)
+        .unwrap();
+    u.press(x, y, 1, false);
+    u.finish();
+    settle();
+    if u.editing.get() {
+        assert_eq!(u.inline.text(), "=600*Parameters!$B$3");
+        u.action("Aceptar");
+        settle();
+    }
+    let formula = u
+        .book
+        .borrow()
+        .get_model()
+        .get_cell_formula(0, 9, 2)
+        .unwrap();
+    assert_eq!(formula.as_deref(), Some("=600*Parameters!$B$3"));
+    assert_eq!(value(&u.book.borrow(), 0, 9, 2), "1200");
     u.allow_close.set(true);
     u.win.close();
 }
