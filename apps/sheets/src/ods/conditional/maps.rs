@@ -109,7 +109,14 @@ pub(in crate::ods) fn export(
                         let base = esc(ranges::address(book, s, b).split(':').next()?);
                         let key = format!("{s}x{}", view.index);
                         maps = if let Stored::ColorScale { thresholds } = &view.cf_rule {
-                            scale::export(b, thresholds, &key, &base, &mut defs_for_group)?
+                            scale::export(
+                                (book, s),
+                                b,
+                                thresholds,
+                                &key,
+                                &base,
+                                &mut defs_for_group,
+                            )?
                         } else {
                             let style = book.get_cell_style(s, top, col).ok()?;
                             for r in top + 1..=bottom {
