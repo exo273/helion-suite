@@ -2,6 +2,12 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## Desktop changes since RC60
+
+Docs, Sheets and Slides show a compact tab even with one document open. Switch files without losing your place in each editor. Compact toolbars also have smaller accent icons.
+
+Sheets now places a chart where you release the pointer, including across frozen and scrolled columns. Dropping a chart in place keeps your redo history.
+
 ## RC73 · Data bars in wider columns
 
 Strict ODS export extends gradient bars in wide columns while retaining the cell links. The audit now tracks changes to equation dimensions when Impress opens a presentation. [Results](RC73.es.md)

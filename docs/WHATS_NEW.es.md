@@ -2,6 +2,12 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## Cambios de escritorio desde la RC60
+
+Docs, Sheets y Slides muestran pestañas compactas desde el primer documento. Puedes cambiar de archivo sin perder el estado de cada editor. La barra compacta incorpora iconos pequeños con el color de cada aplicación.
+
+En Sheets, los gráficos se colocan donde sueltas el puntero, incluso al cruzar columnas inmovilizadas o desplazadas. Si sueltas el gráfico en el mismo sitio, conservas el historial de rehacer.
+
 ## RC73 · Barras de datos en columnas anchas
 
 La exportación ODS estricta alarga las barras con degradado en columnas anchas y conserva los vínculos a las celdas. La auditoría ahora mide las dimensiones de las ecuaciones al abrir en Impress. [Resultados](RC73.es.md)

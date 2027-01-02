@@ -1,5 +1,10 @@
 # Changelog
 
+## Desktop changes since RC60
+
+- Docs, Sheets and Slides now show compact document tabs from the first file. Each document has its own editing state. The compact toolbar uses small accent icons.
+- Sheets uses the final pointer position when dropping a chart. Dropping it in place preserves redo history. Regression tests cover frozen and scrolled columns.
+
 ## 1.0.0-rc.73 · Linked bar length and formula frame diagnostics
 
 Strict ODF 1.3 checks passed for all 118 files in both cycles. Exact visual matches remain at 196/199 pages. The Sheets bar page has 4.67% less absolute RGB error at 640 px. Both formulas remained editable in Impress 24.2 and 26.8 alpha. The new geometry check detected narrower frames on import in 24.2. [Audit](docs/RC73.es.md)
