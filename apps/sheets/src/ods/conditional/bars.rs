@@ -1,9 +1,9 @@
-// ODF style maps select discrete number formats. Values and formulas
+// ODF style maps use discrete fill intensity without suffixing printed values. Values and formulas
 // remain numeric, and Helion rebuilds the continuous automatic rule.
 use super::*;
 use crate::{book::col, records::Block};
 
-fn bands(b: Block, positive: &str, negative: &str) -> Option<Vec<(String, String, usize)>> {
+fn bands(b: Block, positive: &str, negative: &str) -> Option<Vec<(String, String)>> {
     if b.top >= b.bottom || b.left != b.right {
         return None;
     }
@@ -25,7 +25,7 @@ fn bands(b: Block, positive: &str, negative: &str) -> Option<Vec<(String, String
             );
             let channel = |shift: u32| 255 - (255 - ((value >> shift) & 255)) * n / 16;
             let bg = format!("#{:02X}{:02X}{:02X}", channel(16), channel(8), channel(0));
-            rules.push((test, bg, n as usize));
+            rules.push((test, bg));
         }
     }
     Some(rules)
@@ -64,14 +64,13 @@ pub(super) fn export(
     };
     let (pos, neg) = (color(positive_color)?, color(negative_color)?);
     let mut xml = format!("<?helion-bar {} {pos} {neg} {is_gradient}?>", b.bottom);
-    for (i, (condition, bg, n)) in bands(b, pos, neg)?.into_iter().enumerate() {
+    for (i, (condition, bg)) in bands(b, pos, neg)?.into_iter().enumerate() {
         let mut name = format!("Bar{key}x{i}");
         if i == 0 {
             name += &maps::named_hint(&xml);
         }
-        let mark = "█".repeat(n / 2) + if n % 2 == 1 { "▌" } else { "" };
         *defs += &format!(
-            r#"<number:number-style xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" style:name="N{name}">{number}<number:text> {mark}</number:text></number:number-style><style:style style:name="{name}" style:family="table-cell" style:data-style-name="N{name}"><style:table-cell-properties fo:background-color="{bg}"/><style:text-properties fo:color="{}"/></style:style>"#,
+            r#"<number:number-style xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" style:name="N{name}">{number}</number:number-style><style:style style:name="{name}" style:family="table-cell" style:data-style-name="N{name}"><style:table-cell-properties fo:background-color="{bg}"/><style:text-properties fo:color="{}"/></style:style>"#,
             crate::styles::contrast(&bg)
         );
         xml += &format!(
@@ -100,7 +99,7 @@ pub(super) fn read(style: Node, formats: &HashMap<String, Style>) -> Option<Inpu
         .peekable();
     let base = attr(*maps.peek()?, "base-cell-address");
     let (top, left) = parse(base.rsplit_once('.')?.1)?;
-    for (condition, bg, _) in bands(
+    for (condition, bg) in bands(
         Block {
             left,
             right: left,
@@ -147,6 +146,7 @@ fn hybrid_signed_data_bars() {
         }
         .unwrap();
         let xml = unpack(&bytes, "spreadsheet").unwrap().1;
+        assert!(!xml.contains(['█', '▌']));
         assert!(xml.contains("MAX(0;[.$A$2:.$A$4])") && !xml.contains("<calcext:"));
         book = crate::ods::read(&bytes, &|_| Ok(())).unwrap();
         let bar = |b: &Book, r| {
