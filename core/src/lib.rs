@@ -6,6 +6,7 @@ use std::{
 pub mod appearance;
 pub mod updates;
 pub mod cli;
+pub mod publish;
 pub mod dictionaries;
 pub mod styles;
 pub mod cloud;

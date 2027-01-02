@@ -958,6 +958,7 @@ dependencies = [
  "cairo-rs",
  "gtk4",
  "libadwaita",
+ "libc",
  "semver",
  "serde",
  "serde_json",
