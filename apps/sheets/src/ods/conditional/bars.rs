@@ -215,9 +215,10 @@ fn bar_background_uses_coverage_and_preserves_old_maps() {
 }
 
 // Calc reserves an inset inside the plot as well as the external margin.
-// Wide gradient cells can reclaim a point without covering the value.
+// Keep a 2.9 pt inset on wide gradients. Larger extensions can obscure
+// the last digits of the maximum value when Calc paints the plot on top.
 fn plot_width(width: f64, gradient: bool) -> f64 {
-    width - if gradient && width >= 108. { 3. } else { 7. }
+    width - if gradient && width >= 108. { 2.9 } else { 7. }
 }
 
 // One linked, transparent plot per range. A fixed axis maximum would become
@@ -370,7 +371,9 @@ impl Live {
         // 0.4 pt at each end to keep the middle rows centred, without changing
         // the row heights, value axis or width available for the numbers.
         let (x, y, extra) = if *gradient {
-            (-3.75, -4.25, 4.2)
+            // Offset a quarter of the extra tenth of a point at the leading edge.
+            let left = if *w >= 105. { -3.775 } else { -3.75 };
+            (left, -4.25, 4.2)
         } else {
             (-3.6, -3.4, 3.4)
         };
@@ -480,7 +483,7 @@ fn gradient_tint(rgb: u32, numerator: u32, denominator: u32) -> String {
 
 #[test]
 fn only_wide_gradients_reclaim_the_plot_inset() {
-    assert_eq!(plot_width(108., true), 105.);
+    assert_eq!(plot_width(108., true), 105.1);
     assert_eq!(plot_width(107., true), 100.);
     assert_eq!(plot_width(108., false), 101.);
     assert_eq!(gradient_tint(0x20ab82, 26, 31), "#dbf1eb");
@@ -512,6 +515,13 @@ fn linked_gradient_preserves_the_source_color() {
         neg: "#e85959".into(),
         gradient: true,
     };
+    let mut wide_frames = Default::default();
+    bar.w = plot_width(108., true);
+    bar.write(&mut String::new(), &mut Vec::new(), &mut wide_frames);
+    assert!(
+        wide_frames[&(2, 6)].contains(r#"svg:x="-3.775pt" svg:y="-4.25pt" svg:width="105.100pt""#)
+    );
+    bar.w = 104.;
     for gradient in [true, false] {
         bar.gradient = gradient;
         let mut parts = Vec::new();
