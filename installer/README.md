@@ -1,4 +1,4 @@
-# Helion Suite Installer 0.3.0
+# Helion Suite Installer 0.3.1
 
 [Download](https://gethelion.app/en/downloads/#installer) the Linux installer for x86_64 or aarch64. It uses GTK 4, SVG icon support, curl and OpenSSL 3. Automatic updates require a systemd user session. The graphical installer follows the system locale for all 14 suite languages and defaults to English for unsupported locales. Run as your normal user.
 

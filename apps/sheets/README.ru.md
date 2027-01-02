@@ -6,7 +6,7 @@
   <p><a href="#start">Установка</a> · <a href="#excel">Совместимость с Excel</a> · <a href="#bench">Производительность</a> · <a href="MANUAL.md">Руководство (ES)</a></p>
 </div>
 
-**[Скачать · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Что нового](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
+**[Скачать · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Что нового](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
 
 Релиз-кандидат. Работайте с копиями файлов.
 
@@ -92,7 +92,7 @@ cargo build --release --locked
 Скачайте пакет и соответствующий файл .sigstore.json в одну папку. Перед открытием запустите Cosign 3 с точным именем пакета. Продолжайте только при появлении сообщения `Verified OK`.
 
 ```sh
-file='Helion-Sheets-1.0.0-rc.59-x86_64.AppImage'
+file='Helion-Sheets-1.0.0-rc.60-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

@@ -1,10 +1,10 @@
 <div align="center">
   <img src="helion-notes.svg" width="80" alt="">
   <h1>Helion Notes</h1>
-  <p><strong>Notas · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.59 · Rust · GTK 4 · libadwaita</p>
+  <p><strong>Notas · Linux x86_64 &amp; ARM64</strong><br>1.0.0-rc.60 · Rust · GTK 4 · libadwaita</p>
 </div>
 
-**[Baixar · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Novidades](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Markdown · PDF
+**[Baixar · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Novidades](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · Markdown · PDF
 
 <p align="center"><a href="README.es.md">Español</a> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <strong>Português</strong> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.cs.md">Čeština</a> · <a href="README.ro.md">Română</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
@@ -30,7 +30,7 @@ Versão candidata. Trabalhe com cópias dos seus arquivos.
 **Flatpak** · Helion Notes · GNOME 51
 
 ```sh
-flatpak install --user ./Helion-Notes-1.0.0-rc.59-x86_64.flatpak
+flatpak install --user ./Helion-Notes-1.0.0-rc.60-x86_64.flatpak
 ```
 
 O GNOME 51 é instalado à parte se necessário. O isolamento pode limitar agentes locais e pastas compartilhadas. Se recebeste um arquivo TAR, extrai primeiro o conteúdo.
@@ -380,7 +380,7 @@ Como funciona o Helion com os teus ficheiros? Começa pelos exemplos. Se encontr
 Baixe o pacote e o arquivo .sigstore.json correspondente na mesma pasta. Antes de abrir o pacote, use o Cosign 3 com o nome exato do arquivo. Continue apenas se aparecer `Verified OK`.
 
 ```sh
-file='Helion-Notes-1.0.0-rc.59-x86_64.AppImage'
+file='Helion-Notes-1.0.0-rc.60-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

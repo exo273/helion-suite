@@ -6,7 +6,7 @@
   <p><a href="#start">Installation</a> · <a href="#excel">Compatibilité avec Excel</a> · <a href="#bench">Performances</a> · <a href="MANUAL.md">Guide (ES)</a></p>
 </div>
 
-**[Télécharger · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Nouveautés](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
+**[Télécharger · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Nouveautés](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
 
 Version candidate. Travaillez sur des copies de vos fichiers.
 
@@ -92,7 +92,7 @@ Choisissez parmi 14 langues dans **Affichage → Langue**, puis redémarrez Shee
 Téléchargez le paquet et son fichier .sigstore.json dans le même dossier. Avant de l’ouvrir, utilisez Cosign 3 avec le nom exact du paquet. Continuez uniquement si vous voyez `Verified OK`.
 
 ```sh
-file='Helion-Sheets-1.0.0-rc.59-x86_64.AppImage'
+file='Helion-Sheets-1.0.0-rc.60-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"

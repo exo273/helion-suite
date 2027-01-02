@@ -6,7 +6,7 @@
   <p><a href="#start">Εγκατάσταση</a> · <a href="#excel">Συμβατότητα με το Excel</a> · <a href="#bench">Επιδόσεις</a> · <a href="MANUAL.md">Οδηγός (ES)</a></p>
 </div>
 
-**[Λήψη · 1.0.0-rc.59](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.59)** · [Changelog](CHANGELOG.md) · [Τι νέο υπάρχει](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
+**[Λήψη · 1.0.0-rc.60](https://github.com/exo273/helion-suite/releases/tag/v1.0.0-rc.60)** · [Changelog](CHANGELOG.md) · [Τι νέο υπάρχει](https://github.com/exo273/helion-suite/blob/main/docs/WHATS_NEW.md) · [Issues](https://github.com/exo273/helion-suite/issues) · XLSX · ODS · CSV
 
 Υποψήφια έκδοση. Εργαστείτε με αντίγραφα των αρχείων σας.
 
@@ -92,7 +92,7 @@ cargo build --release --locked
 Αποθηκεύστε το πακέτο και το αντίστοιχο αρχείο .sigstore.json στον ίδιο φάκελο. Πριν το ανοίξετε, εκτελέστε το Cosign 3 με το ακριβές όνομα του πακέτου. Συνεχίστε μόνο αν εμφανιστεί `Verified OK`.
 
 ```sh
-file='Helion-Sheets-1.0.0-rc.59-x86_64.AppImage'
+file='Helion-Sheets-1.0.0-rc.60-x86_64.AppImage'
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity 'https://github.com/exo273/helion-suite/.github/workflows/sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$file"
