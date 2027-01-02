@@ -754,6 +754,23 @@ mod tests {
         assert!(text.contains("<f>A1*4</f><v>100</v>"));
     }
     #[test]
+    fn propagated_error_keeps_unicode_origin() {
+        for name in ["Лист1", "Φύλλο1", "Аркуш1"] {
+            let mut m = book::empty();
+            m.rename_sheet(0, name).unwrap();
+            edit(
+                &args(&["set", "x", "A1", "=1/0", "A2", "=A1+1", "A3", "=A2+1"]),
+                &mut m,
+                None,
+            )
+            .unwrap();
+            let report = scan(&m, None, None, true).unwrap();
+            let issue = report.issues.iter().find(|v| v["address"] == "A3").unwrap();
+            assert_eq!(issue["origin"], format!("{name}!A1"));
+        }
+    }
+
+    #[test]
     fn error_codes_and_origin() {
         let mut m = book::empty();
         edit(

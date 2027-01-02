@@ -35,6 +35,32 @@ pub fn parse(s: &str) -> Option<(i32, i32)> {
 pub fn empty() -> Book {
     Book::new(UserModel::new_empty("Libro", "es", "UTC", "es").unwrap())
 }
+/// Name for a new sheet in the interface language, for example "Sheet2".
+/// The engine language stays Spanish because it also controls formula parsing.
+pub fn sheet_name(m: &Book) -> String {
+    next_sheet_name(m, crate::tr("Hoja"))
+}
+
+fn next_sheet_name(m: &Book, base: &str) -> String {
+    // Match IronCalc's Unicode comparison in get_sheet_index_by_name.
+    let names: std::collections::HashSet<_> = m
+        .get_worksheets_properties()
+        .iter()
+        .map(|sheet| sheet.name.to_uppercase())
+        .collect();
+    (1..)
+        .map(|i| format!("{base}{i}"))
+        .find(|name| !names.contains(&name.to_uppercase()))
+        .unwrap()
+}
+/// Blank workbook for the window. Headless commands and tests keep `empty()`,
+/// so their sheet names do not depend on the interface language.
+pub fn blank() -> Book {
+    let mut model = Model::new_empty("Libro", "es", "UTC", "es").unwrap();
+    let name = format!("{}1", crate::tr("Hoja"));
+    model.rename_sheet_by_index(0, &name).unwrap();
+    Book::new(UserModel::from_model(model))
+}
 pub fn value(m: &Book, s: u32, r: i32, c: i32) -> String {
     m.get_formatted_cell_value(s, r, c).unwrap_or_default()
 }
@@ -479,6 +505,28 @@ mod tests {
         );
         m.undo().unwrap();
         assert_eq!(value(&m, 0, 3, 2), value(&sample().unwrap(), 0, 3, 2));
+    }
+    #[test]
+    fn localized_sheet_names_skip_unicode_case_collisions() {
+        for base in ["Лист", "Φύλλο", "Аркуш", "Sheet"] {
+            let mut m = empty();
+            m.rename_sheet(0, &format!("{}1", base.to_lowercase())).unwrap();
+            let name = next_sheet_name(&m, base);
+            assert_eq!(name, format!("{base}2"));
+            m.new_sheet().unwrap();
+            m.rename_sheet(1, &name).unwrap();
+            assert_eq!(next_sheet_name(&m, base), format!("{base}3"));
+        }
+    }
+
+    #[test]
+    fn blank_uses_interface_language() {
+        let mut m = blank();
+        let base = crate::tr("Hoja");
+        assert_eq!(m.get_worksheets_properties()[0].name, format!("{base}1"));
+        m.new_sheet().unwrap();
+        m.rename_sheet(1, &format!("{base}3")).unwrap();
+        assert_eq!(sheet_name(&m), format!("{base}2"));
     }
     #[test]
     fn sheets() {

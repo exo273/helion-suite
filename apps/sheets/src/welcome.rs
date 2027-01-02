@@ -3,7 +3,7 @@ use helion_core::home::{Template, show};
 
 fn workbook(i: usize) -> Res<Book> {
     match i {
-        0 => Ok(empty()),
+        0 => Ok(blank()),
         1 => sample(),
         2 => orders(),
         3 => overview(),
@@ -77,7 +77,7 @@ pub fn welcome(app: &adw::Application) {
                         let u = build(&app, m, None);
                         recovery::offer(&u)
                     }
-                    Err(e) => build(&app, empty(), None).alert(&e),
+                    Err(e) => build(&app, blank(), None).alert(&e),
                 }),
             }
         })

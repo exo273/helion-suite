@@ -545,7 +545,7 @@ impl Ui {
                 self.name.select_region(0, -1);
             }
             "Nuevo" => {
-                build(&self.app(), empty(), None);
+                build(&self.app(), blank(), None);
             }
             "Panel de ventas" => match overview() {
                 Ok(m) => {
@@ -606,10 +606,19 @@ impl Ui {
                 let mut m = self.book.borrow_mut();
                 let s = self.sheet.get();
                 let old_id = m.id(s);
+                let mut renamed = false;
                 let res = match k {
                     "Deshacer" if m.has_step(true) => m.travel(true),
                     "Rehacer" if m.has_step(false) => m.travel(false),
-                    "Nueva hoja" => m.new_sheet(),
+                    "Nueva hoja" => {
+                        let name = sheet_name(&m);
+                        m.new_sheet().and_then(|()| {
+                            let s = m.get_selected_sheet();
+                            let old = m.get_worksheets_properties()[s as usize].name.clone();
+                            renamed = old != name;
+                            m.rename_sheet(s, &name)
+                        })
+                    }
                     "Duplicar hoja" => m.duplicate_sheet(s),
                     "Eliminar hoja"
                         if m.get_worksheets_properties()
@@ -635,7 +644,7 @@ impl Ui {
                     if k == "Eliminar hoja" {
                         m.forget(old_id);
                     }
-                    m.record(1)
+                    m.record(1 + usize::from(renamed))
                 } else {
                     m.flush_send_queue();
                 }

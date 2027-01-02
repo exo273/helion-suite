@@ -1922,43 +1922,17 @@ impl<'a> Model<'a> {
     /// # }
     /// ```
     pub fn parse_reference(&self, s: &str) -> Option<CellReferenceIndex> {
-        let bytes = s.as_bytes();
-        let mut sheet_name = "".to_string();
-        let mut column = "".to_string();
-        let mut row = "".to_string();
-        let mut state = "sheet"; // "sheet", "col", "row"
-        for &byte in bytes {
-            match state {
-                "sheet" => {
-                    if byte == b'!' {
-                        state = "col"
-                    } else {
-                        sheet_name.push(byte as char);
-                    }
-                }
-                "col" => {
-                    if byte.is_ascii_alphabetic() {
-                        column.push(byte as char);
-                    } else {
-                        state = "row";
-                        row.push(byte as char);
-                    }
-                }
-                _ => {
-                    row.push(byte as char);
-                }
-            }
-        }
-        let sheet = self.get_sheet_index_by_name(&sheet_name)?;
-        let row = match row.parse::<i32>() {
-            Ok(r) => r,
-            Err(_) => return None,
-        };
+        // Keep the UTF-8 sheet name intact. Only the A1 address is ASCII.
+        let (sheet_name, address) = s.rsplit_once('!')?;
+        let sheet = self.get_sheet_index_by_name(sheet_name)?;
+        let split = address.find(|c: char| !c.is_ascii_alphabetic())?;
+        let (column, row) = address.split_at(split);
+        let row = row.parse::<i32>().ok()?;
         if !(1..=constants::LAST_ROW).contains(&row) {
             return None;
         }
 
-        let column = match utils::column_to_number(&column) {
+        let column = match utils::column_to_number(column) {
             Ok(column) => {
                 if is_valid_column_number(column) {
                     column

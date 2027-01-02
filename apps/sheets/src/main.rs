@@ -647,7 +647,7 @@ fn main() {
             welcome(a);
             return;
         }
-        let u = build(a, empty(), None);
+        let u = build(a, blank(), None);
         recovery::offer(&u);
     });
     app.connect_open(|a, files, _| {
