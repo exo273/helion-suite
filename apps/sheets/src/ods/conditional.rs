@@ -596,6 +596,7 @@ pub(super) fn load(
                         for v in min.iter_mut().chain(max) {
                             localize(v)
                         }
+                        book.settings_mut(s).odf_native_bars = true;
                     }
                     _ => (),
                 }
@@ -936,13 +937,18 @@ fn same_target_keeps_first_matching_color() {
 }
 
 #[test]
-fn calc_profile_preserves_continuous_bars_and_maps() {
+fn calc_profile_keeps_native_rules_together() {
     let mut book = overview().unwrap();
-    for _ in 0..2 {
-        let bytes = super::calc_hybrid(&book).unwrap();
+    for cycle in 0..3 {
+        let bytes = if cycle == 0 {
+            super::calc_hybrid(&book)
+        } else {
+            encode(&book)
+        }
+        .unwrap();
         let xml = unpack(&bytes, "spreadsheet").unwrap().1;
         assert_eq!(xml.matches("<calcext:data-bar ").count(), 1);
-        assert!(xml.contains("helion-scale") && !xml.contains("helion-bar"));
+        assert!(xml.contains("<calcext:color-scale>") && !xml.contains("<style:map "));
         book = read(&bytes, &|_| Ok(())).unwrap();
         assert_eq!(book.get_conditional_formatting_list(0).unwrap().len(), 2);
         let fraction = |b: &Book| {
@@ -958,4 +964,10 @@ fn calc_profile_preserves_continuous_bars_and_maps() {
         book.set_user_input(0, 2, 6, "97").unwrap();
         assert!(fraction(&book) > first && fraction(&book) - first < 0.01);
     }
+    let portable = super::hybrid(&book).unwrap();
+    let xml = unpack(&portable, "spreadsheet").unwrap().1;
+    assert!(xml.contains("helion-scale") && xml.contains("helion-bar"));
+    assert!(!xml.contains("<calcext:"));
+    let copy = read(&portable, &|_| Ok(())).unwrap();
+    assert_eq!(copy.get_conditional_formatting_list(0).unwrap().len(), 2);
 }

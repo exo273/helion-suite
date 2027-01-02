@@ -1293,7 +1293,20 @@ fn encode_mode(book: &Book, strict: bool, calc: bool) -> Res<Vec<u8>> {
     let mut pages = print::Output::default();
     for (index, sheet) in m.workbook.worksheets.iter().enumerate() {
         let s = index as u32;
-        let maps = conditional::maps::export(book, s, &mut defs, strict, calc);
+        // Calc ignores standard maps on sheets containing native rules.
+        // Keep imported continuous bars together with the other rules on
+        // that sheet. Explicit portable export always uses standard maps.
+        let native = (calc || (!strict && book.settings(s).is_some_and(|v| v.odf_native_bars)))
+            && sheet
+                .conditional_formatting
+                .iter()
+                .any(|v| matches!(v.cf_rule, ironcalc::base::cf_types::CfRule::DataBar { .. }));
+        let strict = strict && !native;
+        let maps = if native {
+            None
+        } else {
+            conditional::maps::export(book, s, &mut defs, strict)
+        };
         let snapshot = strict && !book.get_conditional_formatting_list(s)?.is_empty();
         let extras = book
             .settings(s)
@@ -1516,18 +1529,7 @@ fn encode_mode(book: &Book, strict: bool, calc: bool) -> Res<Vec<u8>> {
                     }
                     st
                 } else {
-                    let mut st = m.get_style_for_cell(s, r, c)?;
-                    // Calc fades gradient bars to white. Keep the amount
-                    // readable at both ends in the LibreOffice copy.
-                    if calc
-                        && mapped.is_some_and(|(_, rules)| rules.is_empty())
-                        && let Color::Rgb(ink) = &st.font.color
-                        && crate::styles::contrast(ink) == "#172333"
-                    {
-                        st.font.color = Color::from_rgb("#172333")?;
-                        st.fill.color = Color::from_rgb("#EFF4F8")?;
-                    }
-                    st
+                    m.get_style_for_cell(s, r, c)?
                 };
                 let extra = extras
                     .and_then(|map| map.get(&(r, c)))

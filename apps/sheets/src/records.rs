@@ -256,6 +256,7 @@ pub struct Settings {
     pub(crate) odf_filtered: Vec<Block>,
     pub(crate) odf_extra: BTreeMap<(i32, i32), crate::ods::CellExtra>,
     pub(crate) odf_visible_notes: Vec<(Block, crate::ods::notes::Note)>,
+    pub(crate) odf_native_bars: bool,
     pub(crate) odf_skip_print: bool,
     pub(crate) odf_heights: Vec<(Block, f64)>,
     pub(crate) odf_page: Option<crate::ods::print::Page>,
