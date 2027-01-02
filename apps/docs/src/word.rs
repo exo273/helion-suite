@@ -1517,7 +1517,9 @@ fn unsupported_formats() {
 fn stop_loss_before_save() {
     let mut d = Doc::default();
     d.replace(0..0, "Contenido\u{1}no válido", &Font::default());
-    assert!(checked_docx(&d).unwrap_err().contains("canceló"));
+    let error = checked_docx(&d).unwrap_err();
+    assert!(error.contains(crate::tr("Diferencias al verificar el DOCX")));
+    assert!(error.contains(crate::tr("el texto o las notas")));
 }
 
 #[test]
