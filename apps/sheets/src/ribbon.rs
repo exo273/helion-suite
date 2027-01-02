@@ -856,7 +856,7 @@ impl Ui {
                     .get_all_cells()
                     .into_iter()
                     .filter(|i| {
-                        i.index == s && value(&m, s, i.row, i.column).to_lowercase().contains(&q)
+                        i.index == s && book::matches_search(&m, s, i.row, i.column, &q)
                     })
                     .map(|i| (i.row, i.column))
                     .min_by_key(|v| (*v <= p, *v));

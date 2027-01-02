@@ -50,7 +50,7 @@ pub(crate) fn apply(d: &gtk::Window, b: &Row, title: &str, f: impl Fn() -> Res<(
     d.present()
 }
 pub(crate) fn heading(m: &Book, s: u32, r: i32, c: i32) -> String {
-    let t = value(m, s, r, c);
+    let t = book::shown(m, s, r, c);
     let short: String = t.chars().take(20).collect();
     if short.is_empty() {
         col(c)
@@ -257,9 +257,21 @@ impl Ui {
         all.append(&yes);
         all.append(&no);
         body.append(&all);
-        let values: BTreeSet<_> = (f.block.top + 1..=f.block.bottom)
-            .map(|r| value(&m, s, r, c))
-            .collect();
+        // Filters persist engine keys. A literal and an error can share a key.
+        let mut labels = std::collections::BTreeMap::<String, BTreeSet<String>>::new();
+        for r in f.block.top + 1..=f.block.bottom {
+            let raw = value(&m, s, r, c);
+            let display = if raw.starts_with('#') {
+                book::shown(&m, s, r, c)
+            } else {
+                raw.clone()
+            };
+            labels.entry(raw).or_default().insert(display);
+        }
+        let values: BTreeSet<_> = labels.keys().cloned().collect();
+        let labels = Rc::new(labels.into_iter().map(|(key, names)| {
+            (key, names.into_iter().collect::<Vec<_>>().join(" / "))
+        }).collect::<std::collections::BTreeMap<_, _>>());
         let choices = Rc::new(RefCell::new(
             f.keep.get(&c).cloned().unwrap_or_else(|| values.clone()),
         ));
@@ -270,6 +282,7 @@ impl Ui {
         body.append(&count);
         let render = Rc::new({
             let values = values.clone();
+            let labels = labels.clone();
             let choices = choices.clone();
             move |q: &str| {
                 while let Some(w) = rows.first_child() {
@@ -278,7 +291,7 @@ impl Ui {
                 let q = q.to_lowercase();
                 let matched = values
                     .iter()
-                    .filter(|v| v.to_lowercase().contains(&q))
+                    .filter(|v| labels[*v].to_lowercase().contains(&q))
                     .collect::<Vec<_>>();
                 count.set_text(&format!(
                     "{} {} {} {}",
@@ -287,7 +300,7 @@ impl Ui {
                 ));
                 for v in matched.into_iter().take(250) {
                     let item =
-                        gtk::CheckButton::with_label(if v.is_empty() { tr("(Vacías)") } else { v });
+                        gtk::CheckButton::with_label(if v.is_empty() { tr("(Vacías)") } else { &labels[v] });
                     item.set_active(choices.borrow().contains(v));
                     let key = v.clone();
                     let set = choices.clone();
@@ -308,11 +321,12 @@ impl Ui {
         for (button, on) in [(yes, true), (no, false)] {
             let choices = choices.clone();
             let values = values.clone();
+            let labels = labels.clone();
             let render = render.clone();
             let search = search.clone();
             button.connect_clicked(move |_| {
                 let q = search.text().to_lowercase();
-                for v in values.iter().filter(|v| v.to_lowercase().contains(&q)) {
+                for v in values.iter().filter(|v| labels[*v].to_lowercase().contains(&q)) {
                     if on {
                         choices.borrow_mut().insert(v.clone());
                     } else {
