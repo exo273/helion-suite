@@ -301,3 +301,28 @@ fn neutral_character_edges_only_override_inherited_edges() {
     assert!(!font_style(&f, false).contains("loext:"));
     assert!(font_style(&f, true).contains("loext:border="));
 }
+
+impl Edges {
+    // Writer reserves the full stroke and the horizontal shadow in a text frame.
+    pub(super) fn frame_width(&self) -> Option<f64> {
+        let m = self.0.as_ref()?;
+        let mut width = 0.;
+        for side in ["left", "right"] {
+            for key in ["padding", "border"] {
+                if let Some(value) = m
+                    .get(&format!("loext:{key}-{side}"))
+                    .or_else(|| m.get(&format!("loext:{key}")))
+                    && value != "none"
+                {
+                    width += length(value.split_whitespace().next()?)?.max(0.);
+                }
+            }
+        }
+        if let Some(shadow) = m.get("loext:shadow")
+            && shadow != "none"
+        {
+            width += length(shadow.split_whitespace().nth(1)?)?.abs();
+        }
+        Some(width)
+    }
+}

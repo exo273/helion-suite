@@ -2090,3 +2090,10 @@ impl Book {
         }
     }
 }
+
+pub(crate) fn run_width(text: &str, font: &Font) -> f64 {
+    let layout = Layout::new(&context());
+    layout.set_font_description(Some(&desc(font)));
+    layout.set_text(text);
+    unit(layout.size().0)
+}

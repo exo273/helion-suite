@@ -1048,6 +1048,7 @@ fn writer_metrics_only_when_requested() {
 pub fn open(path: &Path) -> Result<Doc> {
     let bytes = fs::read(path).map_err(err)?;
     let (mut z, xml) = unpack(&bytes, "text")?;
+    let xml = hybrid::unbox(xml)?;
     let source = Document::parse(&xml).map_err(err)?;
     let defs = if z.index_for_name("styles.xml").is_some() {
         String::from_utf8(part(&mut z, "styles.xml")?).map_err(err)?
@@ -1379,6 +1380,19 @@ pub fn open(path: &Path) -> Result<Doc> {
                     .and_then(|c| c.children().find(|v| v.has_tag_name("p")))
                 {
                     apply(&styles, attr(first, "style-name"), &mut p, 0);
+                }
+                // Empty table rows use their text span to set the line metrics.
+                // With no glyphs the tab separators carry the font on re-export.
+                if !n
+                    .descendants()
+                    .any(|v| v.is_text() && !v.text().unwrap_or_default().trim().is_empty())
+                    && let Some(span) = n
+                        .descendants()
+                        .find(|v| v.has_tag_name("span") && !v.has_children())
+                {
+                    let mut metrics = p.clone();
+                    apply(&styles, attr(span, "style-name"), &mut metrics, 0);
+                    p.font = metrics.font;
                 }
                 let mut covered = 0;
                 let mut physical = 0;

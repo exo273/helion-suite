@@ -14,15 +14,49 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
     }
     let doc = Document::parse(xml).map_err(err)?;
     let mut edits = Vec::new();
+    let mut runs = HashMap::<_, Vec<_>>::new();
+    if hybrid && xml.contains("loext:border") {
+        for span in doc.descendants().filter(|n| n.has_tag_name("span")) {
+            runs.entry(attr(span, "style-name")).or_default().push(span);
+        }
+    }
+    let mut boxes = String::new();
     let mut vertical = std::collections::HashSet::new();
     for n in doc.descendants().filter(Node::is_element) {
         if !hybrid && n.has_tag_name("text-properties") {
             continue;
         }
+        let mut boxed = false;
         if n.has_tag_name("text-properties") {
             let mut edges = Edges::default();
             edges.merge(n);
             let attrs = edges.xml();
+            let key = attr(n.parent().unwrap(), "name");
+            if attrs.contains("loext:border")
+                && !edges.neutral()
+                && let Some(spans) = runs.get(key)
+                && let Some(widths) = spans
+                    .iter()
+                    .map(|s| box_width(*s, n, &edges))
+                    .collect::<Option<Vec<_>>>()
+            {
+                boxed = true;
+                let props = attrs
+                    .replace(" loext:shadow=", " style:shadow=")
+                    .replace(" loext:border-line-width", " style:border-line-width")
+                    .replace(" loext:", " fo:");
+                boxes += &format!(
+                    r#"<style:style style:name="HelionRunBox{key}" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties{props} fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" fo:background-color="transparent" draw:fill="none" draw:auto-grow-width="true" draw:auto-grow-height="true"/></style:style>"#
+                );
+                for (span, width) in spans.iter().zip(widths) {
+                    let r = span.range();
+                    edits.push((r.start..r.start,format!(r#"<draw:frame draw:style-name="HelionRunBox{key}" text:anchor-type="as-char" svg:width="{width:.2}pt"><draw:text-box fo:min-height="1pt"><text:p text:style-name="HelionRunInner">"#)));
+                    edits.push((
+                        r.end..r.end,
+                        "</text:p></draw:text-box></draw:frame>".into(),
+                    ));
+                }
+            }
             if !attrs.is_empty() {
                 let pos = n.range().start;
                 edits.push((
@@ -63,7 +97,8 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
                 }
                 _ if !hybrid && !n.has_tag_name("text-properties") => continue,
                 "border" | "border-bottom"
-                    if attr(n, "text-underline-style").is_empty()
+                    if !boxed
+                        && attr(n, "text-underline-style").is_empty()
                         && (a.name() == "border-bottom" || attr(n, "border-bottom").is_empty()) =>
                 {
                     if let Some(color) = a.value().split_whitespace().find(|s| s.starts_with('#')) {
@@ -83,6 +118,13 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
             }
             edits.push((a.range(), replacement));
         }
+    }
+    if !boxes.is_empty() {
+        let pos = xml
+            .find("</office:automatic-styles>")
+            .ok_or("ODF · styles")?;
+        boxes += r#"<style:style style:name="HelionRunInner" style:family="paragraph"><style:paragraph-properties fo:margin-right="-1pt"/></style:style>"#;
+        edits.push((pos..pos, boxes));
     }
     if !vertical.is_empty() {
         let pos = xml
@@ -117,4 +159,90 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
     }
     result += &xml[from..];
     Ok(result)
+}
+
+// Limit inline boxes to short, plain runs. Fields, multi-line text, and runs
+// inside floating objects need normal line breaking and keep the fallback.
+fn box_width(span: Node, props: Node, edges: &Edges) -> Option<f64> {
+    if !span.parent()?.has_tag_name("p")
+        || !span.parent()?.parent()?.has_tag_name("text")
+        || !attr(props, "text-rotation-angle").is_empty()
+    {
+        return None;
+    }
+    let mut text = String::new();
+    for child in span.children() {
+        if child.is_text() {
+            text += child.text()?
+        } else if child.has_tag_name("s") && attr(child, "c").is_empty() {
+            text.push(' ')
+        } else {
+            return None;
+        }
+    }
+    if text.is_empty() || text.len() > 96 || text.contains(['\n', '\t']) {
+        return None;
+    }
+    let font = Font {
+        family: attr(props, "font-family").into(),
+        size: length(attr(props, "font-size"))?,
+        bold: attr(props, "font-weight") == "bold",
+        italic: attr(props, "font-style") == "italic",
+        ..Default::default()
+    };
+    let width = crate::layout::run_width(&text, &font) + edges.frame_width()?;
+    (1.0..=180.).contains(&width).then_some(width)
+}
+
+// Only unwrap the exact single-run structure we emit. Preserve edits made
+// in other readers that add more content to the frame.
+pub(super) fn unbox(xml: String) -> Result<String> {
+    if !xml.contains("HelionRunBox") {
+        return Ok(xml);
+    }
+    let doc = Document::parse(&xml).map_err(err)?;
+    let mut out = String::new();
+    let mut start = 0;
+    for n in doc.descendants().filter(|n| n.has_tag_name("frame")) {
+        if n.range().start < start || !attr(n, "style-name").starts_with("HelionRunBox") {
+            continue;
+        }
+        let only = |node: Node<'_, '_>| node.children().count() == 1;
+        if only(n)
+            && let Some(b) = n.first_child()
+            && b.has_tag_name("text-box")
+            && only(b)
+            && let Some(p) = b.first_child()
+            && attr(p, "style-name") == "HelionRunInner"
+            && only(p)
+            && let Some(span) = p.first_child()
+            && span.has_tag_name("span")
+            && attr(n, "style-name") == format!("HelionRunBox{}", attr(span, "style-name"))
+        {
+            out += &xml[start..n.range().start];
+            out += &xml[span.range()];
+            start = n.range().end;
+        }
+    }
+    out += &xml[start..];
+    Ok(out)
+}
+
+#[test]
+fn strict_boxed_text_remains_a_run() {
+    let xml = content(
+        "text",
+        r##"<style:style style:name="T1" style:family="text"><style:text-properties xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" loext:border="1pt solid #336699" loext:padding="2pt" fo:font-size="12pt" fo:font-family="Liberation Serif"/></style:style>"##,
+        r#"<text:p><text:span text:style-name="T1">A<text:s/>B</text:span></text:p>"#,
+    );
+    let boxed = convert(&xml).unwrap();
+    assert!(boxed.contains("HelionRunBoxT1") && boxed.contains("fo:border="));
+    assert!(!boxed.contains("loext:border") && !boxed.contains("text-underline-style"));
+    let edited = boxed.replace("A<text:s/>B", "C");
+    let restored = unbox(edited).unwrap();
+    assert!(restored.contains(r#"<text:p><text:span text:style-name="T1">C</text:span></text:p>"#));
+    let more = boxed.replace("</draw:text-box>", "<text:p>More</text:p></draw:text-box>");
+    assert_eq!(unbox(more.clone()).unwrap(), more);
+    let long = convert(&xml.replace("A<text:s/>B", &"W".repeat(120))).unwrap();
+    assert!(long.contains("text-underline-style") && !long.contains("HelionRunBox"));
 }
