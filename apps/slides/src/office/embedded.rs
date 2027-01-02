@@ -146,6 +146,17 @@ fn notation(n: N, depth: usize) -> Option<String> {
     if depth > 32 || n.tag_name().namespace() != Some(MATH) {
         return None;
     }
+    // Only unwrap the relative size adjustment on our symmetric inline
+    // layout. Never discard arbitrary user-supplied MathML styling.
+    if n.has_tag_name((MATH, "mstyle"))
+        && n.attributes().len() == 1
+        && n.attribute("mathsize") == Some("101%")
+        && let Some(row) = n.first_element_child()
+        && row.next_sibling_element().is_none()
+        && padded_body(row).is_some()
+    {
+        return notation(row, depth + 1);
+    }
     if let Some(body) = padded_body(n) {
         let mut text = String::new();
         for child in body {
@@ -621,7 +632,11 @@ pub(super) fn write(
                     .as_ref()
                     .is_some_and(|p| p.math_padding && p.current(o))
             {
-                format!(r#"<mrow><mspace width="0.5em"/>{tokens}<mspace width="0.5em"/></mrow>"#)
+                // Compensate for Impress fitting the inline glyphs to the
+                // padded frame. Keep the source font size and frame unchanged.
+                format!(
+                    r#"<mstyle mathsize="101%"><mrow><mspace width="0.5em"/>{tokens}<mspace width="0.5em"/></mrow></mstyle>"#
+                )
             } else {
                 tokens
             };
@@ -759,6 +774,22 @@ fn padded_equation_uses_current_math() {
     assert!(read(&formula.replacen("0.5em", "2em", 1), &mut obj).is_none());
 }
 #[test]
+fn scaled_padding_preserves_the_edited_formula_only() {
+    let mut obj = Obj::new("text", 0., 0., 50., 20.);
+    let formula = format!(
+        r#"<math xmlns="{MATH}"><semantics><mstyle mathsize="101%"><mrow><mspace width="0.5em"/><mi>b</mi><mo>=</mo><mn>27</mn><mspace width="0.5em"/></mrow></mstyle><annotation encoding="StarMath 5.0">stale</annotation></semantics></math>"#
+    );
+    read(&formula, &mut obj).unwrap();
+    assert_eq!(obj.text, "b=27");
+    for other in [
+        formula.replace("101%", "120%"),
+        formula.replace("<mspace width=\"0.5em\"/>", ""),
+        formula.replace("</mstyle>", "<mi>z</mi></mstyle>"),
+    ] {
+        assert!(read(&other, &mut obj).is_none());
+    }
+}
+#[test]
 fn editable_objects() {
     let mut d = Deck::default();
     let mut o = Obj::new("text", 12., 14., 230., 80.);
@@ -792,6 +823,10 @@ fn editable_objects() {
         assert_eq!(part.contains("ObjectReplacements/"), expected == "a=3");
         let spaces = if expected == "a=3" { 2 } else { 0 };
         assert_eq!(part.matches("<mspace ").count(), spaces);
+        assert_eq!(
+            part.matches(r#"<mstyle mathsize="101%">"#).count(),
+            spaces / 2
+        );
         let reopened = super::read(&path).unwrap();
         assert_eq!(reopened.slides[0].objects[0].text, expected);
         let mut second = ZipWriter::new(Cursor::new(vec![]));
