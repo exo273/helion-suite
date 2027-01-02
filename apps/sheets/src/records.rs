@@ -166,6 +166,8 @@ pub struct Filter {
 }
 #[derive(Default, Clone)]
 pub struct Settings {
+    // Preserve OOXML protection flags and password metadata per worksheet.
+    pub(crate) xlsx_protection: Option<Vec<(String, String)>>,
     pub(crate) odf_shapes: Vec<crate::ods::shapes::Shape>,
     pub(crate) odf_charts: Vec<crate::ods::graphs::SheetChart>,
     pub(crate) odf_filtered: Vec<Block>,

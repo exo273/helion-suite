@@ -217,6 +217,15 @@ fn patch(m: &Book, s: u32, mut text: String, extra: &mut drawing::Parts) -> Stri
             text.insert_str(i, ext);
         }
     }
+    // Insert last so the filter patch above cannot precede sheetProtection.
+    if let Some(attributes) = &d.xlsx_protection {
+        let mut tag = String::from("<sheetProtection");
+        for (name, value) in attributes {
+            tag.push_str(&format!(" {name}=\"{}\"", xml(value)));
+        }
+        tag.push_str("/>");
+        text = text.replacen("</sheetData>", &format!("</sheetData>{tag}"), 1);
+    }
     text
 }
 pub fn write(m: &Book, bytes: Vec<u8>, filename: &str) -> Res<Vec<u8>> {
@@ -382,6 +391,17 @@ pub fn write(m: &Book, bytes: Vec<u8>, filename: &str) -> Res<Vec<u8>> {
 }
 pub(crate) fn parse_sheet(m: &mut Book, s: u32, t: &str) -> Res<()> {
     let doc = Document::parse(t).map_err(err)?;
+    let root = doc.root_element();
+    if let Some(node) = root.children().find(|n| {
+        n.has_tag_name("sheetProtection") && n.tag_name().namespace() == root.tag_name().namespace()
+    }) {
+        m.settings_mut(s).xlsx_protection = Some(
+            node.attributes()
+                .filter(|a| a.namespace().is_none())
+                .map(|a| (a.name().to_owned(), a.value().to_owned()))
+                .collect(),
+        );
+    }
     for n in doc
         .descendants()
         .filter(|n| n.has_tag_name("dataValidation"))
@@ -593,7 +613,7 @@ pub fn read(m: &mut Book, bytes: &[u8], stage: &crate::book::Progress<'_>) -> Re
         if t.contains("drawing") {
             drawing::read(m, i as u32, &mut pending, &path, &t, &mut read)
         }
-        if t.contains("dataValidation") || t.contains("autoFilter") {
+        if t.contains("dataValidation") || t.contains("autoFilter") || t.contains("sheetProtection") {
             parse_sheet(m, i as u32, &t)?
         }
     }
@@ -894,5 +914,34 @@ fn require_consistent_regional_evidence() {
         assert_eq!(copy.us_text_numbers(), us);
         assert_eq!(value(&copy, 0, 1, 1), if us { "1000" } else { "1" });
         assert!(copy.number_warning.is_none());
+    }
+}
+
+#[test]
+fn worksheet_protection_survives_xlsx_roundtrip() {
+    let mut original = empty();
+    original.new_sheet().unwrap();
+    parse_sheet(&mut original, 0, r#"<x:worksheet xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+        <x:sheetData/><x:sheetProtection sheet="1" objects="1" scenarios="1" password="ABCD" sort="0"/>
+    </x:worksheet>"#).unwrap();
+    let mut book = decode(&encode(&original).unwrap()).unwrap();
+    book.set_user_input(0, 3, 1, "edited").unwrap();
+    let mut zip = ZipArchive::new(Cursor::new(encode(&book).unwrap())).unwrap();
+    for i in 1..=2 {
+        let mut text = String::new();
+        zip.by_name(&format!("xl/worksheets/sheet{i}.xml")).unwrap()
+            .read_to_string(&mut text).unwrap();
+        let doc = Document::parse(&text).unwrap();
+        let nodes: Vec<_> = doc.root_element().children()
+            .filter(|n| n.has_tag_name("sheetProtection")).collect();
+        if i == 1 {
+            assert_eq!(nodes.len(), 1);
+            assert!(nodes[0].prev_sibling_element().unwrap().has_tag_name("sheetData"));
+            assert_eq!(nodes[0].attribute("password"), Some("ABCD"));
+            assert_eq!(nodes[0].attribute("sort"), Some("0"));
+            assert_eq!(nodes[0].attribute("sheet"), Some("1"));
+        } else {
+            assert!(nodes.is_empty());
+        }
     }
 }
