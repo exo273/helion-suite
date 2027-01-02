@@ -12,6 +12,9 @@ import time
 import uuid
 
 
+FIXTURES = ("charborder.odt", "math.odp", "fdo77027.odp", "conditional.ods")
+
+
 def require(ok, message):
     if not ok:
         raise RuntimeError(message)
@@ -52,7 +55,15 @@ def exercise(pipe, source, output):
         require(doc is not None, f"Cannot open {path}")
         return doc
 
-    for name in ("math.odp", "fdo77027.odp", "conditional.ods"):
+    def find_frame(doc, text):
+        frames = doc.TextFrames
+        for key in frames.ElementNames:
+            frame = frames.getByName(key)
+            if frame.String == text:
+                return frame
+        raise RuntimeError(f"Missing editable text frame containing {text!r}")
+
+    for name in FIXTURES:
         out = output / name
         doc = load(source / name)
         try:
@@ -60,6 +71,12 @@ def exercise(pipe, source, output):
                 formula = doc.DrawPages[0][0].Model
                 require(formula.Formula.strip(), f"Empty formula in {name}")
                 formula.Formula = "b = 27"
+            elif name.endswith(".odt"):
+                frame = find_frame(doc, "Character prop")
+                cursor = frame.createTextCursor()
+                cursor.gotoEnd(False)
+                require(cursor.goLeft(1, True), "Missing final character")
+                cursor.String = "ps"
             else:
                 sheet = doc.Sheets.getByName("Orders")
                 require(sheet.getCellRangeByName("F2").Value == 96, "Expected F2 = 96")
@@ -76,6 +93,8 @@ def exercise(pipe, source, output):
             if name.endswith(".odp"):
                 expression = saved.DrawPages[0][0].Model.Formula
                 require("".join(expression.split()) == "b=27", expression)
+            elif name.endswith(".odt"):
+                find_frame(saved, "Character props")
             else:
                 cell = saved.Sheets.getByName("Orders").getCellRangeByName("F2")
                 require(cell.Formula.startswith("=") and cell.Value == 480, cell.Formula)
@@ -97,7 +116,7 @@ def run(office, source, output):
     output.mkdir()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        for name in ("math.odp", "fdo77027.odp", "conditional.ods"):
+        for name in FIXTURES:
             shutil.copyfile(source / name, root / name)
         pipe = "helion" + uuid.uuid4().hex
         process = subprocess.Popen([
