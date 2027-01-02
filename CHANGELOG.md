@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.63 · OpenDocument strict saves
+
+- Slides preserves current equation previews alongside inline MathML. Keep the default profile for editing in Impress.
+- Docs measures short bordered runs in editable frames and keeps bullet and empty-row fonts.
+- Sheets adapts dynamic shading to the source background and restores header and footer fonts.
+- [Strict audit](docs/OPENDOCUMENT.md) matched 197/199 pages and validated 118/118 files in both save cycles.
+
 ## 1.0.0-rc.62 · OpenDocument save profiles
 
 - Docs preserves vertical text alignment, rounded table frames and native Writer character borders.

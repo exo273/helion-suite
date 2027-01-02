@@ -2,6 +2,10 @@
 
 [English](WHATS_NEW.md) · [Historial](../CHANGELOG.md) · [Pruebas](VALIDATION.md)
 
+## RC63 · Más fidelidad en OpenDocument estricto
+
+Los dos guardados estrictos reprodujeron 197 de 199 páginas, incluidas todas las de Slides. Para editar ecuaciones en Impress conviene mantener el perfil predeterminado. Consulta el [informe](RC63.es.md).
+
 ## RC62 · Elige cómo guardar archivos OpenDocument
 
 El perfil predeterminado conserva los bordes de Writer y las barras de datos de Calc. Si necesitas XML estricto, activa **Guardar en ODF 1.3 estricto** en **Configuración → Estilos**. Pueden cambiar los bordes, las barras y las ecuaciones. Consulta la [comparación de perfiles](RC62.es.md).

@@ -2,6 +2,10 @@
 
 [Español](WHATS_NEW.es.md) · [Changelog](../CHANGELOG.md) · [Test results](VALIDATION.md)
 
+## RC63 · More accurate strict OpenDocument saves
+
+Both strict saves matched 197 of 199 pages, including every Slides page. Keep the default profile for editing equations in Impress. See the [validation results](OPENDOCUMENT.md).
+
 ## RC62 · Choose how to save OpenDocument files
 
 The default profile preserves Writer borders and Calc data bars. For workflows requiring strict XML, enable **Save in strict ODF 1.3** in **Settings → Styles**. This can change borders, data bars and equations. See the [two-profile comparison](OPENDOCUMENT.md).

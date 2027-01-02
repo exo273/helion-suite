@@ -1,4 +1,10 @@
-# OpenDocument validation · RC62
+# OpenDocument validation · RC63
+
+[Report in Spanish](RC63.es.md) · [Both save cycles](rc63-audit.csv)
+
+Strict mode passed ODF 1.3 XML checks for all 118 files and matched 197/199 pages in both cycles. Docs matched 58/59, Sheets 64/65 and Slides 75/75. Character borders and data bars still differ. Helion keeps inline equations editable. Impress dropped their MathML when resaving both examples, so the fidelity profile remains the default.
+
+## RC62 archive
 
 [Report in Spanish](RC62.es.md) · [Per-file audit](rc62-audit.csv)
 
