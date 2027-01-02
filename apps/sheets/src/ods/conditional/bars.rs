@@ -293,7 +293,7 @@ impl Live {
             b,
             range: esc(&ranges::address(book, s, b)),
             // Offset the plot inset and leave space for right-aligned values.
-            w: width - 14.,
+            w: width - 7.,
             h: height,
             pos: rgb(positive_color)?,
             neg: rgb(negative_color)?,
@@ -329,10 +329,10 @@ impl Live {
         let defs = format!(
             r#"
 <style:style style:name="blank" style:family="chart"><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
-<style:style style:name="axis" style:family="chart"><style:chart-properties chart:display-label="false" chart:reverse-direction="true" chart:gap-width="2"/><style:graphic-properties draw:stroke="none"/></style:style>
-<style:style style:name="value" style:family="chart"><style:chart-properties chart:display-label="false" chart:minimum="0" chart:gap-width="2"/><style:graphic-properties draw:stroke="none"/></style:style>
-<style:style style:name="plot" style:family="chart"><style:chart-properties chart:auto-size="false" chart:auto-position="false" chart:vertical="true" chart:gap-width="2" chart:data-label-number="none"/><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
-<style:style style:name="series" style:family="chart"><style:chart-properties chart:data-label-number="none"/><style:graphic-properties draw:opacity="85%" {paint} draw:fill-color="{pos}" draw:stroke="none"/></style:style>
+<style:style style:name="axis" style:family="chart"><style:chart-properties chart:display-label="false" chart:reverse-direction="true" chart:gap-width="0"/><style:graphic-properties draw:stroke="none"/></style:style>
+<style:style style:name="value" style:family="chart"><style:chart-properties chart:display-label="false" chart:minimum="0" chart:gap-width="0"/><style:graphic-properties draw:stroke="none"/></style:style>
+<style:style style:name="plot" style:family="chart"><style:chart-properties chart:auto-size="false" chart:auto-position="false" chart:vertical="true" chart:gap-width="0" chart:data-label-number="none"/><style:graphic-properties draw:fill="none" draw:stroke="none"/></style:style>
+<style:style style:name="series" style:family="chart"><style:chart-properties chart:data-label-number="none"/><style:graphic-properties draw:opacity="91%" {paint} draw:fill-color="{pos}" draw:stroke="none"/></style:style>
 "#
         );
         let plot = format!(
