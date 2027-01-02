@@ -61,6 +61,21 @@ pub(crate) fn import(path: &Path, stage: &Progress<'_>) -> Res<Book> {
         csv_book(&bytes, ext == "tsv", stage)
     }
 }
+// Capture the version before reading, never after parsing or waiting for GTK.
+// A missing version means we can only offer Save As for the imported book.
+fn open_versioned(path: &Path, stage: &Progress<'_>) -> Res<(Book, Option<String>)> {
+    let stamp = gio::File::for_path(path)
+        .query_info(
+            gio::FILE_ATTRIBUTE_ETAG_VALUE,
+            gio::FileQueryInfoFlags::NONE,
+            gio::Cancellable::NONE,
+        )
+        .ok()
+        .and_then(|info| info.etag())
+        .map(|v| v.to_string());
+    Ok((import(path, stage)?, stamp))
+}
+
 pub fn open(app: &adw::Application, path: PathBuf) {
     if let Some(u) = OPEN.with_borrow(|v| {
         v.iter()
@@ -116,7 +131,7 @@ pub fn start(
     let now = Instant::now();
     let file = path.clone();
     let task = gio::spawn_blocking(move || {
-        import(&file, &|s| {
+        open_versioned(&file, &|s| {
             send.send(s).map_err(|_| "Cancelado".to_string())
         })
     });
@@ -133,11 +148,13 @@ pub fn start(
             return;
         }
         match result {
-            Ok(m) => {
+            Ok((m, etag)) => {
                 // Sheets writes XLSX and ODS, so Save writes those files in place.
                 // Other formats and recovered drafts keep the save-a-copy flow.
-                let in_place =
-                    draft.is_none() && save_format::extension(&path, &["xlsx", "ods"]).is_some();
+                let in_place = draft.is_none()
+                    && etag.is_some()
+                    && m.macros.is_none()
+                    && save_format::extension(&path, &["xlsx", "ods"]).is_some();
                 let source = match &draft {
                     Some(d) => d.source(),
                     None => {
@@ -149,16 +166,6 @@ pub fn start(
                 };
                 let u = build(&app, m, source.filter(|_| !in_place));
                 if in_place {
-                    // Save refuses to write if another program changed the file.
-                    let etag = gio::File::for_path(&path)
-                        .query_info(
-                            gio::FILE_ATTRIBUTE_ETAG_VALUE,
-                            gio::FileQueryInfoFlags::NONE,
-                            gio::Cancellable::NONE,
-                        )
-                        .ok()
-                        .and_then(|i| i.etag())
-                        .map(|v| v.to_string());
                     u.stamp.replace(etag);
                     u.path.replace(Some(path));
                     u.caption();
@@ -369,7 +376,9 @@ impl Ui {
         }
         let file = gio::File::for_path(&path);
         let expected = if self.path.borrow().as_ref() == Some(&path) {
-            self.stamp.borrow().clone()
+            Some(self.stamp.borrow().clone().ok_or_else(|| {
+                tr("Guarda una copia con otro nombre para proteger el original.").to_string()
+            })?)
         } else {
             None
         };
@@ -635,4 +644,31 @@ fn save_writes_opened_xlsx_in_place() {
     u.allow_close.set(true);
     u.win.close();
     fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn changes_during_import_do_not_authorize_overwriting_newer_bytes() {
+    let path = std::env::temp_dir().join(format!("{}.xlsx", glib::uuid_string_random()));
+    let original = encode(&empty()).unwrap();
+    let mut newer = empty();
+    newer.set_user_input(0, 1, 1, "external").unwrap();
+    let changed = encode(&newer).unwrap();
+    fs::write(&path, &original).unwrap();
+    let file = gio::File::for_path(&path);
+    let (book, stamp) = open_versioned(&path, &|stage| {
+        if stage == "Leyendo hojas y fórmulas…" {
+            // The reader already has its byte snapshot, but has not decoded it.
+            std::thread::sleep(Duration::from_millis(1100));
+            fs::write(&path, &changed).unwrap();
+        }
+        Ok(())
+    }).unwrap();
+    assert_eq!(value(&book, 0, 1, 1), "");
+    let error = file.replace_contents(
+        &original, Some(&stamp.unwrap()), true, gio::FileCreateFlags::PRIVATE,
+        gio::Cancellable::NONE,
+    ).unwrap_err();
+    assert!(error.matches(gio::IOErrorEnum::WrongEtag));
+    assert_eq!(fs::read(&path).unwrap(), changed);
+    fs::remove_file(path).unwrap();
 }
