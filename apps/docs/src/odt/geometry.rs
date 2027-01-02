@@ -310,7 +310,9 @@ pub(super) fn read(n: Node, styles: &Styles, paper: &Paper, default_fill: &str) 
         "round-rectangle"
     } else {
         let geo = n.children().find(|v| v.has_tag_name("enhanced-geometry"))?;
-        if block_shape(n) && attr(geo, "type") == "round-rectangle" {
+        if (block_shape(n) || n.next_sibling_element().and_then(backing) == Some(n))
+            && attr(geo, "type") == "round-rectangle"
+        {
             "round-rectangle"
         } else {
             path(attr(geo, "type"))?.0
@@ -604,10 +606,35 @@ pub(crate) struct Container {
     pub(super) id: usize,
     shape: Shape,
     geometry: String,
+    margin_table: bool,
+}
+
+// The shape carries the original geometry. The adjacent transparent frame
+// is a layout surface, not a second copy of the table.
+pub(super) fn backing<'a, 'b>(n: Node<'a, 'b>) -> Option<Node<'a, 'b>> {
+    if !n.has_tag_name("frame") || n.first_child()?.pi()?.target != "helion-container" {
+        return None;
+    }
+    let prev = n.prev_sibling_element()?;
+    (prev.has_tag_name("custom-shape")
+        && attr(prev, "name").strip_prefix("Helion.back.") == Some(attr(n, "style-name"))
+        && !prev
+            .descendants()
+            .any(|v| v.has_tag_name("p") || v.has_tag_name("table")))
+    .then_some(prev)
 }
 impl Container {
     pub(super) fn read(n: Node, styles: &Styles, paper: &Paper, fill: &str) -> Option<Self> {
-        let shape = read(n, styles, paper, fill)?;
+        let shape = read(backing(n).unwrap_or(n), styles, paper, fill)?;
+        let margin_table = backing(n).is_some()
+            || n.children().any(|t| {
+                t.has_tag_name("table")
+                    && styles.get(attr(t, "style-name")).is_some_and(|s| {
+                        s.children().any(|p| {
+                            p.has_tag_name("table-properties") && attr(p, "align") == "margins"
+                        })
+                    })
+            });
         if shape.kind != "round-rectangle" {
             return None;
         }
@@ -681,6 +708,7 @@ impl Container {
             id: n.range().start,
             shape,
             geometry,
+            margin_table,
         })
     }
     pub(super) fn wrap(
@@ -702,7 +730,51 @@ impl Container {
             &mut frame,
             styles,
         );
-        *body += &frame.replacen("<draw:custom-shape", "<draw:frame", 1);
+        let [x, y, w, h] = self.shape.placed(paper).rect;
+        let available = paper.w - paper.margins[0] - paper.margins[2];
+
+        if self.margin_table
+            && self.shape.transform.is_empty()
+            && !self.shape.page_relative
+            && !self.shape.page_x
+            && !self.shape.bottom
+            && !self.shape.content_left
+            && available > 0.
+            && w > 0.
+            && h > 0.
+        {
+            // Writer measures a margins-aligned table in the page text area,
+            // even when the surrounding shape is narrower. Keep the outline
+            // independent so that the nested table can extend past it.
+            let corner = self
+                .geometry
+                .split_once("draw:modifiers=\"")
+                .and_then(|(_, v)| v.split('"').next()?.parse::<f64>().ok())
+                .filter(|v| v.is_finite())
+                .unwrap_or(3600.)
+                .clamp(0., 10800.)
+                / 21600.;
+            let inset =
+                (w.min(h) * corner * (1. - std::f64::consts::FRAC_1_SQRT_2) + 1.6).min(w / 2.);
+            let width = w.max(available + inset);
+            *body += &frame.replacen(
+                "<draw:custom-shape",
+                &format!(r#"<draw:custom-shape draw:name="Helion.back.Content{i}""#),
+                1,
+            );
+            *body += &self.geometry;
+            *body += "</draw:custom-shape>";
+            *styles += &format!(
+                r#"<style:style style:name="Content{i}" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties draw:fill="none" draw:opacity="0%" draw:stroke="none" fo:padding-left="{inset}pt" fo:padding-right="0pt" fo:padding-top="{inset}pt" fo:padding-bottom="{inset}pt" fo:border="none" draw:textarea-vertical-align="middle" draw:auto-grow-height="false" style:wrap="run-through" style:run-through="foreground" style:vertical-pos="from-top" style:vertical-rel="paragraph" style:horizontal-pos="from-left" style:horizontal-rel="paragraph"/></style:style>"#
+            );
+            *body += &format!(
+                r#"<draw:frame draw:style-name="Content{i}" text:anchor-type="paragraph" draw:z-index="{}" svg:x="{x}pt" svg:y="{}pt" svg:width="{width}pt" svg:height="{h}pt">"#,
+                self.shape.z.saturating_add(1),
+                y - 0.05
+            );
+        } else {
+            *body += &frame.replacen("<draw:custom-shape", "<draw:frame", 1);
+        }
         *body += &format!(
             "<?helion-container {}?><draw:text-box>",
             gtk::glib::base64_encode(self.geometry.as_bytes())
@@ -716,7 +788,7 @@ impl Container {
 fn editable_table_in_rounded_frame() {
     let mut d = Doc::default();
     let group=std::sync::Arc::new(Container{
-        id:1,
+        id:1,margin_table:false,
         shape:Shape{transform:vec![],outline:None,tile:None,
         kind:"round-rectangle",rect:[1.,2.,200.,150.],fill:"#126434".into(),
         avoid_overlap:false,margins:Default::default(),no_stroke:true,page_x:false,content_left:false,parallel:false,page_relative:false,bottom:false,behind:false,z:0},
@@ -745,6 +817,22 @@ fn editable_table_in_rounded_frame() {
     assert!(copy.paras[1].table.is_some());
     for p in &copy.paras {
         assert_eq!(p.odt_container.as_ref().unwrap().geometry, group.geometry);
+    }
+    let mut margin = (*group).clone();
+    margin.margin_table = true;
+    let margin = std::sync::Arc::new(margin);
+    for p in &mut d.paras {
+        p.odt_container = Some(margin.clone());
+    }
+    for key in ["round-wide", "round-wide-again"] {
+        let saved = exchange(&d, key);
+        assert_eq!(saved.text, d.text);
+        assert!(saved.paras[1].table.is_some());
+        let container = saved.paras[0].odt_container.as_ref().unwrap();
+        assert!(container.margin_table);
+        assert_eq!(container.shape.rect, group.shape.rect);
+        assert_eq!(container.geometry, group.geometry);
+        d = saved;
     }
 }
 

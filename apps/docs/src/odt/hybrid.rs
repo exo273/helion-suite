@@ -16,6 +16,9 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
     let mut edits = Vec::new();
     let mut vertical = std::collections::HashSet::new();
     for n in doc.descendants().filter(Node::is_element) {
+        if !hybrid && n.has_tag_name("text-properties") {
+            continue;
+        }
         if n.has_tag_name("text-properties") {
             let mut edges = Edges::default();
             edges.merge(n);
@@ -38,6 +41,16 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
             let mut replacement = String::new();
             match a.name() {
                 "writing-mode" if a.value() == "bt-lr" => {
+                    // A rotated run still starts at the top in Writer.
+                    if n.has_tag_name("table-cell-properties")
+                        && attr(n, "vertical-align").is_empty()
+                    {
+                        replacement = r#"style:vertical-align="bottom""#.into();
+                    } else if n.has_tag_name("graphic-properties")
+                        && attr(n, "textarea-vertical-align").is_empty()
+                    {
+                        replacement = r#"draw:textarea-vertical-align="bottom""#.into();
+                    }
                     let owner = n.parent().unwrap();
                     let name = attr(owner, "name");
                     if vertical.insert(name) {

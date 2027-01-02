@@ -218,7 +218,7 @@ impl Lists {
     }
 }
 pub fn encode(doc: &Doc) -> Result<Vec<u8>> {
-    encode_mode(doc, false)
+    encode_mode(doc, helion_core::styles::strict_odf())
 }
 pub(crate) fn hybrid(doc: &Doc) -> Result<Vec<u8>> {
     encode_mode(doc, true)
@@ -477,6 +477,22 @@ fn encode_mode(doc: &Doc, strict: bool) -> Result<Vec<u8>> {
                     r#"<style:style style:name="{key}" style:family="paragraph" style:parent-style-name="{parent}"><style:paragraph-properties fo:margin-left="{indent}pt"/></style:style>"#
                 );
             }
+            if let Some(cell) = p
+                .table
+                .as_ref()
+                .and_then(|r| r.cells.get(j))
+                .and_then(|c| c.odt_box.as_ref())
+                && cell.writing_mode == Some("bt-lr")
+            {
+                // Move the inline indent onto the bottom edge, in Writer twips.
+                // The rotated baseline also shifts by two twips.
+                let bottom = (cell.indent.unwrap_or(p.indent).max(0.) * 20.).round() / 20. + 0.1;
+                let parent = key;
+                key = format!("BottomUp{i}_{j}");
+                styles += &format!(
+                    r#"<style:style style:name="{key}" style:display-name="Helion rotated {key}" style:family="paragraph" style:parent-style-name="{parent}"><style:paragraph-properties fo:margin-left="-0.1pt" fo:margin-bottom="{bottom}pt"/></style:style>"#
+                );
+            }
             body += &format!("<text:{tag} text:style-name=\"{key}\"{level}>");
             if j == 0 {
                 for (k, frame) in p.odt_decorations.iter().enumerate() {
@@ -729,6 +745,12 @@ fn apply(styles: &Styles, name: &str, p: &mut Para, depth: usize) -> bool {
         return false;
     };
     let after = apply(styles, attr(*n, "parent-style-name"), p, depth + 1);
+    // Only the generated layout adapter changes axes. Its parent retains the editable indent.
+    if name.starts_with("BottomUp")
+        && attr(*n, "display-name").strip_prefix("Helion rotated ") == Some(name)
+    {
+        return after;
+    }
     properties(styles, *n, p, after)
 }
 fn properties(styles: &Styles, n: Node, p: &mut Para, mut after: bool) -> bool {
@@ -2036,8 +2058,11 @@ fn block_shape(n: Node) -> bool {
                 .is_some_and(|p| p.target == "helion-container")))
         && n.parent().is_some_and(|p| {
             p.has_tag_name("p")
-                && p.children()
-                    .all(|x| x == n || (x.is_text() && x.text().unwrap_or("").trim().is_empty()))
+                && p.children().all(|x| {
+                    x == n
+                        || (x.is_text() && x.text().unwrap_or("").trim().is_empty())
+                        || geometry::backing(n) == Some(x)
+                })
         })
         && n.children().any(|x| {
             x.has_tag_name("table")

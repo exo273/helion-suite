@@ -247,6 +247,9 @@ fn vertical_columns_keep_independent_indents() {
     }
     d.paras[0].indent = 5.;
     d.paras[0].table = Some(row.clone());
+    let xml = unpack(&super::hybrid(&d).unwrap(), "text").unwrap().1;
+    assert!(xml.contains(r#"style:vertical-align="bottom""#));
+    assert!(xml.contains(r#"fo:margin-bottom="5.1pt""#));
     let copy = exchange(
         &exchange(&d, "mixed-vertical.odt"),
         "mixed-vertical-twice.odt",
