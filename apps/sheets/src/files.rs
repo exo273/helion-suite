@@ -82,7 +82,7 @@ pub fn open(app: &adw::Application, path: PathBuf) {
             .find(|u| u.path.borrow().as_ref() == Some(&path))
             .cloned()
     }) {
-        u.win.present();
+        u.page.present();
         return;
     }
     start(app, path, None);
@@ -475,7 +475,7 @@ impl Ui {
             match res {
                 Ok(true) if close => {
                     u.allow_close.set(true);
-                    u.win.close()
+                    u.page.close()
                 }
                 Err(e) => u.alert(&e),
                 _ => {}
@@ -488,7 +488,7 @@ impl Ui {
         }
         if self.allow_close.get() || (!self.dirty.get() && !self.editing.get()) {
             self.recovery.clear();
-            OPEN.with_borrow_mut(|v| v.retain(|u| u.win != self.win));
+            OPEN.with_borrow_mut(|v| v.retain(|u| !Rc::ptr_eq(u, self)));
             return glib::Propagation::Proceed;
         }
         let u = self.clone();
@@ -502,7 +502,7 @@ impl Ui {
             match d.choose_future(Some(&u.win)).await {
                 Ok(1) => {
                     u.allow_close.set(true);
-                    u.win.close()
+                    u.page.close()
                 }
                 Ok(2) => u.save(false, false, true),
                 _ => {}
@@ -642,7 +642,7 @@ fn save_writes_opened_xlsx_in_place() {
     let kept = decode(&fs::read(&path).unwrap()).unwrap();
     assert_eq!(value(&kept, 0, 1, 1), "antes");
     u.allow_close.set(true);
-    u.win.close();
+    u.page.close();
     fs::remove_dir_all(&dir).unwrap();
 }
 

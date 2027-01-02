@@ -44,6 +44,8 @@ fn data() -> PathBuf {
 type Pos = (i32, i32);
 struct Ui {
     win: ApplicationWindow,
+    page: Rc<helion_core::documents::Page>,
+    untitled: String,
     book: RefCell<Book>,
     path: RefCell<Option<PathBuf>>,
     original: Option<PathBuf>,
@@ -128,7 +130,7 @@ impl Ui {
             .as_ref()
             .or(self.original.as_ref())
             .and_then(|p| p.file_name()?.to_str())
-            .unwrap_or(tr("Sin título"));
+            .unwrap_or(&self.untitled);
         let name = format!(
             "{}{n}   ·   Helion Sheets",
             if self.dirty.get() || self.editing.get() {
@@ -138,7 +140,7 @@ impl Ui {
             }
         );
         self.title.set_text(&name);
-        self.win.set_title(Some(&format!("{n} — Helion Sheets")));
+        self.page.caption(n, self.dirty.get() || self.editing.get(), "Helion Sheets");
     }
     fn commit(&self) -> bool {
         if !self.editing.replace(false) {
@@ -389,18 +391,32 @@ impl Ui {
     }
 }
 fn build(app: &adw::Application, book: Book, source: Option<PathBuf>) -> Rc<Ui> {
-    let win = ApplicationWindow::builder()
-        .application(app)
-        .icon_name(ID)
-        .default_width(1320)
-        .default_height(850)
-        .title("Helion Sheets")
-        .build();
     let root = Row::new(Vertical, 0);
-    win.set_child(Some(&root));
     let bar = gtk::HeaderBar::new();
     bar.add_css_class("flat");
-    win.set_titlebar(Some(&bar));
+    let page = helion_core::documents::Page::new(
+        app,
+        || {
+            ApplicationWindow::builder()
+                .application(app)
+                .icon_name(ID)
+                .default_width(1320)
+                .default_height(850)
+                .title("Helion Sheets")
+                .build()
+        },
+        &root,
+        &bar,
+        "x-office-spreadsheet-symbolic",
+        tr("Nuevo"),
+        {
+            let app = app.clone();
+            move || {
+                build(&app, blank(), None);
+            }
+        },
+    );
+    let win = page.window();
     let logo = gtk::Image::from_gicon(&gio::BytesIcon::new(&glib::Bytes::from_static(
         include_bytes!("../helion-sheets-sticker.svg"),
     )));
@@ -411,6 +427,8 @@ fn build(app: &adw::Application, book: Book, source: Option<PathBuf>) -> Rc<Ui> 
     let first = book.get_selected_sheet();
     let u = Rc::new(Ui {
         win: win.clone(),
+        untitled: page.untitled(tr("Sin título")),
+        page,
         book: RefCell::new(book),
         path: Default::default(),
         original: source,
@@ -486,7 +504,7 @@ fn build(app: &adw::Application, book: Book, source: Option<PathBuf>) -> Rc<Ui> 
         }
         glib::Propagation::Proceed
     });
-    win.add_controller(nav);
+    u.page.add_controller(nav);
     u.title.set_max_width_chars(42);
     u.title.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
     u.title.add_css_class("heading");
@@ -609,7 +627,7 @@ fn build(app: &adw::Application, book: Book, source: Option<PathBuf>) -> Rc<Ui> 
         u.error("Importado   ·   Guarda una copia para conservar el original")
     }
     OPEN.with_borrow_mut(|o| o.push(u.clone()));
-    win.present();
+    u.page.present();
     u.grid.grab_focus();
     u
 }
@@ -703,7 +721,7 @@ fn editor_smoke() {
             .is_some()
         );
         assert_eq!(value(&u.book.borrow(), 0, 3, 1), "Alquiler");
-        u.win.close();
+        u.page.close();
         return;
     }
     settle();
@@ -898,7 +916,7 @@ fn editor_smoke() {
     u.action("Cancelar");
     assert_eq!(cell(3, 6), "Listo");
     u.allow_close.set(true);
-    u.win.close();
+    u.page.close();
     let u = build(&app, orders().unwrap(), None);
     find_widget::<gtk::ToggleButton>(u.win.upcast_ref(), |b| {
         b.label().as_deref() == Some("Datos")
@@ -1018,7 +1036,7 @@ fn editor_smoke() {
     u.action("Deshacer");
     assert_eq!(u.book.borrow().settings(0).unwrap().charts.len(), 1);
     u.allow_close.set(true);
-    u.win.close();
+    u.page.close();
     let u = build(&app, overview().unwrap(), None);
     find_widget::<gtk::Scale>(u.win.upcast_ref(), |_| true)
         .unwrap()
@@ -1403,8 +1421,8 @@ fn editor_smoke() {
     settle();
     assert_eq!(t.book.borrow().get_cell_content(1, 5, 2).unwrap(), "2154");
     t.allow_close.set(true);
-    t.win.close();
-    u.win.close();
+    t.page.close();
+    u.page.close();
     assert!(OPEN.with_borrow(|v| v.is_empty()));
 }
 

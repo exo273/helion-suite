@@ -698,7 +698,7 @@ fn header_drag_selects_and_moves() {
     assert_eq!(text(1, 1), "1");
     assert_eq!(text(2, 1), "a");
     u.allow_close.set(true);
-    u.win.close();
+    u.page.close();
 }
 
 #[test]
@@ -816,5 +816,5 @@ fn click_keeps_partly_selected_reference() {
     assert_eq!(formula.as_deref(), Some("=600*Parameters!$B$3"));
     assert_eq!(value(&u.book.borrow(), 0, 9, 2), "1200");
     u.allow_close.set(true);
-    u.win.close();
+    u.page.close();
 }

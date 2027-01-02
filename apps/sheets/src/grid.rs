@@ -681,7 +681,7 @@ impl Ui {
     pub fn wire(self: &Rc<Self>) {
         charts::follow_theme(&self.grid);
         let weak = Rc::downgrade(self);
-        self.win.connect_close_request(move |_| {
+        self.page.on_close(move || {
             weak.upgrade()
                 .map_or(glib::Propagation::Proceed, |u| u.closing())
         });

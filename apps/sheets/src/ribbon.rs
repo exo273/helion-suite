@@ -360,7 +360,7 @@ impl Ui {
             }
             Proceed
         });
-        self.win.add_controller(keys);
+        self.page.add_controller(keys);
     }
     #[allow(deprecated)]
     pub(crate) fn prompt(

@@ -247,7 +247,7 @@ impl Ui {
             K::F12 if ctrl => "Abrir",
             K::F12 if shift => "Guardar",
             K::F4 | K::w if ctrl && !shift => {
-                self.win.close();
+                self.page.close();
                 return true;
             }
             K::_2 if ctrl => "Negrita",

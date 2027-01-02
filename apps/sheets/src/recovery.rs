@@ -261,7 +261,7 @@ pub fn smoke(app: &adw::Application, u: &Rc<Ui>, settle: fn()) {
     assert!(imported.stamp.borrow().is_some());
     imported.action("Recalcular");
     assert!(imported.status.text().contains("ms"));
-    imported.win.close();
+    imported.page.close();
     assert_eq!(count(), before);
     u.modified();
     u.backup();
@@ -292,7 +292,7 @@ pub fn smoke(app: &adw::Application, u: &Rc<Ui>, settle: fn()) {
     assert_eq!(restored.book.borrow().settings(0).unwrap().charts.len(), 2);
     assert!(!pending().contains(&d));
     restored.allow_close.set(true);
-    restored.win.close();
+    restored.page.close();
     assert!(!d.file().exists());
 }
 
