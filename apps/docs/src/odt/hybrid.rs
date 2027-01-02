@@ -46,13 +46,39 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
                     .replace(" loext:shadow=", " style:shadow=")
                     .replace(" loext:border-line-width", " style:border-line-width")
                     .replace(" loext:", " fo:");
+                // A frame with a shadow paints a white rectangle over the
+                // preceding paragraph. For open-sided borders let the inner
+                // paragraph paint the shadow and keep its host transparent.
+                let open_edge = ["left", "right"]
+                    .iter()
+                    .any(|side| props.contains(&format!(r#" fo:border-{side}="none""#)))
+                    && props.contains(" style:shadow=")
+                    && !props.contains(r#" style:shadow="none""#);
+                let (frame, background, inner) = if open_edge {
+                    let inner = format!("HelionRunInner{key}");
+                    // Allow one twip for Writer's line-width rounding.
+                    boxes += &format!(
+                        r#"<style:style style:name="{inner}" style:family="paragraph"><style:paragraph-properties{props} fo:margin-right="-0.05pt"/></style:style>"#
+                    );
+                    (
+                        r#" fo:padding="0pt" fo:border="none""#,
+                        r#"style:background-transparency="100%""#,
+                        inner,
+                    )
+                } else {
+                    (
+                        props.as_str(),
+                        r#"fo:background-color="transparent""#,
+                        "HelionRunInner".to_string(),
+                    )
+                };
                 boxes += &format!(
-                    r#"<style:style style:name="HelionRunBox{key}" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties{props} fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" fo:background-color="transparent" draw:fill="none" draw:auto-grow-width="true" draw:auto-grow-height="true"/></style:style>"#
+                    r#"<style:style style:name="HelionRunBox{key}" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties{frame} fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" {background} draw:fill="none" draw:auto-grow-width="true" draw:auto-grow-height="true"/></style:style>"#
                 );
                 for (span, width) in spans.iter().zip(widths) {
                     boxed_runs.insert(span.id());
                     let r = span.range();
-                    edits.push((r.start..r.start,format!(r#"<draw:frame draw:style-name="HelionRunBox{key}" text:anchor-type="as-char" svg:width="{width:.2}pt"><draw:text-box fo:min-height="1pt"><text:p text:style-name="HelionRunInner">"#)));
+                    edits.push((r.start..r.start,format!(r#"<draw:frame draw:style-name="HelionRunBox{key}" text:anchor-type="as-char" svg:width="{width:.2}pt"><draw:text-box fo:min-height="1pt"><text:p text:style-name="{inner}">"#)));
                     edits.push((
                         r.end..r.end,
                         "</text:p></draw:text-box></draw:frame>".into(),
@@ -157,7 +183,7 @@ pub(super) fn convert_mode(xml: &str, hybrid: bool) -> Result<String> {
             }
         }
         if isolated {
-            boxes += r#"<style:style style:name="HelionBorderLayer" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties fo:border="none" fo:padding="0pt" fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" draw:fill="none" draw:auto-grow-width="false" draw:auto-grow-height="true"/></style:style>"#;
+            boxes += r#"<style:style style:name="HelionBorderLayer" style:family="graphic" style:parent-style-name="Frame"><style:graphic-properties fo:border="none" fo:padding="0pt" fo:margin="0pt" style:vertical-pos="middle" style:vertical-rel="text" style:background-transparency="100%" draw:fill="none" draw:auto-grow-width="false" draw:auto-grow-height="true"/></style:style>"#;
         }
         let pos = xml
             .find("</office:automatic-styles>")
@@ -255,10 +281,12 @@ pub(super) fn unbox(xml: String) -> Result<String> {
             && b.has_tag_name("text-box")
             && only(b)
             && let Some(p) = b.first_child()
-            && attr(p, "style-name") == "HelionRunInner"
+            && p.has_tag_name("p")
             && only(p)
             && let Some(span) = p.first_child()
             && span.has_tag_name("span")
+            && (attr(p, "style-name") == "HelionRunInner"
+                || attr(p, "style-name") == format!("HelionRunInner{}", attr(span, "style-name")))
             && attr(n, "style-name") == format!("HelionRunBox{}", attr(span, "style-name"))
         {
             out += &xml[start..n.range().start];
@@ -330,5 +358,21 @@ fn adjacent_boxed_paragraph_preserves_text_and_style() {
         !convert(&xml.replace(r#"text:style-name="P""#, ""))
             .unwrap()
             .contains("HelionBorderLayer")
+    );
+}
+
+#[test]
+fn transparent_open_border_keeps_edited_run() {
+    let xml = content(
+        "text",
+        r##"<style:style style:name="T7" style:family="text"><style:text-properties xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" loext:border-left="2pt solid #6666ff" loext:border-right="none" loext:shadow="#000000 -0.08cm 0.08cm" fo:font-size="12pt" fo:font-family="Liberation Serif"/></style:style>"##,
+        r#"<text:p><text:span text:style-name="T7">Test</text:span></text:p>"#,
+    );
+    let saved = convert(&xml).unwrap();
+    assert!(saved.contains(r#"style:background-transparency="100%""#));
+    assert!(saved.contains(r#"<text:p text:style-name="HelionRunInnerT7">"#));
+    let copy = unbox(saved.replace("Test", "Edited")).unwrap();
+    assert!(
+        copy.contains(r#"<text:p><text:span text:style-name="T7">Edited</text:span></text:p>"#)
     );
 }
