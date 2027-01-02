@@ -48,6 +48,8 @@ struct Ui {
     path: RefCell<Option<PathBuf>>,
     original: Option<PathBuf>,
     stamp: RefCell<Option<String>>,
+    /// True after the user accepted the format warnings for `path`.
+    confirmed: Cell<bool>,
     dirty: Cell<bool>,
     recovery: recovery::Recovery,
     title: Label,
@@ -413,6 +415,7 @@ fn build(app: &adw::Application, book: Book, source: Option<PathBuf>) -> Rc<Ui> 
         path: Default::default(),
         original: source,
         stamp: Default::default(),
+        confirmed: Default::default(),
         dirty: Default::default(),
         recovery: Default::default(),
         title: label(""),

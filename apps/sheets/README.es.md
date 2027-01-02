@@ -30,7 +30,7 @@ Pulsa el logotipo de Helion para volver a **Inicio → Configuración** sin cerr
 
 - **Edición.** Edita en la celda con F2, rellena rangos y busca funciones en español e inglés. Aplica formatos, combina celdas y revisa errores, enlaces y separadores por libro. Pulsa Alt+↓ para filtrar o elegir un valor de una lista.
 - **Análisis.** Agrupa fechas y horas, crea campos calculados y conecta varias tablas dinámicas con segmentaciones y escalas de tiempo flotantes. Los gráficos vinculados y los orígenes ampliables acompañan al informe.
-- **Archivos.** Abre XLSX, XLSM, CSV y TSV en segundo plano. Guarda una copia XLSX, exporta valores a CSV o ajusta el área de impresión para PDF. Alt+F8 permite inspeccionar VBA y VBScript sin ejecutarlos. Las copias XLSX pierden las macros.
+- **Archivos.** Abre XLSX, XLSM, CSV y TSV en segundo plano. Guarda los archivos XLSX y ODS en el mismo archivo o como copia, exporta valores a CSV o ajusta el área de impresión para PDF. Alt+F8 permite inspeccionar VBA y VBScript sin ejecutarlos. Las copias XLSX pierden las macros.
 - **Helion Core.** Sincroniza el libro guardado con Nextcloud y conecta tus agentes por chat o MCP. Revisa los datos antes de autorizar el acceso. Las filas filtradas también pueden compartirse.
 
 **Libros de ejemplo** · [Ventas.xlsx](Ventas.xlsx) · [Pedidos.xlsx](Pedidos.xlsx) · [Resumen.xlsx](Resumen.xlsx) · [Presupuesto.xlsx](Presupuesto.xlsx)

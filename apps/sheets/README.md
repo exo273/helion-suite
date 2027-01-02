@@ -24,7 +24,7 @@ Open Excel workbooks on Linux, trace calculations and turn data into charts and 
 
 - **Edit.** Press F2 to edit a cell. Fill ranges, format and merge cells, inspect errors and links, and search for functions in English or Spanish. Set separators per workbook. Alt+↓ opens a filter or a validation list.
 - **Analyze.** Group dates and times, add calculated fields and connect PivotTables with shared slicers and floating timelines. Link charts to reports and expand source ranges as you append rows.
-- **Files.** Open XLSX, XLSM, CSV and TSV in the background. Save an XLSX copy, export CSV values or preview a print area as PDF. Alt+F8 inspects VBA and VBScript without running them. XLSX copies omit macros.
+- **Files.** Open XLSX, XLSM, CSV and TSV in the background. Save XLSX and ODS files in place or as a copy, export CSV values or preview a print area as PDF. Alt+F8 inspects VBA and VBScript without running them. XLSX copies omit macros.
 - **Helion Core.** Sync saved workbooks with Nextcloud and use agents through chat or MCP. Review the data before granting access. Shared text can include filtered rows.
 
 **Sample workbooks** · [Ventas.xlsx](Ventas.xlsx) · [Pedidos.xlsx](Pedidos.xlsx) · [Resumen.xlsx](Resumen.xlsx) · [Presupuesto.xlsx](Presupuesto.xlsx)

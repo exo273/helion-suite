@@ -255,7 +255,10 @@ pub fn smoke(app: &adw::Application, u: &Rc<Ui>, settle: fn()) {
         }
     }
     let imported = OPEN.with_borrow(|o| o.last().unwrap().clone());
-    assert_eq!(imported.original, Some(path.clone()));
+    // XLSX opens in place: Save writes back to the same file.
+    assert_eq!(imported.original, None);
+    assert_eq!(imported.path.borrow().as_ref(), Some(&path));
+    assert!(imported.stamp.borrow().is_some());
     imported.action("Recalcular");
     assert!(imported.status.text().contains("ms"));
     imported.win.close();
