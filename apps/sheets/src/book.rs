@@ -1,7 +1,12 @@
 pub use crate::records::Book;
 pub use ironcalc::base::{cell::CellValue, expressions::types::Area};
 use ironcalc::{
-    base::{Model, UserModel, expressions::utils::number_to_column},
+    base::{
+        Model, UserModel,
+        expressions::utils::number_to_column,
+        language::{Errors, get_language},
+        types::CellType,
+    },
     export::save_xlsx_to_writer,
     import::load_from_xlsx_bytes,
 };
@@ -63,6 +68,38 @@ pub fn blank() -> Book {
 }
 pub fn value(m: &Book, s: u32, r: i32, c: i32) -> String {
     m.get_formatted_cell_value(s, r, c).unwrap_or_default()
+}
+/// Cell text to show to the user. The engine always names errors in Spanish
+/// (for example "#¿NOMBRE?"), so an error shows in the interface language.
+pub fn shown(m: &Book, s: u32, r: i32, c: i32) -> String {
+    let text = value(m, s, r, c);
+    if m.get_model().get_cell_type(s, r, c) == Ok(CellType::ErrorValue) {
+        error_name(&text, crate::i18n::current_language()).to_string()
+    } else {
+        text
+    }
+}
+/// The name of a Spanish engine error in the language `code`. The engine has
+/// error names for English, Spanish, French, German and Italian. Other
+/// languages use the English names.
+pub fn error_name<'a>(spanish: &'a str, code: &str) -> &'a str {
+    let names = |e: &'static Errors| {
+        [
+            &e.r#ref, &e.name, &e.value, &e.div, &e.na, &e.num, &e.nimpl, &e.spill, &e.calc,
+            &e.circ, &e.error, &e.null,
+        ]
+    };
+    let (Ok(es), Ok(to)) = (
+        get_language("es"),
+        get_language(code).or_else(|_| get_language("en")),
+    ) else {
+        return spanish;
+    };
+    names(&es.errors)
+        .into_iter()
+        .zip(names(&to.errors))
+        .find(|(from, _)| from.as_str() == spanish)
+        .map_or(spanish, |(_, to)| to.as_str())
 }
 pub fn dim(m: &Book, s: u32) -> (i32, i32) {
     let v = m.get_model().workbook.worksheets[s as usize].dimension();
@@ -527,6 +564,28 @@ mod tests {
         m.new_sheet().unwrap();
         m.rename_sheet(1, &format!("{base}3")).unwrap();
         assert_eq!(sheet_name(&m), format!("{base}2"));
+    }
+    #[test]
+    fn errors_use_interface_language() {
+        assert_eq!(error_name("#¿NOMBRE?", "en"), "#NAME?");
+        assert_eq!(error_name("#¡REF!", "en"), "#REF!");
+        assert_eq!(error_name("#N/A", "de"), "#NV");
+        assert_eq!(error_name("#N/A", "it"), "#N/D");
+        assert_eq!(error_name("#¡NUM!", "fr"), "#NOMBRE!");
+        assert_eq!(error_name("#¡VALOR!", "de"), "#WERT!");
+        assert_eq!(error_name("#¿NOMBRE?", "es"), "#¿NOMBRE?");
+        // Languages without engine error names use the English names.
+        assert_eq!(error_name("#¿NOMBRE?", "pt"), "#NAME?");
+        assert_eq!(error_name("hola", "en"), "hola");
+        let mut m = empty();
+        m.set_user_input(0, 1, 1, "=NOEXISTE()").unwrap();
+        m.set_user_input(0, 2, 1, "'#¿NOMBRE?").unwrap();
+        m.set_user_input(0, 3, 1, "=1/0").unwrap();
+        let code = crate::i18n::current_language();
+        assert_eq!(shown(&m, 0, 1, 1), error_name("#¿NOMBRE?", code));
+        assert_eq!(shown(&m, 0, 3, 1), error_name("#¡DIV/0!", code));
+        // Text that looks like an error code stays as typed.
+        assert_eq!(shown(&m, 0, 2, 1), "#¿NOMBRE?");
     }
     #[test]
     fn sheets() {

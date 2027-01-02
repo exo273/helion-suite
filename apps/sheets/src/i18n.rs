@@ -20,7 +20,7 @@ pub const LANGUAGES: [(&str, &str); 14] = [
 fn path() -> PathBuf {
     glib::user_config_dir().join("helion-sheets/language")
 }
-fn current_language() -> &'static str {
+pub(crate) fn current_language() -> &'static str {
     let saved = fs::read_to_string(path()).unwrap_or_default();
     LANGUAGES.iter().find(|(code, _)| *code == saved.trim()).map_or("en", |(code, _)| *code)
 }

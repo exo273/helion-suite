@@ -515,9 +515,9 @@ impl Ui {
                         .get_cell_formula(s, r, c)
                         .ok()
                         .flatten()
-                        .unwrap_or_else(|| value(&m, s, r, c))
+                        .unwrap_or_else(|| shown(&m, s, r, c))
                 } else {
-                    value(&m, s, r, c)
+                    shown(&m, s, r, c)
                 };
                 if t.is_empty() || ext.data_bar.as_ref().is_some_and(|b| !b.show_value) {
                     continue;
